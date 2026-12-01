@@ -48,7 +48,6 @@ export default {
             {
               type: 'breaking',
               section: '💥 Breaking Changes',
-              effect: 'bump',
             },
             {
               type: 'ci',
@@ -58,12 +57,10 @@ export default {
             {
               type: 'feat',
               section: '✨ New Features',
-              effect: 'bump',
             },
             {
               type: 'fix',
               section: '🐛 Bug Fixes',
-              effect: 'bump',
             },
             {
               type: 'chore',
@@ -83,7 +80,6 @@ export default {
             {
               type: 'perf',
               section: '🚀 Performance Improvements',
-              effect: 'bump',
             },
             {
               type: 'style',
