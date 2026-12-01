@@ -1,5 +1,11 @@
 # Changelog
 
+## [headwind-mdm-0.2.1](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.2.0...headwind-mdm-0.2.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+- use themed icon form ([#1363](https://github.com/skriptfabrik/n8n-nodes/issues/1363)) ([2873d76](https://github.com/skriptfabrik/n8n-nodes/commit/2873d760b8d4eb398c83cb39a18bcd1ab898988d))
+
 ## [headwind-mdm-0.2.0](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.1.0...headwind-mdm-0.2.0) (2026-09-24)
 
 ### ✨ New Features
