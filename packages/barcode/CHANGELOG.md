@@ -1,5 +1,11 @@
 # Changelog
 
+## [barcode-0.3.1](https://github.com/skriptfabrik/n8n-nodes/compare/barcode-0.3.0...barcode-0.3.1) (2026-12-01)
+
+### 🐛 Bug Fixes
+
+- add operation with action ([#1362](https://github.com/skriptfabrik/n8n-nodes/issues/1362)) ([53918a0](https://github.com/skriptfabrik/n8n-nodes/commit/53918a0e142d0a99331a13463224ea012a158670))
+
 ## [barcode-0.3.0](https://github.com/skriptfabrik/n8n-nodes/compare/barcode-0.2.0...barcode-0.3.0) (2026-07-22)
 
 ### ✨ New Features
