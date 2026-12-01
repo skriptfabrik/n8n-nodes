@@ -1,5 +1,36 @@
 # Changelog
 
+## [sentry-io-enhanced-0.3.0](https://github.com/skriptfabrik/n8n-nodes/compare/sentry-io-enhanced-0.2.40...sentry-io-enhanced-0.3.0) (2026-12-01)
+
+### ✨ New Features
+
+- add dark icon ([#1363](https://github.com/skriptfabrik/n8n-nodes/issues/1363)) ([82618b4](https://github.com/skriptfabrik/n8n-nodes/commit/82618b44697f6e70c8d7c1f8f2a4b4ab07e8f21f))
+- enhance multipart form handling for Readable streams and add tests [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([4deb766](https://github.com/skriptfabrik/n8n-nodes/commit/4deb766de1a5fc283d6b8efb6f790a0bdb0d0d4e))
+- fail fast when dependencies are not up to date [#1](https://github.com/skriptfabrik/n8n-nodes/issues/1) ([baf5cb2](https://github.com/skriptfabrik/n8n-nodes/commit/baf5cb29d2b37fa3a7abfca471f3b8a33a675992))
+- migrate from Nx to Turbo ([N8N-35](https://skriptfabrik.atlassian.net/browse/N8N-35)) ([b0e1cd1](https://github.com/skriptfabrik/n8n-nodes/commit/b0e1cd108f0d75e82bba70a828dc0947e2bb07d3))
+- prepare n8n nodes for cloud readiness by inlining runtime dependencies [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([a08f0d8](https://github.com/skriptfabrik/n8n-nodes/commit/a08f0d80572acfbc41029d3e8cfc2b4f7d7c787e))
+- use semantic release instead of release it ([N8N-35](https://skriptfabrik.atlassian.net/browse/N8N-35)) ([f7d18bd](https://github.com/skriptfabrik/n8n-nodes/commit/f7d18bde60af30895a9f0858043a041f4b83ab43))
+
+### 🐛 Bug Fixes
+
+- add missing comma [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([9b06a09](https://github.com/skriptfabrik/n8n-nodes/commit/9b06a09988066e3248a4e88a8733e92050191f08))
+- add missing load options in moco activity:list description ([N8N-34](https://skriptfabrik.atlassian.net/browse/N8N-34)) ([ec99eb9](https://github.com/skriptfabrik/n8n-nodes/commit/ec99eb9d204bf0d415f805e4e0bcda212557a5ca))
+- add operation with action ([#1362](https://github.com/skriptfabrik/n8n-nodes/issues/1362)) ([ecb99c6](https://github.com/skriptfabrik/n8n-nodes/commit/ecb99c6fa65417e7c0f75360334954f047f5f972))
+- disable blockExoticSubdeps for xlsx package [#1](https://github.com/skriptfabrik/n8n-nodes/issues/1) ([b24d081](https://github.com/skriptfabrik/n8n-nodes/commit/b24d081e2c0c15efa3e5f1381e5de28d78b4c6ae))
+- do not mask dsn credential field ([#1363](https://github.com/skriptfabrik/n8n-nodes/issues/1363)) ([c9f0e90](https://github.com/skriptfabrik/n8n-nodes/commit/c9f0e900bf96f105945c38044493f47b3103e401))
+- drop duplicate sort by option in moco activity:list description ([N8N-34](https://skriptfabrik.atlassian.net/browse/N8N-34)) ([8cdcb3c](https://github.com/skriptfabrik/n8n-nodes/commit/8cdcb3c5265521274b178168894d2e895e4c10b7))
+- exit with error code [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([7e16620](https://github.com/skriptfabrik/n8n-nodes/commit/7e166200cbde457d4969a4644b90f3e7753199d9))
+- frozen pnpm lockfile ([#1207](https://github.com/skriptfabrik/n8n-nodes/issues/1207)) ([2b67520](https://github.com/skriptfabrik/n8n-nodes/commit/2b675204948c6e07a05b9816e550a8369d9bd1da))
+- lint failure due to missing itemIndex in NodeApiError [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([6a6607f](https://github.com/skriptfabrik/n8n-nodes/commit/6a6607f78741a3e1dfcaabdb600aad8794d21f5a))
+- linter issues ([N8N-36](https://skriptfabrik.atlassian.net/browse/N8N-36)) ([6478ea3](https://github.com/skriptfabrik/n8n-nodes/commit/6478ea3ca42c962c2e98ee745e77c7713babb0c4))
+- prevent regression and enhance buildRenderOptions to support additional options [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([8454d86](https://github.com/skriptfabrik/n8n-nodes/commit/8454d86d231a936c4b4fcd79c41b06d6bcbbef61))
+- project update operation without currency field [#1136](https://github.com/skriptfabrik/n8n-nodes/issues/1136) ([aca0ec8](https://github.com/skriptfabrik/n8n-nodes/commit/aca0ec87642cd5b190db2e0714640c99403c7526))
+- remove string equivalence check for assessment [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([1f08033](https://github.com/skriptfabrik/n8n-nodes/commit/1f0803381cb07f0271df93d78b65428ff79559db))
+- remove unnecessary config from pnpm-workspace [#1](https://github.com/skriptfabrik/n8n-nodes/issues/1) ([0404264](https://github.com/skriptfabrik/n8n-nodes/commit/04042648b7e4e560461743b86d43cc99a09c373a))
+- update pnpm lock and fix n8n-core patch file [#1](https://github.com/skriptfabrik/n8n-nodes/issues/1) ([424b566](https://github.com/skriptfabrik/n8n-nodes/commit/424b5661428ebe45fb2d8d5b6fb68e97f8fc0b81))
+- use available buffer instead of creating a new one [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([ff917b2](https://github.com/skriptfabrik/n8n-nodes/commit/ff917b2082ccaa2a93e863445099a044e285c574))
+- use private key id in jwt header [#1201](https://github.com/skriptfabrik/n8n-nodes/issues/1201) ([2f2e542](https://github.com/skriptfabrik/n8n-nodes/commit/2f2e54229d66bec11805c245faa68a1be0a707f1))
+
 ## [sentry-io-enhanced-0.2.40](https://github.com/skriptfabrik/n8n-nodes/compare/sentry-io-enhanced-0.2.39...sentry-io-enhanced-0.2.40)
 
 ### 👷 Continuous Integration
