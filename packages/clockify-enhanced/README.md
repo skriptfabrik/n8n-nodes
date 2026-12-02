@@ -44,8 +44,9 @@ It supports these operations:
 
 ## Credentials
 
-You can use the built-in [Clockify credentials](https://docs.n8n.io/integrations/builtin/credentials/clockify/) to
-authenticate with Clockify.
+The provided **Clockify Enhanced API** credential can be used to authenticate with Clockify. It requires a Clockify API
+key, which you can generate in your Clockify profile settings. The built-in n8n Clockify credential cannot be used with
+these nodes.
 
 ## Compatibility
 
