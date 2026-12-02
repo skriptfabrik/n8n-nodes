@@ -1,5 +1,16 @@
 # Changelog
 
+## [clockify-enhanced-0.6.0](https://github.com/skriptfabrik/n8n-nodes/compare/clockify-enhanced-0.5.0...clockify-enhanced-0.6.0) (2026-12-02)
+
+### ✨ New Features
+
+- add time estimate to project update ([#1388](https://github.com/skriptfabrik/n8n-nodes/issues/1388)) ([bc809c6](https://github.com/skriptfabrik/n8n-nodes/commit/bc809c656dea4c196a50537c2c60690c21edf37e))
+- regenerate API types and offer all webhook events ([#1388](https://github.com/skriptfabrik/n8n-nodes/issues/1388)) ([3837c2d](https://github.com/skriptfabrik/n8n-nodes/commit/3837c2d62d4571b90d0e77673594646a092ed24c))
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+
 ## [clockify-enhanced-0.5.0](https://github.com/skriptfabrik/n8n-nodes/compare/clockify-enhanced-0.4.42...clockify-enhanced-0.5.0) (2026-12-01)
 
 ### ✨ New Features
