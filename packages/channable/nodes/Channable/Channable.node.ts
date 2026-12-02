@@ -18,7 +18,11 @@ import type {
   INodeType,
   INodeTypeDescription,
 } from 'n8n-workflow';
-import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
+import {
+  NodeApiError,
+  NodeConnectionTypes,
+  NodeOperationError,
+} from 'n8n-workflow';
 
 export class Channable implements INodeType {
   description: INodeTypeDescription = {
@@ -181,7 +185,11 @@ export class Channable implements INodeType {
             };
 
             if (order_item_ids) {
-              body.order_item_ids = parseOrderItemIds(order_item_ids as string);
+              body.order_item_ids = parseOrderItemIds.call(
+                this,
+                order_item_ids as string,
+                item,
+              );
             }
 
             const requestData: ChannableRequestData = {
@@ -207,7 +215,11 @@ export class Channable implements INodeType {
             const body: IDataObject = {};
 
             if (order_item_ids) {
-              body.order_item_ids = parseOrderItemIds(order_item_ids as string);
+              body.order_item_ids = parseOrderItemIds.call(
+                this,
+                order_item_ids as string,
+                item,
+              );
             }
 
             const requestData: ChannableRequestData = {
@@ -339,10 +351,28 @@ export class Channable implements INodeType {
   }
 }
 
-function parseOrderItemIds(value: string): number[] {
-  return value
+function parseOrderItemIds(
+  this: IExecuteFunctions,
+  value: string,
+  itemIndex: number,
+): number[] {
+  const ids = value
     .split(',')
     .map((id) => id.trim())
-    .filter((id) => id.length > 0)
-    .map((id) => Number(id));
+    .filter((id) => id.length > 0);
+
+  const invalidIds = ids.filter((id) => !/^\d+$/.test(id));
+
+  if (invalidIds.length > 0) {
+    throw new NodeOperationError(
+      this.getNode(),
+      `Invalid order item IDs: ${invalidIds.join(', ')}`,
+      {
+        description: 'Order item IDs must be comma-separated integers',
+        itemIndex,
+      },
+    );
+  }
+
+  return ids.map((id) => Number(id));
 }
