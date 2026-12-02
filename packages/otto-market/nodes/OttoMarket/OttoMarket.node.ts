@@ -21,7 +21,12 @@ import type {
   INodeType,
   INodeTypeDescription,
 } from 'n8n-workflow';
-import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
+import {
+  jsonParse,
+  NodeApiError,
+  NodeConnectionTypes,
+  NodeOperationError,
+} from 'n8n-workflow';
 
 export class OttoMarket implements INodeType {
   description: INodeTypeDescription = {
@@ -183,11 +188,11 @@ export class OttoMarket implements INodeType {
           if (operation == 'list') {
             const status = this.getNodeParameter('status', item) as string;
 
-            const query = `?limit=50&page=1&status=${status}`;
+            const query = `?limit=50&status=${status}`;
 
             const requestData: OttoMarketRequestData = {
               method: 'GET',
-              uri: `/v2/returns` + query,
+              uri: `/v3/returns` + query,
               body: '',
             };
 
@@ -201,17 +206,18 @@ export class OttoMarket implements INodeType {
           } else if (operation == 'accept' || operation == 'reject') {
             switch (operation) {
               case 'accept':
-                endpoint = `/v2/returns/acceptance`;
+                endpoint = `/v3/returns/acceptance`;
                 break;
               case 'reject':
-                endpoint = `/v2/returns/rejection`;
+                endpoint = `/v3/returns/rejection`;
                 break;
             }
 
-            const positionItems = this.getNodeParameter(
-              'positionItems',
+            const positionItems = parsePositionItems.call(
+              this,
+              this.getNodeParameter('positionItems', item),
               item,
-            ) as string;
+            );
 
             const requestData: OttoMarketRequestData = {
               method: 'POST',
@@ -239,10 +245,53 @@ export class OttoMarket implements INodeType {
           continue;
         }
 
+        if (error instanceof NodeOperationError) {
+          throw new NodeOperationError(this.getNode(), error);
+        }
+
         throw new NodeApiError(this.getNode(), error, { itemIndex: item });
       }
     }
 
     return [this.helpers.returnJsonArray(returnData)];
   }
+}
+
+/**
+ * Returns the position items of an accept or reject operation as an array.
+ * The parameter is a JSON string when entered in the editor, but can also be
+ * an array when it is set by an expression.
+ */
+function parsePositionItems(
+  this: IExecuteFunctions,
+  value: unknown,
+  itemIndex: number,
+): IDataObject[] {
+  let positionItems: unknown = value;
+
+  if (typeof value === 'string') {
+    try {
+      positionItems = jsonParse(value);
+    } catch {
+      throw new NodeOperationError(
+        this.getNode(),
+        'Position Items must be valid JSON',
+        { itemIndex },
+      );
+    }
+  }
+
+  if (!Array.isArray(positionItems) || positionItems.length === 0) {
+    throw new NodeOperationError(
+      this.getNode(),
+      'Position Items must be a non-empty JSON array',
+      {
+        itemIndex,
+        description:
+          'Example: [{"positionItemId": "...", "salesOrderId": "...", "reason": "RETURN_RECEIVED"}]',
+      },
+    );
+  }
+
+  return positionItems as IDataObject[];
 }

@@ -79,7 +79,8 @@ export const returnsFields: INodeProperties[] = [
     },
     placeholder: '',
     default: '[]',
-    description: 'List of all the items received from partner',
+    description:
+      'JSON array of the position items to accept or reject, up to 200 per request. Each item needs <code>positionItemId</code> and <code>salesOrderId</code>, optionally <code>condition</code> (A–E), and a <code>reason</code>, which is required for rejections. See the <a href="https://api.otto.market/docs/functional-interfaces/returns">Returns API</a> for the allowed reasons.',
     typeOptions: {
       alwaysOpenEditWindow: true,
     },
