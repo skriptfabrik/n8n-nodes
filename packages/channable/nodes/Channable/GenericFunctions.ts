@@ -25,7 +25,7 @@ export async function channableApiRequest<T extends ChannableResponse[]>(
     companyId: string;
     accessToken: string;
   };
-  const projectParam = this.getNodeParameter('projectId', 0) as string;
+  const projectParam = this.getNodeParameter('projectId', itemIndex) as string;
   const projectId =
     projectParam.length > 0 ? projectParam : credentials.projectId;
 
@@ -57,7 +57,6 @@ export async function channableApiRequest<T extends ChannableResponse[]>(
         body: requestData.body,
         url: `${baseUrl}/v1/companies/${credentials.companyId}/projects/${projectId}${requestData.url}`,
         qs: requestData.qs || {},
-        rejectUnauthorized: false,
       },
       itemIndex,
       paginationData,

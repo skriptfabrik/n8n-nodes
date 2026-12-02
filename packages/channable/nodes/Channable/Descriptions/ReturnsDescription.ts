@@ -98,7 +98,7 @@ export const returnsFields: INodeProperties[] = [
       },
       {
         displayName: 'Retrieved At Start',
-        name: 'Retrieved At Start',
+        name: 'retrieved_at_start',
         type: 'dateTime',
         placeholder: '',
         default: undefined,
