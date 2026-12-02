@@ -79,6 +79,17 @@ jobs:
       - name: 🔍 Check that the n8n-workflow override matches n8n's own version
         run: pnpm -s run lint:n8n-workflow
 
+  lint-packages:
+    name: Lint Package Cloud Readiness
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🏗 Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 🔍 Check that every package is strict and has a scan script
+        run: node tools/scripts/check-cloud-packages.mjs
+
   lint-style:
     name: Lint File Format
     runs-on: ubuntu-latest

@@ -27,6 +27,7 @@
     "lint:deps": "knip",
     "lint:markdown": "markdownlint-cli2",
     "lint:n8n-workflow": "node tools/scripts/sync-n8n-workflow-override.mjs --check",
+    "lint:packages": "node tools/scripts/check-cloud-packages.mjs",
     "lint:style": "prettier --check .",
     "lint:versions": "syncpack lint",
     "test": "turbo test",
