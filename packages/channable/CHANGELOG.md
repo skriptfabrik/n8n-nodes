@@ -1,5 +1,17 @@
 # Changelog
 
+## [channable-0.4.0](https://github.com/skriptfabrik/n8n-nodes/compare/channable-0.3.0...channable-0.4.0) (2026-12-02)
+
+### ✨ New Features
+
+- add order operations get many, update shipment and cancel ([#1391](https://github.com/skriptfabrik/n8n-nodes/issues/1391)) ([c07e2a0](https://github.com/skriptfabrik/n8n-nodes/commit/c07e2a0b5008b45e006f6a607143abea5c9951c7))
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+- output return results, read parameters per item and verify TLS ([#1391](https://github.com/skriptfabrik/n8n-nodes/issues/1391)) ([1efc44f](https://github.com/skriptfabrik/n8n-nodes/commit/1efc44f276acaf246b6abc02119b8e4a3a44aaea))
+- reject invalid order item IDs ([#1391](https://github.com/skriptfabrik/n8n-nodes/issues/1391)) ([598ed79](https://github.com/skriptfabrik/n8n-nodes/commit/598ed79725ad3ef85a9d26e16fecb608a6b71a7f))
+
 ## [channable-0.3.0](https://github.com/skriptfabrik/n8n-nodes/compare/channable-0.2.0...channable-0.3.0) (2026-12-01)
 
 ### ✨ New Features
