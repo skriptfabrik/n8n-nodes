@@ -14,7 +14,6 @@ Please take a closer look at the detailed instructions for the individual nodes:
 - [Channable community nodes](packages/channable/README.md)
 - [Cronhooks community nodes](packages/cronhooks/README.md)
 - [Enhanced Clockify community nodes](packages/clockify-enhanced/README.md)
-- [Enhanced Google community nodes](packages/google-enhanced/README.md)
 - [Enhanced Sentry.io community nodes](packages/sentry-io-enhanced/README.md)
 - [Headwind MDM community nodes](packages/headwind-mdm/README.md)
 - [Kaufland Marketplace community nodes](packages/kaufland-marketplace/README.md)
