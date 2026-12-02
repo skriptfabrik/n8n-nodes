@@ -33,6 +33,8 @@ type User = components['schemas']['UserDtoV1'] &
     Pick<components['schemas']['UserDtoV1'], 'id' | 'name' | 'memberships'>
   >;
 
+type TimeEstimate = components['schemas']['TimeEstimateRequest'];
+
 type Workspace = components['schemas']['WorkspaceDtoV1'] &
   Required<Pick<components['schemas']['WorkspaceDtoV1'], 'id' | 'name'>>;
 
@@ -305,16 +307,41 @@ export class ClockifyEnhanced implements INodeType {
               item,
             ) as string;
 
-            const updateFields = this.getNodeParameter('updateFields', item);
+            const { timeEstimate, ...updateFields } = this.getNodeParameter(
+              'updateFields',
+              item,
+            ) as IDataObject & { timeEstimate?: { values?: TimeEstimate } };
 
-            responseData = await (clockifyApiRequest<
-              IDataObject | IDataObject[]
-            >).call(
-              this,
-              'PUT',
-              `/workspaces/${workspaceId}/projects/${projectId}`,
-              updateFields,
-            );
+            const estimate = timeEstimate?.values;
+
+            if (Object.keys(updateFields).length > 0 || !estimate) {
+              responseData = await (clockifyApiRequest<
+                IDataObject | IDataObject[]
+              >).call(
+                this,
+                'PUT',
+                `/workspaces/${workspaceId}/projects/${projectId}`,
+                updateFields,
+              );
+            }
+
+            if (estimate) {
+              const { resetOption, ...timeEstimateRequest } = estimate;
+
+              responseData = await (clockifyApiRequest<
+                IDataObject | IDataObject[]
+              >).call(
+                this,
+                'PATCH',
+                `/workspaces/${workspaceId}/projects/${projectId}/estimate`,
+                {
+                  timeEstimate: {
+                    ...timeEstimateRequest,
+                    ...(resetOption ? { resetOption } : {}),
+                  },
+                },
+              );
+            }
           }
         }
 
