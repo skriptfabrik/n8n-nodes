@@ -52,10 +52,91 @@ export class OttoMarketApi implements ICredentialType {
         'The OTTO Market environment. The sandbox needs its own credentials.',
     },
     {
+      displayName: 'Grant Type',
+      name: 'grantType',
+      type: 'options',
+      options: [
+        {
+          name: 'Client Credentials (Recommended)',
+          value: 'clientCredentials',
+          description:
+            'Client ID and client secret of an app created in the OTTO Partner Connect portal',
+        },
+        {
+          name: 'Password (Legacy)',
+          value: 'password',
+          description:
+            'Username and password of an OTTO Market API user. No longer documented by OTTO.',
+        },
+      ],
+      // Credentials created before the grant type was added use the password
+      // grant, and n8n fills in the default for fields that are missing.
+      default: 'password',
+    },
+    {
+      displayName: 'Client ID',
+      name: 'clientId',
+      type: 'string',
+      displayOptions: {
+        show: {
+          grantType: ['clientCredentials'],
+        },
+      },
+      required: true,
+      default: '',
+    },
+    {
+      displayName: 'Client Secret',
+      name: 'clientSecret',
+      type: 'string',
+      typeOptions: {
+        password: true,
+      },
+      displayOptions: {
+        show: {
+          grantType: ['clientCredentials'],
+        },
+      },
+      required: true,
+      default: '',
+    },
+    {
+      displayName: 'Scopes',
+      name: 'scopes',
+      type: 'multiOptions',
+      options: [
+        {
+          name: 'Orders',
+          value: 'orders',
+        },
+        {
+          name: 'Products',
+          value: 'products',
+        },
+        {
+          name: 'Returns',
+          value: 'returns',
+        },
+      ],
+      displayOptions: {
+        show: {
+          grantType: ['clientCredentials'],
+        },
+      },
+      default: ['orders', 'products', 'returns'],
+      description:
+        'The APIs the access token is requested for. They must be enabled for the app. The credential test needs the Products scope.',
+    },
+    {
       displayName: 'Username',
       name: 'username',
       type: 'string',
       placeholder: 'username',
+      displayOptions: {
+        show: {
+          grantType: ['password'],
+        },
+      },
       required: true,
       default: undefined,
     },
@@ -65,6 +146,11 @@ export class OttoMarketApi implements ICredentialType {
       type: 'string',
       typeOptions: {
         password: true,
+      },
+      displayOptions: {
+        show: {
+          grantType: ['password'],
+        },
       },
       required: true,
       default: undefined,
@@ -94,12 +180,22 @@ export class OttoMarketApi implements ICredentialType {
       headers: {
         'content-type': 'application/x-www-form-urlencoded',
       },
-      body: new URLSearchParams({
-        username: credentials['username'] as string,
-        password: credentials['password'] as string,
-        grant_type: 'password',
-        client_id: 'token-otto-api',
-      }),
+      body:
+        credentials['grantType'] === 'clientCredentials'
+          ? new URLSearchParams({
+              grant_type: 'client_credentials',
+              client_id: credentials['clientId'] as string,
+              client_secret: credentials['clientSecret'] as string,
+              scope: (
+                (credentials['scopes'] as string[] | undefined) ?? []
+              ).join(' '),
+            })
+          : new URLSearchParams({
+              username: credentials['username'] as string,
+              password: credentials['password'] as string,
+              grant_type: 'password',
+              client_id: 'token-otto-api',
+            }),
     })) as TokenResponse;
 
     return {
