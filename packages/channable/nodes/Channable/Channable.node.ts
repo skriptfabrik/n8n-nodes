@@ -94,7 +94,7 @@ export class Channable implements INodeType {
       try {
         if (resource === 'orders') {
           if (operation === 'getOne') {
-            const orderId = this.getNodeParameter('id', 0) as string;
+            const orderId = this.getNodeParameter('id', item) as string;
 
             const requestData: ChannableRequestData = {
               method: 'GET',
@@ -110,8 +110,8 @@ export class Channable implements INodeType {
 
             returnData.push({ ...orderData[0] });
           } else if (operation === 'returnManual') {
-            const orderId = this.getNodeParameter('id', 0) as string;
-            const products = this.getNodeParameter('products', 0) as string;
+            const orderId = this.getNodeParameter('id', item) as string;
+            const products = this.getNodeParameter('products', item) as string;
 
             const requestData: ChannableRequestData = {
               method: 'POST',
@@ -131,7 +131,7 @@ export class Channable implements INodeType {
           }
         } else if (resource === 'stockUpdates') {
           if (operation === 'updateStock') {
-            const stocks = this.getNodeParameter('stocks', 0) as string;
+            const stocks = this.getNodeParameter('stocks', item) as string;
 
             const requestData: ChannableRequestData = {
               method: 'POST',
@@ -151,7 +151,7 @@ export class Channable implements INodeType {
           if (operation == 'list' || operation == 'listAnonymized') {
             const options = this.getNodeParameter(
               'additionalFields',
-              0,
+              item,
             ) as Record<string, boolean | string>;
 
             const qs: IDataObject = {
@@ -173,7 +173,7 @@ export class Channable implements INodeType {
 
             returnData.push({ returns });
           } else if (operation === 'getOne') {
-            const returnId = this.getNodeParameter('id', 0) as string;
+            const returnId = this.getNodeParameter('id', item) as string;
 
             const requestData: ChannableRequestData = {
               method: 'GET',
@@ -181,15 +181,15 @@ export class Channable implements INodeType {
               body: '',
             };
 
-            const returnData: IDataObject[] = await channableApiRequest.call(
+            const returnResult: IDataObject[] = await channableApiRequest.call(
               this,
               requestData,
               item,
             );
 
-            returnData.push({ returnData });
+            returnData.push({ ...returnResult[0] });
           } else if (operation === 'createTest') {
-            const order_id = this.getNodeParameter('id', 0) as number;
+            const order_id = this.getNodeParameter('id', item) as number;
 
             const requestData: ChannableRequestData = {
               method: 'POST',
@@ -199,16 +199,16 @@ export class Channable implements INodeType {
               },
             };
 
-            const returnData: IDataObject[] = await channableApiRequest.call(
+            const result: IDataObject[] = await channableApiRequest.call(
               this,
               requestData,
               item,
             );
 
-            returnData.push({ returnData });
+            returnData.push({ result });
           } else if (operation === 'update') {
-            const returnId = this.getNodeParameter('id', 0) as string;
-            const status = this.getNodeParameter('status', 0) as string;
+            const returnId = this.getNodeParameter('id', item) as string;
+            const status = this.getNodeParameter('status', item) as string;
 
             const requestData: ChannableRequestData = {
               method: 'POST',
@@ -218,13 +218,13 @@ export class Channable implements INodeType {
               },
             };
 
-            const returnData: IDataObject[] = await channableApiRequest.call(
+            const result: IDataObject[] = await channableApiRequest.call(
               this,
               requestData,
               item,
             );
 
-            returnData.push({ returnData });
+            returnData.push({ result });
           }
         }
       } catch (error) {
