@@ -34,7 +34,24 @@ panel.
 
 It supports these operations:
 
-- Encode a provided string into an barcode
+- Encode a provided string into a barcode
+
+The node outputs the barcode as an SVG image (`image/svg+xml`) in the binary output field.
+
+### Convert the barcode to PNG
+
+If you need a raster image, add the built-in **Edit Image** node after the Barcode node:
+
+1. Set **Operation** to **Resize**.
+2. Set **Resize Option** to **Percent** and **Width** and **Height** to `100`.
+3. Under **Options**, set **Format** to **png**.
+
+Set a **Background Color** in the Barcode node options if the PNG needs an opaque background. Without it, the
+background is transparent.
+
+> [!NOTE]
+> Up to version 0.x, the node returned a PNG image. Version 1.0 returns SVG so that the package works without
+> Node.js dependencies and can be verified for n8n Cloud.
 
 ## Compatibility
 

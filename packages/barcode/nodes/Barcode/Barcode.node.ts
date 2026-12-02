@@ -1,4 +1,4 @@
-import { toBuffer, type RenderOptions } from 'bwip-js';
+import type { RenderOptions } from 'bwip-js/generic';
 import type {
   IDataObject,
   IExecuteFunctions,
@@ -134,7 +134,7 @@ export class Barcode implements INodeType {
     group: ['transform'],
     version: 1,
     subtitle: '={{$parameter["name"]}}',
-    description: 'Create a Barcode image',
+    description: 'Create a Barcode image as SVG',
     defaults: {
       name: 'Barcode',
     },
@@ -152,7 +152,7 @@ export class Barcode implements INodeType {
             name: 'Create',
             value: 'create',
             action: 'Create a barcode',
-            description: 'Create a barcode image',
+            description: 'Create a barcode image as SVG',
           },
         ],
         default: 'create',
@@ -378,11 +378,12 @@ export class Barcode implements INodeType {
     const options = this.getNodeParameter('options', 0) as IDataObject;
 
     try {
-      const barcodeImageBuffer = await toBuffer(
-        buildRenderOptions(data, options),
-      );
+      // bwip-js/generic is ESM-only and has no Node.js dependencies; esbuild bundles the dynamic import
+      const { toSVG } = await import('bwip-js/generic');
+      const svg = toSVG(buildRenderOptions(data, options));
+      const barcodeImageBuffer = Buffer.from(svg, 'utf8');
       const barcodeImageBase64 = barcodeImageBuffer.toString('base64');
-      const mimeType = 'image/png';
+      const mimeType = 'image/svg+xml';
 
       returnData.push({
         json: {
@@ -392,7 +393,7 @@ export class Barcode implements INodeType {
         binary: {
           [output]: await this.helpers.prepareBinaryData(
             barcodeImageBuffer,
-            undefined,
+            'barcode.svg',
             mimeType,
           ),
         },
