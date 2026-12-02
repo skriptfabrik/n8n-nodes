@@ -9,6 +9,17 @@ const SCRIPT_PATH = realpathSync(fileURLToPath(import.meta.url));
 const SCRIPT_DIR = dirname(SCRIPT_PATH);
 const REPO_ROOT = resolve(SCRIPT_DIR, '..', '..');
 const PACKAGES_DIR = join(REPO_ROOT, 'packages');
+// Run the scanner installed as a root devDependency instead of fetching it via
+// npx: npm enforces the root devEngines (Node version) and refuses to run when
+// the CI runner uses a different Node version
+const SCANNER_CLI = join(
+  REPO_ROOT,
+  'node_modules',
+  '@n8n',
+  'scan-community-package',
+  'dist',
+  'cli.js',
+);
 
 function printHelp() {
   process.stdout.write(
@@ -131,8 +142,8 @@ function sleep(ms) {
 
 function runScanner(publishedPackageName) {
   const result = spawnSync(
-    'npx',
-    ['-y', '@n8n/scan-community-package', publishedPackageName],
+    process.execPath,
+    [SCANNER_CLI, publishedPackageName],
     {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
