@@ -1,5 +1,21 @@
 # Changelog
 
+## [barcode-1.0.0](https://github.com/skriptfabrik/n8n-nodes/compare/barcode-0.3.1...barcode-1.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+- The node now returns an SVG image (image/svg+xml)
+  instead of a PNG image. Add the built-in Edit Image node with output
+  format png after the Barcode node to get a PNG.
+
+### ✨ New Features
+
+- output barcode as SVG ([#1387](https://github.com/skriptfabrik/n8n-nodes/issues/1387)) ([56d0ed0](https://github.com/skriptfabrik/n8n-nodes/commit/56d0ed05e66351199b6bf909c17deab6f131267c))
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+
 ## [barcode-0.3.1](https://github.com/skriptfabrik/n8n-nodes/compare/barcode-0.3.0...barcode-0.3.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
