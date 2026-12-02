@@ -1,4 +1,3 @@
-import { configWithoutCloudSupport } from '@n8n/node-cli/eslint';
-import { defineConfig } from 'eslint/config';
+import { config } from '@n8n/node-cli/eslint';
 
-export default defineConfig([...configWithoutCloudSupport]);
+export default config;

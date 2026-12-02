@@ -26,6 +26,7 @@
     "dev": "n8n-node dev --external-n8n --custom-user-folder=$N8N_USER_FOLDER",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
+    "scan": "scan-community-package .",
     "test": "pnpm -s run build && node --test tests/**/*.test.cjs",
     "prepublishOnly": "n8n-node prerelease",
     "release": "semantic-release"
@@ -37,7 +38,7 @@
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
-    "strict": false,
+    "strict": true,
     "credentials": [],
     "nodes": [
       "dist/nodes/Barcode/Barcode.node.js"

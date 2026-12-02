@@ -23,13 +23,14 @@ function createContext(parameters, continueOnFail = false, options = {}) {
         return { name: 'Barcode' };
       },
       helpers: {
-        async prepareBinaryData(buffer, _fileName, mimeType) {
+        async prepareBinaryData(buffer, fileName, mimeType) {
           if (options.throwInPrepareBinaryData) {
             throw new Error('prepareBinaryData failed');
           }
 
           return {
             data: buffer.toString('base64'),
+            fileName,
             mimeType,
             fileSize: buffer.length,
           };
@@ -39,7 +40,7 @@ function createContext(parameters, continueOnFail = false, options = {}) {
   };
 }
 
-test('Barcode.execute returns PNG payload and binary output under selected field', async () => {
+test('Barcode.execute returns SVG payload and binary output under selected field', async () => {
   const node = new Barcode();
   const { context } = createContext({
     data: 'HELLO-123',
@@ -58,16 +59,40 @@ test('Barcode.execute returns PNG payload and binary output under selected field
   assert.equal(result[0].length, 1);
 
   const firstItem = result[0][0];
-  assert.equal(firstItem.json.mimeType, 'image/png');
+  assert.equal(firstItem.json.mimeType, 'image/svg+xml');
   assert.ok(
     typeof firstItem.json.data === 'string' && firstItem.json.data.length > 0,
   );
 
   assert.ok(firstItem.binary);
   assert.ok(firstItem.binary.barcodeOutput);
-  assert.equal(firstItem.binary.barcodeOutput.mimeType, 'image/png');
+  assert.equal(firstItem.binary.barcodeOutput.mimeType, 'image/svg+xml');
+  assert.equal(firstItem.binary.barcodeOutput.fileName, 'barcode.svg');
+
+  const svg = Buffer.from(firstItem.json.data, 'base64').toString('utf8');
+  assert.match(svg, /^<svg [^>]*viewBox="0 0 \d+ \d+"/);
+  assert.match(svg, /<path /);
   assert.ok(firstItem.binary.barcodeOutput.fileSize > 0);
   assert.equal(firstItem.pairedItem.item, 0);
+});
+
+test('Barcode.execute renders the background color into the SVG', async () => {
+  const node = new Barcode();
+  const { context } = createContext({
+    data: '4006381333931',
+    output: 'data',
+    options: {
+      format: 'EAN13',
+      background: '#ffffff',
+      barAndTextColor: '#112233',
+    },
+  });
+
+  const result = await node.execute.call(context);
+  const svg = Buffer.from(result[0][0].json.data, 'base64').toString('utf8');
+
+  assert.match(svg, /fill="#FFFFFF"/i);
+  assert.match(svg, /#112233/i);
 });
 
 test('buildRenderOptions translates legacy text and font options to bwip-js fields', () => {
