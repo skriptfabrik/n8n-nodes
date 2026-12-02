@@ -128,6 +128,101 @@ export class Channable implements INodeType {
             );
 
             returnData.push({ result });
+          } else if (operation === 'getAll') {
+            const returnAll = this.getNodeParameter(
+              'returnAll',
+              item,
+            ) as boolean;
+            const filters = this.getNodeParameter(
+              'filters',
+              item,
+            ) as IDataObject;
+
+            const qs: IDataObject = Object.fromEntries(
+              Object.entries(filters).filter(
+                ([, value]) =>
+                  value !== '' &&
+                  value !== false &&
+                  !(Array.isArray(value) && value.length === 0),
+              ),
+            );
+
+            if (!returnAll) {
+              qs.limit = this.getNodeParameter('limit', item) as number;
+            }
+
+            const requestData: ChannableRequestData = {
+              method: 'GET',
+              url: '/orders',
+              body: '',
+              qs,
+              apiVersion: 'v2',
+              paginate: returnAll,
+            };
+
+            const pages: IDataObject[] = await channableApiRequest.call(
+              this,
+              requestData,
+              item,
+            );
+
+            for (const page of pages) {
+              returnData.push(...((page.orders as IDataObject[]) ?? []));
+            }
+          } else if (operation === 'shipment') {
+            const orderId = this.getNodeParameter('id', item) as string;
+            const { order_item_ids, ...additionalFields } =
+              this.getNodeParameter('additionalFields', item) as IDataObject;
+
+            const body: IDataObject = {
+              tracking_code: this.getNodeParameter('trackingCode', item),
+              transporter: this.getNodeParameter('transporter', item),
+              ...additionalFields,
+            };
+
+            if (order_item_ids) {
+              body.order_item_ids = parseOrderItemIds(order_item_ids as string);
+            }
+
+            const requestData: ChannableRequestData = {
+              method: 'POST',
+              url: `/orders/${orderId}/shipment`,
+              body,
+            };
+
+            const result: IDataObject[] = await channableApiRequest.call(
+              this,
+              requestData,
+              item,
+            );
+
+            returnData.push({ result });
+          } else if (operation === 'cancel') {
+            const orderId = this.getNodeParameter('id', item) as string;
+            const { order_item_ids } = this.getNodeParameter(
+              'additionalFields',
+              item,
+            ) as IDataObject;
+
+            const body: IDataObject = {};
+
+            if (order_item_ids) {
+              body.order_item_ids = parseOrderItemIds(order_item_ids as string);
+            }
+
+            const requestData: ChannableRequestData = {
+              method: 'POST',
+              url: `/orders/${orderId}/cancel`,
+              body,
+            };
+
+            const result: IDataObject[] = await channableApiRequest.call(
+              this,
+              requestData,
+              item,
+            );
+
+            returnData.push({ result });
           }
         } else if (resource === 'stockUpdates') {
           if (operation === 'updateStock') {
@@ -242,4 +337,12 @@ export class Channable implements INodeType {
 
     return [this.helpers.returnJsonArray(returnData)];
   }
+}
+
+function parseOrderItemIds(value: string): number[] {
+  return value
+    .split(',')
+    .map((id) => id.trim())
+    .filter((id) => id.length > 0)
+    .map((id) => Number(id));
 }
