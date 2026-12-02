@@ -48,6 +48,14 @@ It supports these operations:
 The provided credential can be used to authenticate with OTTO Market. Choose the **Production** or **Sandbox**
 environment in the credential. The sandbox needs its own credentials.
 
+The credential supports two grant types:
+
+- **Client Credentials (recommended):** Client ID and client secret of an app that you create in the OTTO Partner
+  Connect portal, see [Authorization](https://api.otto.market/docs/sellers-integration). Select the scopes the token
+  is requested for (Orders, Products, Returns). They must be enabled for the app.
+- **Password (legacy):** Username and password of an OTTO Market API user. OTTO no longer documents this grant type.
+  Existing credentials keep using it.
+
 Requests that fail because of the API rate limit (HTTP 429) are retried up to five times. The node waits as long as
 the `Retry-After` header asks for, or with an increasing delay if the header is missing.
 
