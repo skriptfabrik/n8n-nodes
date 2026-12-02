@@ -35,7 +35,7 @@ const initialRetryDelay = 1000;
 /** Upper bound for a single wait, also for a `Retry-After` value. */
 const maxRetryDelay = 60000;
 
-export async function getOttoMarketBaseUrl(
+async function getOttoMarketBaseUrl(
   this: IExecuteFunctions,
 ): Promise<string> {
   const credentials = await this.getCredentials(credentialIdentifier);
