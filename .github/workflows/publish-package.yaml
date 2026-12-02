@@ -65,4 +65,4 @@ jobs:
         working-directory: packages/${{ github.event.inputs.node-package }}
 
       - name: 🛡 Scan published node package including provenance
-        run: node tools/scripts/verify-cloud-readiness.mjs "${{ github.event.inputs.node-package }}"
+        run: node tools/scripts/verify-cloud-readiness.mjs "${{ github.event.inputs.node-package }}" --retries 10 --delay-ms 30000
