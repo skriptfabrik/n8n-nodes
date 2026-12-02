@@ -1,5 +1,11 @@
 # Changelog
 
+## [headwind-mdm-0.2.2](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.2.1...headwind-mdm-0.2.2) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+
 ## [headwind-mdm-0.2.1](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.2.0...headwind-mdm-0.2.1) (2026-12-01)
 
 ### 🐛 Bug Fixes
