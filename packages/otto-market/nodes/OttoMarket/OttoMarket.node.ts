@@ -261,6 +261,9 @@ export class OttoMarket implements INodeType {
   }
 }
 
+/** Maximum number of position items per accept or reject request. */
+const maxPositionItems = 200;
+
 const positionItemsExample =
   'Example: [{"positionItemId": "...", "salesOrderId": "...", "reason": "RETURN_RECEIVED"}]';
 
@@ -295,6 +298,17 @@ function parsePositionItems(
       {
         itemIndex,
         description: positionItemsExample,
+      },
+    );
+  }
+
+  if (positionItems.length > maxPositionItems) {
+    throw new NodeOperationError(
+      this.getNode(),
+      `Position Items can contain at most ${maxPositionItems} items, but contains ${positionItems.length}`,
+      {
+        itemIndex,
+        description: `The OTTO Market API accepts or rejects up to ${maxPositionItems} position items per request. Split them across several input items.`,
       },
     );
   }
