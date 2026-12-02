@@ -8,7 +8,10 @@ import { NodeOperationError, PaginationOptions } from 'n8n-workflow';
 export type ChannableRequestData = Pick<
   IHttpRequestOptions,
   'url' | 'method' | 'body' | 'qs'
->;
+> & {
+  apiVersion?: 'v1' | 'v2';
+  paginate?: boolean;
+};
 
 interface ChannableResponse extends IDataObject {
   links?: [{ rel: string; href: string }];
@@ -33,17 +36,26 @@ export async function channableApiRequest<T extends ChannableResponse[]>(
 
   const limit = 100;
 
-  const paginationData: PaginationOptions = {
-    continue: `={{ ($response.body.total && ($response.body.total > ($pageCount * ${limit})))}}`,
-    request: {
-      qs: {
-        limit,
-        offset: `={{ ($pageCount * ${limit}) }}`,
-      },
-    },
-    // Ratelimit of 2 requests per second
-    requestInterval: 550,
-  };
+  const { apiVersion = 'v1', paginate = true } = requestData;
+
+  const paginationData: PaginationOptions = paginate
+    ? {
+        continue: `={{ ($response.body.total && ($response.body.total > ($pageCount * ${limit})))}}`,
+        request: {
+          qs: {
+            limit,
+            offset: `={{ ($pageCount * ${limit}) }}`,
+          },
+        },
+        // Ratelimit of 2 requests per second
+        requestInterval: 550,
+      }
+    : {
+        continue: false,
+        request: {},
+        requestInterval: 0,
+        maxRequests: 1,
+      };
 
   return (await this.helpers.requestWithAuthenticationPaginated
     .call(
@@ -55,8 +67,9 @@ export async function channableApiRequest<T extends ChannableResponse[]>(
         },
         method: requestData.method,
         body: requestData.body,
-        url: `${baseUrl}/v1/companies/${credentials.companyId}/projects/${projectId}${requestData.url}`,
+        url: `${baseUrl}/${apiVersion}/companies/${credentials.companyId}/projects/${projectId}${requestData.url}`,
         qs: requestData.qs || {},
+        qsStringifyOptions: { arrayFormat: 'repeat' },
       },
       itemIndex,
       paginationData,

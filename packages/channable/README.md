@@ -38,6 +38,9 @@ panel.
 It supports these operations:
 
 - Retrieve a order with the given ID
+- Retrieve a list of orders
+- Update the shipment of an order
+- Cancel an order
 - Return a order manually with the given ID
 - Create a test return
 - Retrieve a single return with the given ID
