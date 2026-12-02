@@ -149,3 +149,6 @@ jobs:
 
       - name: 🔨 Run build of projects affected by changes
         run: pnpm -s run build --affected --continue
+
+      - name: 🛡 Scan community packages affected by changes
+        run: pnpm -s run scan --affected --continue
