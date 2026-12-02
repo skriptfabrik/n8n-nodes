@@ -246,6 +246,10 @@ export class OttoMarket implements INodeType {
         }
 
         if (error instanceof NodeOperationError) {
+          // Wrapping an existing NodeOperationError returns it unchanged,
+          // without the item index, so set it on the error itself.
+          error.context.itemIndex = item;
+
           throw new NodeOperationError(this.getNode(), error);
         }
 
@@ -256,6 +260,9 @@ export class OttoMarket implements INodeType {
     return [this.helpers.returnJsonArray(returnData)];
   }
 }
+
+const positionItemsExample =
+  'Example: [{"positionItemId": "...", "salesOrderId": "...", "reason": "RETURN_RECEIVED"}]';
 
 /**
  * Returns the position items of an accept or reject operation as an array.
@@ -276,7 +283,7 @@ function parsePositionItems(
       throw new NodeOperationError(
         this.getNode(),
         'Position Items must be valid JSON',
-        { itemIndex },
+        { itemIndex, description: positionItemsExample },
       );
     }
   }
@@ -287,8 +294,7 @@ function parsePositionItems(
       'Position Items must be a non-empty JSON array',
       {
         itemIndex,
-        description:
-          'Example: [{"positionItemId": "...", "salesOrderId": "...", "reason": "RETURN_RECEIVED"}]',
+        description: positionItemsExample,
       },
     );
   }
