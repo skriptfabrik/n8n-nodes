@@ -1,5 +1,24 @@
 # Changelog
 
+## [otto-market-0.4.0](https://github.com/skriptfabrik/n8n-nodes/compare/otto-market-0.3.0...otto-market-0.4.0) (2026-12-02)
+
+### ✨ New Features
+
+- add sandbox, rate limit retries and product operations ([#1400](https://github.com/skriptfabrik/n8n-nodes/issues/1400)) ([a97ce26](https://github.com/skriptfabrik/n8n-nodes/commit/a97ce2686e250267bc4998b7c51fb0848c3b2075))
+- support the client credentials grant ([#1406](https://github.com/skriptfabrik/n8n-nodes/issues/1406)) ([9f1c0e1](https://github.com/skriptfabrik/n8n-nodes/commit/9f1c0e1aa25851634636cb449c1796ee0d260e76))
+
+### 🐛 Bug Fixes
+
+- add node codex file ([#1408](https://github.com/skriptfabrik/n8n-nodes/issues/1408)) ([a610137](https://github.com/skriptfabrik/n8n-nodes/commit/a6101373c23ea18e563f9243bc04903a86aa88d9))
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+- do not export base URL helper ([#1400](https://github.com/skriptfabrik/n8n-nodes/issues/1400)) ([476d3af](https://github.com/skriptfabrik/n8n-nodes/commit/476d3afff98088e057557de96616b1d1b5fe031e))
+- keep item index and show example for invalid position items ([#1404](https://github.com/skriptfabrik/n8n-nodes/issues/1404)) ([ba59c36](https://github.com/skriptfabrik/n8n-nodes/commit/ba59c365ee5f1bb1e73fe07cf61ddb8546e9f64e))
+- keep item index on API errors ([#1400](https://github.com/skriptfabrik/n8n-nodes/issues/1400)) ([c8f67db](https://github.com/skriptfabrik/n8n-nodes/commit/c8f67db2da207c00fb85aa05313a5d461446132e))
+- read parameters per input item ([#1398](https://github.com/skriptfabrik/n8n-nodes/issues/1398)) ([c41d697](https://github.com/skriptfabrik/n8n-nodes/commit/c41d6971c30e0bd2c3b559a8b2880a79e65cb8d2))
+- reject more than 200 position items ([#1404](https://github.com/skriptfabrik/n8n-nodes/issues/1404)) ([02beacd](https://github.com/skriptfabrik/n8n-nodes/commit/02beacd0cc8f86945d05d450f27a04cf7e82190d))
+- test credentials with an API of the selected scopes ([#1406](https://github.com/skriptfabrik/n8n-nodes/issues/1406)) ([8718151](https://github.com/skriptfabrik/n8n-nodes/commit/871815189ec677eb048701eb537626bcc25c0865))
+- use returns API v3 and send position items as array ([#1404](https://github.com/skriptfabrik/n8n-nodes/issues/1404)) ([eeccc8a](https://github.com/skriptfabrik/n8n-nodes/commit/eeccc8a3fa0a15c3333f53c8113e935fea18e979))
+
 ## [otto-market-0.3.0](https://github.com/skriptfabrik/n8n-nodes/compare/otto-market-0.2.0...otto-market-0.3.0) (2026-12-01)
 
 ### ✨ New Features
