@@ -115,6 +115,90 @@ export const projectFields: INodeProperties[] = [
         default: '',
         description: 'Note about the project',
       },
+      {
+        displayName: 'Time Estimate',
+        name: 'timeEstimate',
+        type: 'fixedCollection',
+        default: {},
+        placeholder: 'Add Time Estimate',
+        description:
+          'Time estimate of the project, set via the dedicated project estimate endpoint',
+        options: [
+          {
+            displayName: 'Time Estimate',
+            name: 'values',
+            values: [
+              {
+                displayName: 'Active',
+                name: 'active',
+                type: 'boolean',
+                default: true,
+                description: 'Whether the time estimate is active',
+              },
+              {
+                displayName: 'Estimate',
+                name: 'estimate',
+                type: 'string',
+                default: '',
+                placeholder: 'PT1H30M',
+                description:
+                  'Estimated duration in ISO-8601 format, e.g. PT1H30M. Only used for manual estimates.',
+              },
+              {
+                displayName: 'Include Non-Billable',
+                name: 'includeNonBillable',
+                type: 'boolean',
+                default: false,
+                description:
+                  'Whether non-billable time is included in the estimate',
+              },
+              {
+                displayName: 'Reset Option',
+                name: 'resetOption',
+                type: 'options',
+                options: [
+                  {
+                    name: 'Monthly',
+                    value: 'MONTHLY',
+                  },
+                  {
+                    name: 'Never',
+                    value: '',
+                  },
+                  {
+                    name: 'Weekly',
+                    value: 'WEEKLY',
+                  },
+                  {
+                    name: 'Yearly',
+                    value: 'YEARLY',
+                  },
+                ],
+                default: '',
+                description: 'Whether and how often the estimate is reset',
+              },
+              {
+                displayName: 'Type',
+                name: 'type',
+                type: 'options',
+                options: [
+                  {
+                    name: 'Auto',
+                    value: 'AUTO',
+                    description: 'Estimate calculated from the task estimates',
+                  },
+                  {
+                    name: 'Manual',
+                    value: 'MANUAL',
+                    description: 'Estimate for the entire project',
+                  },
+                ],
+                default: 'MANUAL',
+              },
+            ],
+          },
+        ],
+      },
     ],
   },
 ];
