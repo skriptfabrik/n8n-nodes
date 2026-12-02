@@ -40,10 +40,16 @@ It supports these operations:
 - Retrieve a list of returns
 - Accept a return
 - Reject a return
+- Retrieve a product variation by its SKU
+- Retrieve a list of product variations
 
 ## Credentials
 
-The provided credential can be used to authenticate with OTTO Market.
+The provided credential can be used to authenticate with OTTO Market. Choose the **Production** or **Sandbox**
+environment in the credential. The sandbox needs its own credentials.
+
+Requests that fail because of the API rate limit (HTTP 429) are retried up to five times. The node waits as long as
+the `Retry-After` header asks for, or with an increasing delay if the header is missing.
 
 ## Compatibility
 

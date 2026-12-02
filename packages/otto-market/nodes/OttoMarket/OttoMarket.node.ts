@@ -3,6 +3,10 @@ import {
   ordersFields,
 } from './Descriptions/OrdersDescription';
 import {
+  productsOperations,
+  productsFields,
+} from './Descriptions/ProductsDescription';
+import {
   returnsOperations,
   returnsFields,
 } from './Descriptions/ReturnsDescription';
@@ -56,6 +60,10 @@ export class OttoMarket implements INodeType {
             value: 'orders',
           },
           {
+            name: 'Product',
+            value: 'products',
+          },
+          {
             name: 'Return',
             value: 'returns',
           },
@@ -67,6 +75,8 @@ export class OttoMarket implements INodeType {
       ...returnsFields,
       ...ordersOperations,
       ...ordersFields,
+      ...productsOperations,
+      ...productsFields,
     ],
   };
 
@@ -98,6 +108,76 @@ export class OttoMarket implements INodeType {
             );
 
             returnData.push({ orderData });
+          }
+        } else if (resource === 'products') {
+          if (operation === 'getOne') {
+            const sku = this.getNodeParameter('sku', item) as string;
+
+            const [product] = await ottoMarketApiRequest.call(
+              this,
+              {
+                method: 'GET',
+                uri: `/v5/products/${encodeURIComponent(sku)}`,
+                body: '',
+              },
+              item,
+            );
+
+            returnData.push(product);
+          } else if (operation === 'list') {
+            const returnAll = this.getNodeParameter(
+              'returnAll',
+              item,
+            ) as boolean;
+            const limit = returnAll
+              ? Infinity
+              : (this.getNodeParameter('limit', item) as number);
+            const filters = this.getNodeParameter(
+              'filters',
+              item,
+              {},
+            ) as IDataObject;
+
+            const query = new URLSearchParams({
+              limit: String(Math.min(limit, 100)),
+            });
+
+            for (const [key, value] of Object.entries(filters)) {
+              if (value !== '') {
+                query.set(key, String(value));
+              }
+            }
+
+            const countVariations = (pages: IDataObject[]) =>
+              pages.reduce(
+                (count, page) =>
+                  count +
+                  ((page.productVariations as IDataObject[] | undefined)
+                    ?.length ?? 0),
+                0,
+              );
+
+            const pages = await ottoMarketApiRequest.call(
+              this,
+              {
+                method: 'GET',
+                uri: `/v5/products?${query.toString()}`,
+                body: '',
+              },
+              item,
+              {
+                stopPagination: (fetched) => countVariations(fetched) >= limit,
+              },
+            );
+
+            const productVariations = pages
+              .flatMap(
+                (page) =>
+                  (page.productVariations as IDataObject[] | undefined) ?? [],
+              )
+              .slice(0, limit);
+
+            returnData.push(...productVariations);
           }
         } else if (resource === 'returns') {
           if (operation == 'list') {
