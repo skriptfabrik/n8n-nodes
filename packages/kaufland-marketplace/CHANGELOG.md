@@ -1,5 +1,11 @@
 # Changelog
 
+## [kaufland-marketplace-0.4.1](https://github.com/skriptfabrik/n8n-nodes/compare/kaufland-marketplace-0.4.0...kaufland-marketplace-0.4.1) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+
 ## [kaufland-marketplace-0.4.0](https://github.com/skriptfabrik/n8n-nodes/compare/kaufland-marketplace-0.3.0...kaufland-marketplace-0.4.0) (2026-12-01)
 
 ### ✨ New Features
