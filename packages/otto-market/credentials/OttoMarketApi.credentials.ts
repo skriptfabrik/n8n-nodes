@@ -125,7 +125,7 @@ export class OttoMarketApi implements ICredentialType {
       },
       default: ['orders', 'products', 'returns'],
       description:
-        'The APIs the access token is requested for. They must be enabled for the app. The credential test needs the Products scope.',
+        'The APIs the access token is requested for. Select at least one. They must be enabled for the app.',
     },
     {
       displayName: 'Username',
@@ -171,6 +171,15 @@ export class OttoMarketApi implements ICredentialType {
     this: IHttpRequestHelper,
     credentials: ICredentialDataDecryptedObject,
   ) {
+    if (
+      credentials['grantType'] === 'clientCredentials' &&
+      ((credentials['scopes'] as string[] | undefined) ?? []).length === 0
+    ) {
+      throw new Error(
+        'Select at least one scope in the OTTO Market credential',
+      );
+    }
+
     const response = (await this.helpers.httpRequest({
       method: 'POST',
       url:
@@ -216,7 +225,9 @@ export class OttoMarketApi implements ICredentialType {
     request: {
       baseURL:
         '={{ $credentials.environment === "sandbox" ? "https://sandbox.api.otto.market" : "https://api.otto.market" }}',
-      url: '/v5/products',
+      // Request an API the token has a scope for, preferring products as
+      // before. Password grant tokens are not limited by scopes.
+      url: '={{ $credentials.grantType !== "clientCredentials" || ($credentials.scopes ?? []).includes("products") ? "/v5/products" : ($credentials.scopes ?? []).includes("orders") ? "/v4/orders" : "/v3/returns" }}',
       qs: {
         limit: 1,
       },
