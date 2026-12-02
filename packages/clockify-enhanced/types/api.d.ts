@@ -13,7 +13,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add photo */
+    /** Add a photo */
     post: operations['uploadImage'];
     delete?: never;
     options?: never;
@@ -48,7 +48,7 @@ export interface paths {
     /** Get all my workspaces */
     get: operations['getWorkspacesOfUser'];
     put?: never;
-    /** Add workspace */
+    /** Add a workspace */
     post: operations['createWorkspace'];
     delete?: never;
     options?: never;
@@ -80,7 +80,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all webhooks for addon on workspace */
+    /** Get all webhooks for addon on a workspace */
     get: operations['getAddonWebhooks'];
     put?: never;
     post?: never;
@@ -98,9 +98,12 @@ export interface paths {
       cookie?: never;
     };
     /** Get approval requests */
-    get: operations['getApprovalGroups'];
+    get: operations['getApprovalRequests'];
     put?: never;
-    /** Submit approval request */
+    /**
+     * Submit approval request
+     * @deprecated
+     */
     post: operations['createApprrovalRequest'];
     delete?: never;
     options?: never;
@@ -117,7 +120,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Re-submit rejected/withdrawn entries/expenses for approval */
+    /** Submit non pending/approved entries/expenses for approval to an existing approval request */
     post: operations['resubmitApprovalRequest'];
     delete?: never;
     options?: never;
@@ -134,8 +137,11 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Submit approval request for user */
-    post: operations['createApprovalForOther'];
+    /**
+     * Submit approval request for user
+     * @deprecated
+     */
+    post: operations['createApprovalForOtherDeprecated'];
     delete?: never;
     options?: never;
     head?: never;
@@ -151,8 +157,25 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Re-submit rejected/withdrawn entries/expenses for approval for user */
+    /** Re-submit rejected/withdrawn entries/expenses for an approval of a user */
     post: operations['resubmitApprovalRequestForOther'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/approval-requests/users/{userId}/{type}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Submit approval request for user with type */
+    post: operations['createApprovalForOtherWithType'];
     delete?: never;
     options?: never;
     head?: never;
@@ -172,8 +195,25 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Update approval request */
+    /** Update an approval request */
     patch: operations['updateApprovalStatus'];
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/approval-requests/{type}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Submit approval request with type */
+    post: operations['createApprrovalRequest_1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/v1/workspaces/{workspaceId}/clients': {
@@ -183,7 +223,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find clients on workspace */
+    /** Find clients on a workspace */
     get: operations['getClients'];
     put?: never;
     /** Add a new client */
@@ -201,12 +241,12 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get client by ID */
+    /** Get a client by ID */
     get: operations['getClient'];
-    /** Update client */
+    /** Update a client */
     put: operations['updateClient'];
     post?: never;
-    /** Delete client */
+    /** Delete a client */
     delete: operations['deleteClient'];
     options?: never;
     head?: never;
@@ -237,10 +277,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get custom fields on workspace */
+    /** Get custom fields on a workspace */
     get: operations['ofWorkspace'];
     put?: never;
-    /** Create custom fields on workspace */
+    /** Create custom fields on a workspace */
     post: operations['create'];
     delete?: never;
     options?: never;
@@ -256,11 +296,80 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Set custom field as required */
+    /** Update custom field on workspace */
     put: operations['editCustomField'];
     post?: never;
-    /** Delete custom field */
+    /** Delete a custom field */
     delete: operations['delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/entities/created': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Created entities (Experimental)
+     * @description Retrieves records from the database collection that were created within a specified date range.
+     *     The date range is determined by two parameters: start and end.
+     */
+    get: operations['getCreatedEntityInfo'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/entities/deleted': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Deleted entities (Experimental)
+     * @description Retrieves a list of record(s) that were deleted within a specified date range.
+     *     The date range is determined by the two parameters start and end.
+     *
+     *     > ### 💡 Note
+     *     > Deleted entities will be updated and reflected in this endpoint approximately one minute after the deletion occurs. Also, entities that are created and deleted within the request date range will not appear in the /deleted endpoint.
+     */
+    get: operations['getDeletedEntityInfo'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/entities/updated': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Updated entities (Experimental)
+     * @description Retrieves records that were updated within the specified date range.
+     *     The date range is determined by the two parameters: start and end.
+     *
+     *     > ### 💡 Note
+     *     > If an entity is both created and updated within the requested date range, it will be excluded from the /updated endpoint results.
+     */
+    get: operations['getUpdatedEntityInfo'];
+    put?: never;
+    post?: never;
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -273,10 +382,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all expenses on workspace */
+    /** Get all expenses on a workspace */
     get: operations['getExpenses'];
     put?: never;
-    /** Create expense */
+    /** Create an expense */
     post: operations['createExpense'];
     delete?: never;
     options?: never;
@@ -294,7 +403,7 @@ export interface paths {
     /** Get all expense categories */
     get: operations['getCategories'];
     put?: never;
-    /** Add expense category */
+    /** Add an expense category */
     post: operations['createExpenseCategory'];
     delete?: never;
     options?: never;
@@ -310,10 +419,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update expense category */
+    /** Update an expense category */
     put: operations['updateCategory'];
     post?: never;
-    /** Delete expense category */
+    /** Delete an expense category */
     delete: operations['deleteCategory'];
     options?: never;
     head?: never;
@@ -333,7 +442,7 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Archive expense category */
+    /** Archive an expense category */
     patch: operations['updateExpenseCategoryStatus'];
     trace?: never;
   };
@@ -344,12 +453,12 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get expense by ID */
+    /** Get an expense by ID */
     get: operations['getExpense'];
-    /** Update expense */
+    /** Update an expense */
     put: operations['updateExpense'];
     post?: never;
-    /** Delete expense */
+    /** Delete an expense */
     delete: operations['deleteExpense'];
     options?: never;
     head?: never;
@@ -363,7 +472,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Download receipt */
+    /** Download a receipt */
     get: operations['downloadFile'];
     put?: never;
     post?: never;
@@ -380,10 +489,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get holidays on workspace */
+    /** Get holidays on a workspace */
     get: operations['getHolidays'];
     put?: never;
-    /** Create holiday */
+    /** Create a holiday */
     post: operations['createHoliday'];
     delete?: never;
     options?: never;
@@ -398,7 +507,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get holiday in specific period */
+    /** Get holidays in a specific period */
     get: operations['getHolidaysInPeriod'];
     put?: never;
     post?: never;
@@ -416,10 +525,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update holiday */
+    /** Update a holiday */
     put: operations['updateHoliday'];
     post?: never;
-    /** Delete holiday */
+    /** Delete a holiday */
     delete: operations['deleteHoliday'];
     options?: never;
     head?: never;
@@ -450,10 +559,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all invoices on workspace */
+    /** Get all invoices on a workspace */
     get: operations['getInvoices'];
     put?: never;
-    /** Add invoice */
+    /** Add an invoice */
     post: operations['createInvoice'];
     delete?: never;
     options?: never;
@@ -485,9 +594,14 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get invoice in another language */
+    /** Get invoice settings */
     get: operations['getInvoiceSettings'];
-    /** Change invoice language */
+    /**
+     * Change invoice settings
+     * @description To update settings, first perform a `GET` request to ``/v1/workspaces/{workspaceId}/invoices/settings`` to retrieve the object's current state. Next, modify only the specific fields you wish to change while leaving the rest of the structure intact. Finally, send that modified payload back to the server using a PUT request to overwrite and update the resource.
+     *
+     *     Important: You must echo back the full payload returned by the initial `GET` request; Because PUT replaces the entire resource, any omitted fields will be overwritten with default values or cleared entirely.
+     */
     put: operations['updateInvoiceSettings'];
     post?: never;
     delete?: never;
@@ -503,12 +617,12 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get invoice by ID */
+    /** Get an invoice by ID */
     get: operations['getInvoice'];
-    /** Send invoice */
+    /** Update an invoice */
     put: operations['updateInvoice'];
     post?: never;
-    /** Delete invoice */
+    /** Delete an invoice */
     delete: operations['deleteInvoice'];
     options?: never;
     head?: never;
@@ -524,7 +638,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Duplicate invoice */
+    /** Duplicate an invoice */
     post: operations['duplicateInvoice'];
     delete?: never;
     options?: never;
@@ -539,11 +653,62 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Export invoice */
+    /** Export an invoice */
     get: operations['exportInvoice'];
     put?: never;
     post?: never;
     delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/invoices/{invoiceId}/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add item to an invoice */
+    post: operations['addInvoiceItem'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/invoices/{invoiceId}/items/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Import time entries and expenses to an invoice */
+    post: operations['importTimeEntriesAndExpenses'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/invoices/{invoiceId}/items/{order}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete item from an invoice */
+    delete: operations['removeInvoiceItem'];
     options?: never;
     head?: never;
     patch?: never;
@@ -556,10 +721,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get payments for invoice */
+    /** Get payments for an invoice */
     get: operations['getPaymentsForInvoice'];
     put?: never;
-    /** Add payment to invoice */
+    /** Add payment to an invoice */
     post: operations['createInvoicePayment'];
     delete?: never;
     options?: never;
@@ -577,7 +742,7 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete payment from invoice */
+    /** Delete payment from an invoice */
     delete: operations['deletePaymentById'];
     options?: never;
     head?: never;
@@ -597,8 +762,25 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Change invoice status */
+    /** Change an invoice status */
     patch: operations['changeInvoiceStatus'];
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/limited-users': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add limited users */
+    post: operations['addLimitedUsers'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/v1/workspaces/{workspaceId}/member-profile/{userId}': {
@@ -608,32 +790,15 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get member's profile */
+    /** Get a member's profile */
     get: operations['getMemberProfile'];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    /** Update member's profile */
+    /** Update a member's profile */
     patch: operations['updateMemberProfileWithAdditionalData'];
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/member-profile/{userId}/email': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    /** Update user's email */
-    put: operations['changeUserMemberEmail'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
     trace?: never;
   };
   '/v1/workspaces/{workspaceId}/projects': {
@@ -643,11 +808,28 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all projects on workspace */
+    /** Get all projects on a workspace */
     get: operations['getProjects'];
     put?: never;
     /** Add a new project */
     post: operations['createNewProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/projects/from-template': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create project from a template */
+    post: operations['createProjectFromTemplate'];
     delete?: never;
     options?: never;
     head?: never;
@@ -661,12 +843,12 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find project by ID */
+    /** Find a project by ID */
     get: operations['getProject'];
-    /** Update project on workspace */
+    /** Update a project on a workspace */
     put: operations['updateProject'];
     post?: never;
-    /** Delete project from workspace */
+    /** Delete a project from a workspace */
     delete: operations['deleteProject'];
     options?: never;
     head?: never;
@@ -680,7 +862,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get custom fields on project */
+    /** Get custom fields on a project */
     get: operations['getCustomFieldsOfProject'];
     put?: never;
     post?: never;
@@ -700,11 +882,11 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove custom field from project */
+    /** Remove custom field from a project */
     delete: operations['removeDefaultValueOfProject'];
     options?: never;
     head?: never;
-    /** Update custom field on project */
+    /** Update custom field on a project */
     patch: operations['editProjectCustomFieldDefaultValue'];
     trace?: never;
   };
@@ -750,10 +932,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find tasks on project */
+    /** Find tasks on a project */
     get: operations['getTasks'];
     put?: never;
-    /** Add a new task on project */
+    /** Add a new task on a project */
     post: operations['createTask'];
     delete?: never;
     options?: never;
@@ -769,7 +951,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update task cost rate */
+    /** Update a task's cost rate */
     put: operations['setTaskCostRate'];
     post?: never;
     delete?: never;
@@ -786,7 +968,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update task billable rate */
+    /** Update a task's billable rate */
     put: operations['setTaskHourlyRate'];
     post?: never;
     delete?: never;
@@ -802,12 +984,12 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get task by id */
+    /** Get a task by id */
     get: operations['getTask'];
-    /** Update task on project */
+    /** Update a task on a project */
     put: operations['updateTask'];
     post?: never;
-    /** Delete task from project */
+    /** Delete a task from a project */
     delete: operations['deleteTask'];
     options?: never;
     head?: never;
@@ -827,7 +1009,7 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Update project template */
+    /** Update a project template */
     patch: operations['updateIsProjectTemplate'];
     trace?: never;
   };
@@ -839,7 +1021,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update project user cost rate */
+    /** Update project user's cost rate */
     put: operations['addUsersCostRate'];
     post?: never;
     delete?: never;
@@ -856,7 +1038,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update project user billable rate */
+    /** Update a project user's billable rate */
     put: operations['addUsersHourlyRate'];
     post?: never;
     delete?: never;
@@ -889,10 +1071,14 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all scheduled assignments per project */
+    /**
+     * Get all scheduled assignments per project
+     * @deprecated
+     */
     get: operations['getProjectTotals'];
     put?: never;
-    post?: never;
+    /** Get all scheduled assignments per project */
+    post: operations['getFilteredProjectTotals'];
     delete?: never;
     options?: never;
     head?: never;
@@ -942,7 +1128,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Create recurring assignment */
+    /** Create assignment */
     post: operations['createRecurring'];
     delete?: never;
     options?: never;
@@ -960,11 +1146,11 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete recurring assignment */
+    /** Delete assignment */
     delete: operations['deleteRRecurringAssignment'];
     options?: never;
     head?: never;
-    /** Update recurring assignment */
+    /** Update assignment */
     patch: operations['editRecurring'];
     trace?: never;
   };
@@ -976,7 +1162,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Change recurring period */
+    /** Change the recurring period */
     put: operations['editRecurringPeriod'];
     post?: never;
     delete?: never;
@@ -1028,7 +1214,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Copy scheduled assignment */
+    /** Copy a scheduled assignment */
     post: operations['copyAssignment'];
     delete?: never;
     options?: never;
@@ -1043,7 +1229,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find tags on workspace */
+    /** Find tags on a workspace */
     get: operations['getTags'];
     put?: never;
     /** Add a new tag */
@@ -1061,16 +1247,68 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get tag by ID */
+    /** Get a tag by ID */
     get: operations['getTag'];
-    /** Update tag */
+    /** Update a tag */
     put: operations['updateTag'];
     post?: never;
-    /** Delete tag */
+    /** Delete a tag */
     delete: operations['deleteTag'];
     options?: never;
     head?: never;
     patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/templates': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get all templates on a workspace
+     * @deprecated
+     */
+    get: operations['getTemplates'];
+    put?: never;
+    /**
+     * Create templates on a workspace
+     * @deprecated
+     */
+    post: operations['createMany'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/templates/{templateId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get template by ID on a workspace
+     * @deprecated
+     */
+    get: operations['getTemplate'];
+    put?: never;
+    post?: never;
+    /**
+     * Delete a template
+     * @deprecated
+     */
+    delete: operations['delete_1'];
+    options?: never;
+    head?: never;
+    /**
+     * Update a template
+     * @deprecated
+     */
+    patch: operations['update'];
     trace?: never;
   };
   '/v1/workspaces/{workspaceId}/time-entries': {
@@ -1082,8 +1320,28 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a new time entry */
+    /**
+     * Add a new time entry
+     * @description Important: if workspace has time entry custom fields configured that are marked as required you must provide them in the `customFields` array.
+     */
     post: operations['createTimeEntry'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-entries/batch': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Get multiple time entries on a workspace */
+    post: operations['getMultipleTimeEntries'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1114,7 +1372,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all in progress time entries on workspace */
+    /** Get all in progress time entries on a workspace */
     get: operations['getInProgressTimeEntries'];
     put?: never;
     post?: never;
@@ -1131,13 +1389,207 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a specific time entry on workspace */
+    /** Get a specific time entry on a workspace */
     get: operations['getTimeEntry'];
-    /** Update time entry on workspace */
+    /** Update time entry on a workspace */
     put: operations['updateTimeEntry'];
     post?: never;
-    /** Delete time entry from workspace */
+    /** Delete a time entry from a workspace */
     delete: operations['deleteTimeEntry'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/balance/assignment': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Creates a new balance assignment for a user in policy */
+    post: operations['createBalanceAssignment'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/balance/assignment/user/{userId}/policy/{policyId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get all balance assignments of a user in policy */
+    get: operations['getBalanceAssignmentsForUserAndPolicy'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/balance/assignment/{balanceAssignmentId}/user/{userId}/policy/{policyId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /** Updates a specific balance assignment */
+    put: operations['updateBalanceAssignment'];
+    post?: never;
+    /** Deletes a specific balance assignment */
+    delete: operations['deleteBalanceAssignment'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/balance/policy/{policyId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get balances for a policy */
+    get: operations['getBalancesForPolicy'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Update a balance */
+    patch: operations['updateBalance'];
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/balance/user/{userId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get balance for a user */
+    get: operations['getBalancesForUser'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/policies': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get policies on a workspace */
+    get: operations['findPoliciesForWorkspace'];
+    put?: never;
+    /** Create a time off policy */
+    post: operations['createPolicy'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/policies/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get a time off policy */
+    get: operations['getPolicy'];
+    /** Update a policy */
+    put: operations['updatePolicy'];
+    post?: never;
+    /** Delete a policy */
+    delete: operations['deletePolicy'];
+    options?: never;
+    head?: never;
+    /** Change a policy status */
+    patch: operations['updatePolicyStatus'];
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/policies/{policyId}/requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a time off request */
+    post: operations['createTimeOffRequest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/policies/{policyId}/requests/{requestId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete a time off request */
+    delete: operations['deleteTimeOffRequest'];
+    options?: never;
+    head?: never;
+    /** Change a time off request status */
+    patch: operations['changeTimeOffRequestStatus'];
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/policies/{policyId}/users/{userId}/requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a time off request for a user */
+    post: operations['createTimeOffRequestForOther'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/time-off/requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Get all time off requests on a workspace */
+    post: operations['getTimeOffRequest'];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -1150,7 +1602,7 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find all groups on workspace */
+    /** Find all groups on a workspace */
     get: operations['getUserGroups'];
     put?: never;
     /** Add a new group */
@@ -1169,10 +1621,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update group */
+    /** Update a group */
     put: operations['updateUserGroup'];
     post?: never;
-    /** Delete group */
+    /** Delete a group */
     delete: operations['deleteUserGroup'];
     options?: never;
     head?: never;
@@ -1188,7 +1640,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add users to group */
+    /** Add users to a group */
     post: operations['addUser'];
     delete?: never;
     options?: never;
@@ -1206,7 +1658,7 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove user from group */
+    /** Remove a user from a group */
     delete: operations['deleteUser'];
     options?: never;
     head?: never;
@@ -1220,17 +1672,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get time entries for a user on workspace */
+    /** Get time entries for a user on a workspace */
     get: operations['getTimeEntries'];
     /** Bulk edit time entries */
     put: operations['replaceMany'];
     /** Add a new time entry for another user on workspace */
     post: operations['createForOthers'];
-    /** Delete all time entries for user on workspace */
+    /** Delete all time entries for a user on a workspace */
     delete: operations['deleteMany'];
     options?: never;
     head?: never;
-    /** Stop currently running timer on workspace for user */
+    /** Stop a currently running timer on a workspace for a user */
     patch: operations['stopRunningTimeEntry'];
     trace?: never;
   };
@@ -1243,7 +1695,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Duplicate time entry */
+    /** Duplicate a time entry */
     post: operations['duplicateTimeEntry'];
     delete?: never;
     options?: never;
@@ -1258,11 +1710,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Find all users on workspace */
+    /** Find all users on a workspace */
     get: operations['getUsersOfWorkspace'];
     put?: never;
     /**
-     * Add user
+     * Add user to a workspace
      * @description You can add users to a workspace via API only if that workspace has a paid subscription. If the workspace has a paid subscription, you can add as many users as you want but you are limited by the number of paid user seats on that workspace.
      */
     post: operations['addUsers'];
@@ -1281,7 +1733,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /**  Filter workspace users */
+    /** Filter workspace users */
     post: operations['filterUsersOfWorkspace'];
     delete?: never;
     options?: never;
@@ -1297,10 +1749,14 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update user's status */
+    /** Update a user's status */
     put: operations['updateUserStatus'];
     post?: never;
-    /** Remove user from workspace */
+    /**
+     * Remove user from a workspace
+     * @deprecated
+     * @description This endpoint is not functional and has been deprecated. A user can be removed/deleted on the CAKE.com Account Members page after deactivating all their existing memberships on all workspaces within an organization.
+     */
     delete: operations['removeMember'];
     options?: never;
     head?: never;
@@ -1315,7 +1771,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update user's cost rate */
+    /** Update a user's cost rate */
     put: operations['setCostRateForUser'];
     post?: never;
     delete?: never;
@@ -1332,7 +1788,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update user's custom field */
+    /** Update a user's custom field */
     put: operations['upsertUserCustomFieldValue'];
     post?: never;
     delete?: never;
@@ -1349,7 +1805,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Update user's hourly rate */
+    /** Update a user's hourly rate */
     put: operations['setHourlyRateForUser'];
     post?: never;
     delete?: never;
@@ -1384,7 +1840,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Give user manager role */
+    /** Give manager role to a user */
     post: operations['createUserRole'];
     /** Remove user's manager role */
     delete: operations['deleteUserRole'];
@@ -1400,11 +1856,11 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get all webhooks on workspace */
+    /** Get all webhooks on a workspace */
     get: operations['getWebhooks'];
     put?: never;
     /**
-     * Create webhooks
+     * Create a webhook
      * @description Creating a webhook generates a new token which can be used to verify that the webhook being sent was sent by Clockify, as it will always be present in the header.
      */
     post: operations['createWebhook'];
@@ -1426,7 +1882,7 @@ export interface paths {
     /** Update a webhook */
     put: operations['updateWebhook'];
     post?: never;
-    /** Delete webhook */
+    /** Delete a webhook */
     delete: operations['deleteWebhook'];
     options?: never;
     head?: never;
@@ -1450,6 +1906,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/workspaces/{workspaceId}/webhooks/{webhookId}/statuses': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get webhook event statuses for a webhook */
+    get: operations['getWebhookEventStatusesWithLatestLog'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/workspaces/{workspaceId}/webhooks/{webhookId}/token': {
     parameters: {
       query?: never;
@@ -1464,152 +1937,10 @@ export interface paths {
     options?: never;
     head?: never;
     /**
-     * Generate new token
+     * Generate a new token
      * @description Generates a new webhook token and invalidates previous one
      */
     patch: operations['generateNewToken'];
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/balance/policy/{policyId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get balance by policy */
-    get: operations['getBalancesForPolicy'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    /** Update balance */
-    patch: operations['updateBalancesForUsers'];
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/balance/user/{userId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get balance by user */
-    get: operations['getBalancesForUser'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/policies': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get policies on workspace */
-    get: operations['findPoliciesForWorkspace'];
-    put?: never;
-    /** Create time off policy */
-    post: operations['createPolicy'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/policies/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /** Get time off policy */
-    get: operations['getPolicy'];
-    /** Update policy */
-    put: operations['updatePolicy'];
-    post?: never;
-    /** Delete policy */
-    delete: operations['deletePolicy'];
-    options?: never;
-    head?: never;
-    /** Change policy status */
-    patch: operations['updatePolicyStatus'];
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/policies/{policyId}/requests': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Create time off request */
-    post: operations['createTimeOffRequest'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/policies/{policyId}/requests/{requestId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    /** Delete request */
-    delete: operations['deleteTimeOffRequest'];
-    options?: never;
-    head?: never;
-    /** Change time off request status */
-    patch: operations['changeTimeOffRequestStatus'];
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/policies/{policyId}/users/{userId}/requests': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Create time off request for user */
-    post: operations['createTimeOffRequestForOther'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/workspaces/{workspaceId}/requests': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /** Get all time off requests on workspace */
-    post: operations['getTimeOffRequests'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
     trace?: never;
   };
   '/v1/shared-reports/{id}': {
@@ -1623,7 +1954,7 @@ export interface paths {
      * Generate shared report by ID
      * @description Response depends on report type and export type. Given example is for SUMMARY report and JSON exportType.
      *
-     *     Shared report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     *     Shared report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     get: operations['generateSharedReportV1'];
     put?: never;
@@ -1643,7 +1974,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Generate attendance report */
+    /** Generate an attendance report */
     post: operations['generateAttendanceReport'];
     delete?: never;
     options?: never;
@@ -1661,8 +1992,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Detailed report
-     * @description Detailed report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     * Generate a detailed report
+     * @description Detailed report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     post: operations['generateDetailedReport'];
     delete?: never;
@@ -1681,8 +2012,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Generate expense report
-     * @description Expense report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     * Generate an expense report
+     * @description Expense report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     post: operations['generateDetailedReportV1'];
     delete?: never;
@@ -1701,8 +2032,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Summary report
-     * @description Summary report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     * Generate a summary report
+     * @description Summary report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     post: operations['generateSummaryReport'];
     delete?: never;
@@ -1721,8 +2052,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Weekly report
-     * @description Weekly report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     * Generate a weekly report
+     * @description Weekly report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     post: operations['generateWeeklyReport'];
     delete?: never;
@@ -1745,10 +2076,10 @@ export interface paths {
     get: operations['getSharedReportsV1'];
     put?: never;
     /**
-     * Create shared report
+     * Create a shared report
      * @description Saves shared report with name, options and report filter.
      *
-     *     Shared report data on FREE subscription plan is limited to a maximum interval length of one year (366 days).
+     *     Shared report data on FREE subscription plan is limited to a maximum interval length of one month (31 days).
      */
     post: operations['saveSharedReportV1'];
     delete?: never;
@@ -1766,13 +2097,30 @@ export interface paths {
     };
     get?: never;
     /**
-     * Update shared report
+     * Update a shared report
      * @description Updates shared report name and/or options
      */
     put: operations['updateSharedReportV1'];
     post?: never;
-    /** Delete shared report */
+    /** Delete a shared report */
     delete: operations['deleteSharedReportV1'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/workspaces/{workspaceId}/audit-log': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Generate an audit log report */
+    post: operations['getAuditLogs'];
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -1784,10 +2132,62 @@ export interface components {
   schemas: {
     /**
      * @description Represents account status enum.
+     * @default null
      * @example ACTIVE
      */
     AccountStatus: {
+      /** @enum {string} */
+      ACTIVE?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      /** @enum {string} */
+      DELETED?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      /** @enum {string} */
+      LIMITED?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      /** @enum {string} */
+      LIMITED_DELETED?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      /** @enum {string} */
+      NOT_REGISTERED?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      /** @enum {string} */
+      PENDING_EMAIL_VERIFICATION?:
+        | 'ACTIVE'
+        | 'PENDING_EMAIL_VERIFICATION'
+        | 'DELETED'
+        | 'NOT_REGISTERED'
+        | 'LIMITED'
+        | 'LIMITED_DELETED';
+      active?: boolean;
+      eligibleForPendingMembership?: boolean;
       limitedAccount?: boolean;
+      notRegistered?: boolean;
     } & (
       | 'ACTIVE'
       | 'PENDING_EMAIL_VERIFICATION'
@@ -1796,9 +2196,13 @@ export interface components {
       | 'LIMITED'
       | 'LIMITED_DELETED'
     );
+    AddLimitedUsersRequest: {
+      users: components['schemas']['LimitedUserRequest'][];
+    };
     AddUserToWorkspaceRequest: {
       /**
-       * @description Represents email address of the user.
+       * @description Represents an email address of the user.
+       * @default
        * @example johndoe@example.com
        */
       email: string;
@@ -1809,22 +2213,41 @@ export interface components {
        * @default false
        */
       remove: boolean;
+      userGroups?: components['schemas']['UserGroupIdsSchema'];
       /**
        * @description Represents array of user ids which should be added/removed.
+       * @default null
        * @example [
        *       "45b687e29ae1f428e7ebe123",
        *       "67s687e29ae1f428e7ebe678"
        *     ]
        */
-      userIds?: string[];
+      userIds: string[];
     };
+    /**
+     * @description Represents item applyTaxes type.
+     * @default null
+     * @example TAX1TAX2
+     */
+    ApplyTaxes: {
+      /** @enum {string} */
+      NONE?: 'TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE';
+      /** @enum {string} */
+      TAX1?: 'TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE';
+      /** @enum {string} */
+      TAX1TAX2?: 'TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE';
+      /** @enum {string} */
+      TAX2?: 'TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE';
+      value?: string;
+    } & ('TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE');
     ApprovalDetailsDtoV1: {
       approvalRequest?: components['schemas']['ApprovalRequestDtoV1'];
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      approvedTime?: string;
+      approvedTime: string;
       /**
        * Format: double
        * @example 2500
@@ -1832,83 +2255,114 @@ export interface components {
       billableAmount?: number;
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      billableTime?: string;
+      billableTime: string;
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      breakTime?: string;
+      breakTime: string;
       /**
        * Format: double
        * @description Represents an amount.
        * @example 5000
        */
       costAmount?: number;
-      /** @description Represents a list of time entry info data transfer objects. */
-      entries?: components['schemas']['TimeEntryInfoDto'][];
+      /**
+       * @description Represents a list of time entry info data transfer objects.
+       * @default null
+       */
+      entries: components['schemas']['TimeEntryInfoDto'][];
       /**
        * Format: double
        * @description Represents an amount.
        * @example 7500
        */
       expenseTotal?: number;
-      /** @description Represents a list of expense hydrated data transfer objects. */
-      expenses?: components['schemas']['ExpenseHydratedDto'][];
+      /**
+       * @description Represents a list of expense hydrated data transfer objects.
+       * @default null
+       */
+      expenses: components['schemas']['ExpenseHydratedDto'][];
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      pendingTime?: string;
+      pendingTime: string;
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      trackedTime?: string;
+      trackedTime: string;
     };
-    /** @description Represents approval request creator object. */
+    /**
+     * @description Represents approval request creator object.
+     * @default null
+     */
     ApprovalRequestCreatorDtoV1: {
       /**
        * @description Represents user email.
+       * @default
        * @example johhndoe@example.com
        */
-      userEmail?: string;
+      userEmail: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents user name.
+       * @default
        * @example johhndoe
        */
-      userName?: string;
+      userName: string;
     };
+    /**
+     * @description Represents a valid approval request data transfer object.
+     * @default null
+     */
     ApprovalRequestDtoV1: {
       creator?: components['schemas']['ApprovalRequestCreatorDtoV1'];
       dateRange?: components['schemas']['DateRangeDto'];
       /**
        * @description Represents approval request identifier across the workspace.
+       * @default
        * @example 567687e29ae1f428e7ebf564
        */
-      id?: string;
+      id: string;
       owner?: components['schemas']['ApprovalRequestOwnerDtoV1'];
       status?: components['schemas']['ApprovalRequestStatusDtoV1'];
       /**
+       * @description Represents approval request type.
+       * @default
+       */
+      type: string;
+      /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents approval request owner object. */
+    /**
+     * @description Represents approval request owner object.
+     * @default null
+     */
     ApprovalRequestOwnerDtoV1: {
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
        * @enum {string}
        */
-      startOfWeek?:
+      startOfWeek:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
@@ -1918,38 +2372,52 @@ export interface components {
         | 'SUNDAY';
       /**
        * @description Represents time zone.
+       * @default
        * @example Europe/Budapest
        */
-      timeZone?: string;
+      timeZone: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents user name.
+       * @default
        * @example johndoe
        */
-      userName?: string;
+      userName: string;
     };
-    /** @description Represents approval request status object. */
+    /**
+     * @description Represents approval request status object.
+     * @default null
+     */
     ApprovalRequestStatusDtoV1: {
       /**
+       * Format: int32
+       * @description Represents an approval request current approval level.
+       * @example 1
+       */
+      currentApprovalLevel?: number;
+      /**
        * @description Represents an approval requesst note.
+       * @default
        * @example This is a sample approval request note.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents approval state enum.
+       * @default
        * @example APPROVED
        * @enum {string}
        */
-      state?:
-        | 'PENDING'
-        | 'APPROVED'
+      state:
         | 'WITHDRAWN_SUBMISSION'
         | 'WITHDRAWN_APPROVAL'
-        | 'REJECTED';
+        | 'REJECTED'
+        | 'APPROVED'
+        | 'PENDING';
       /**
        * Format: date-time
        * @description Represents a date in yyyy-MM-ddThh:mm:ssZ format.
@@ -1958,20 +2426,27 @@ export interface components {
       updatedAt?: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      updatedBy?: string;
+      updatedBy: string;
       /**
        * @description Represents user name.
+       * @default
        * @example juandelacruz
        */
-      updatedByUserName?: string;
+      updatedByUserName: string;
     };
+    /** @default null */
     AssignmentCreateRequestV1: {
-      /** @description Indicates whether assignment is billable or not. */
-      billable?: boolean;
       /**
-       * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Indicates whether assignment is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2021-01-01T00:00:00Z
        */
       end: string;
@@ -1980,46 +2455,61 @@ export interface components {
        * @description Represents assignment total hours per day.
        * @example 7.5
        */
-      hoursPerDay?: number;
-      /** @description Indicates whether to include non-working days or not. */
-      includeNonWorkingDays?: boolean;
+      hoursPerDay: number;
       /**
-       * @description Represents assignment note.
+       * @description Indicates whether to include non-working days or not.
+       * @default false
+       */
+      includeNonWorkingDays: boolean;
+      /**
+       * @description Represents an assignment note.
+       * @default
        * @example This is a sample note for an assignment.
        */
-      note?: string;
+      note: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe504
        */
       projectId: string;
-      recurringAssignment?: components['schemas']['RecurringAssignmentRequestV1'];
+      recurringAssignment?: components['schemas']['CreateRecurringAssignmentRequestV1'];
       /**
-       * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
       start: string;
       /**
-       * @description Represents start time in hh:mm:ss format.
+       * @description Represents a start time in the hh:mm:ss format.
+       * @default
        * @example 10:00:00
        */
-      startTime?: string;
+      startTime: string;
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe505
        */
-      taskId?: string;
+      taskId: string;
       /**
-       * @description Represents user identifier across the system.
+       * @description Represents a user identifier across the system.
+       * @default
        * @example 72k687e29ae1f428e7ebe109
        */
       userId: string;
     };
     AssignmentDtoV1: {
-      /** @description Indicates whether assignment is billable or not. */
-      billable?: boolean;
-      /** @description Represents a list of excluded days objects */
-      excludeDays?: components['schemas']['SchedulingExcludeDay'][];
+      /**
+       * @description Indicates whether assignment is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of excluded days objects
+       * @default null
+       */
+      excludeDays: components['schemas']['SchedulingExcludeDay'][];
       /**
        * Format: double
        * @description Represents assignment total hours per day.
@@ -2028,54 +2518,77 @@ export interface components {
       hoursPerDay?: number;
       /**
        * @description Represents assignment identifier across the system.
+       * @default
        * @example 74a687e29ae1f428e7ebe505
        */
-      id?: string;
-      /** @description Indicates whether assignment should include non-working days or not. */
-      includeNonWorkingDays?: boolean;
+      id: string;
+      /**
+       * @description Indicates whether assignment should include non-working days or not.
+       * @default false
+       */
+      includeNonWorkingDays: boolean;
       /**
        * @description Represents assignment note.
+       * @default
        * @example This is a sample note for an assignment.
        */
-      note?: string;
+      note: string;
       period?: components['schemas']['DateRangeDto'];
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe504
        */
-      projectId?: string;
-      /** @description Indicates whether assignment is published or not. */
-      published?: boolean;
-      recurring?: components['schemas']['RecurringAssignmentDto'];
+      projectId: string;
+      /**
+       * @description Indicates whether assignment is published or not.
+       * @default false
+       */
+      published: boolean;
+      recurring?: components['schemas']['RecurringAssignmentDtoV1'];
       /**
        * @description Represents start time in hh:mm:ss format.
+       * @default
        * @example 10:00:00
        */
-      startTime?: string;
+      startTime: string;
       /**
-       * @description Represents user identifier across the system.
-       * @example 72k687e29ae1f428e7ebe109
-       */
-      userId?: string;
-      /**
-       * @description Represents workspace identifier across the system.
-       * @example 64a687e29ae1f428e7ebe303
-       */
-      workspaceId?: string;
-    };
-    AssignmentHydratedDtoV1: {
-      /** @description Indicates whether assignment is billable or not. */
-      billable?: boolean;
-      /**
-       * @description Represents client identifier across the system.
+       * @description Represents task identifier across the system.
+       * @default
        * @example 36b687e29ae1f428e7ebe109
        */
-      clientId?: string;
+      taskId: string;
+      /**
+       * @description Represents user identifier across the system.
+       * @default
+       * @example 72k687e29ae1f428e7ebe109
+       */
+      userId: string;
+      /**
+       * @description Represents workspace identifier across the system.
+       * @default
+       * @example 64a687e29ae1f428e7ebe303
+       */
+      workspaceId: string;
+    };
+    AssignmentHydratedDtoV1: {
+      /**
+       * @description Indicates whether assignment is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents client identifier across the system.
+       * @default
+       * @example 36b687e29ae1f428e7ebe109
+       */
+      clientId: string;
       /**
        * @description Represents project name.
+       * @default
        * @example Software Development
        */
-      clientName?: string;
+      clientName: string;
       /**
        * Format: double
        * @description Represents number of hours per day as double.
@@ -2084,64 +2597,93 @@ export interface components {
       hoursPerDay?: number;
       /**
        * @description Represents assignment identifier across the system.
+       * @default
        * @example 74a687e29ae1f428e7ebe505
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents assignment note.
+       * @default
        * @example This is a sample note for an assignment.
        */
-      note?: string;
+      note: string;
       period?: components['schemas']['DateRangeDto'];
       projectArchived?: boolean;
       projectBillable?: boolean;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      projectColor?: string;
+      projectColor: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe504
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents project name.
+       * @default
        * @example Software Development
        */
-      projectName?: string;
+      projectName: string;
       /**
        * @description Represents start time in hh:mm:ss format.
+       * @default
        * @example 10:00:00
        */
-      startTime?: string;
+      startTime: string;
+      /**
+       * @description Represents task identifier across the system.
+       * @default
+       * @example 36b687e29ae1f428e7ebe109
+       */
+      taskId: string;
+      /**
+       * @description Represents task name.
+       * @default
+       * @example Bugfixing
+       */
+      taskName: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 72k687e29ae1f428e7ebe109
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents user name.
+       * @default
        * @example John Doe
        */
-      userName?: string;
+      userName: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents a list of assignment per day objects. */
+    /**
+     * @description Represents a list of assignment per day objects.
+     * @default null
+     */
     AssignmentPerDayDto: {
       /** Format: date-time */
       date?: string;
       hasAssignment?: boolean;
     };
+    /** @default null */
     AssignmentUpdateRequestV1: {
-      /** @description Indicates whether assignment is billable or not. */
-      billable?: boolean;
       /**
-       * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Indicates whether assignment is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2021-01-01T00:00:00Z
        */
       end: string;
@@ -2151,57 +2693,196 @@ export interface components {
        * @example 7.5
        */
       hoursPerDay?: number;
-      /** @description Indicates whether to include non-working days or not. */
-      includeNonWorkingDays?: boolean;
       /**
-       * @description Represents assignment note.
+       * @description Indicates whether to include non-working days or not.
+       * @default false
+       */
+      includeNonWorkingDays: boolean;
+      /**
+       * @description Represents an assignment note.
+       * @default
        * @example This is a sample note for an assignment.
        */
-      note?: string;
+      note: string;
       /**
        * @description Valid series option
+       * @default
        * @example THIS_ONE
        * @enum {string}
        */
-      seriesUpdateOption?: 'THIS_ONE' | 'THIS_AND_FOLLOWING' | 'ALL';
+      seriesUpdateOption: 'THIS_ONE' | 'THIS_AND_FOLLOWING' | 'ALL';
       /**
        * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
       start: string;
       /**
-       * @description Represents start time in hh:mm:ss format.
+       * @description Represents a start time in the hh:mm:ss format.
+       * @default
        * @example 10:00:00
        */
-      startTime?: string;
+      startTime: string;
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe505
        */
-      taskId?: string;
+      taskId: string;
     };
-    /** @description Represents an authorization data transfer object. */
+    /**
+     * @description Represents the settings for audit log.
+     * @default null
+     */
+    AuditLogSettingsDtoV1: {
+      /**
+       * @description Indicates whether auditlog is enabled.
+       * @default false
+       */
+      auditEnabled: boolean;
+      /**
+       * @description Indicates whether client auditing is enabled.
+       * @default false
+       */
+      clientAuditing: boolean;
+      /**
+       * Format: date-time
+       * @description Represents the date the auditlog started recording client in yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-06-01T08:00:00Z
+       */
+      clientStartedRecording?: string;
+      /**
+       * @description Indicates whether expenses auditing is enabled.
+       * @default false
+       */
+      expensesAuditing: boolean;
+      /**
+       * Format: date-time
+       * @description Represents the date the auditlog started recording expenses in yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-06-01T08:00:00Z
+       */
+      expensesStartedRecording?: string;
+      /**
+       * @description Indicates whether project auditing is enabled.
+       * @default false
+       */
+      projectAuditing: boolean;
+      /**
+       * Format: date-time
+       * @description Represents the date the auditlog started recording project in yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-06-01T08:00:00Z
+       */
+      projectStartedRecording?: string;
+      /**
+       * @description Indicates whether tag auditing is enabled.
+       * @default false
+       */
+      tagAuditing: boolean;
+      /**
+       * Format: date-time
+       * @description Represents the date the auditlog started recording tag in yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-06-01T08:00:00Z
+       */
+      tagStartedRecording?: string;
+      /**
+       * @description Indicates whether time entry auditing is enabled.
+       * @default false
+       */
+      timeEntryAuditing: boolean;
+      /**
+       * Format: date-time
+       * @description Represents the date the auditlog started recording time entry in yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-06-01T08:00:00Z
+       */
+      timeEntryStartedRecording?: string;
+    };
+    /**
+     * @description Represents an authorization data transfer object.
+     * @default null
+     */
     AuthorizationSourceDtoV1: {
       /**
        * @description Represents authorization source identifier across the system.
+       * @default
        * @example 5b715612b079875110791234
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents a valid authorization source type.
+       * @default
        * @example USER_GROUP
        * @enum {string}
        */
-      type?: 'USER_GROUP';
+      type: 'USER_GROUP';
     };
-    /** @description Represents an automatic lock object. */
+    /**
+     * @description Represents holiday auto import settings.
+     * @default null
+     */
+    AutoImportHolidaySettingDto: {
+      /** Format: int32 */
+      day?: number;
+      enabled?: boolean;
+      /** Format: int32 */
+      month?: number;
+    };
+    /**
+     * @description Represents automatic approval settings.
+     * @default null
+     */
+    AutomaticAccrualDto: {
+      /**
+       * Format: double
+       * @description Represents automatic accrual's amount
+       * @example 20
+       */
+      amount?: number;
+      /**
+       * @description Represents automatic accrual's period
+       * @default
+       * @example YEAR
+       * @enum {string}
+       */
+      period: 'MONTH' | 'YEAR';
+      /**
+       * @description Represents automatic accrual's time unit
+       * @default
+       * @example DAYS
+       * @enum {string}
+       */
+      timeUnit: 'DAYS' | 'HOURS';
+    };
+    /**
+     * @description Provide automatic accrual settings.
+     * @default null
+     */
+    AutomaticAccrualRequest: {
+      /**
+       * Format: double
+       * @description Represents amount of automatic accrual.
+       * @example 2
+       */
+      amount: number;
+      /**
+       * @description Represents automatic accrual period.
+       * @default
+       * @example MONTH
+       * @enum {string}
+       */
+      period: 'MONTH' | 'YEAR';
+    };
+    /**
+     * @description Represents an automatic lock object.
+     * @default null
+     */
     AutomaticLockDtoV1: {
       /**
        * @description Represents a day of the week.
+       * @default
        * @example FRIDAY
        * @enum {string}
        */
-      changeDay?:
+      changeDay:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
@@ -2217,10 +2898,11 @@ export interface components {
       dayOfMonth?: number;
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
        * @enum {string}
        */
-      firstDay?:
+      firstDay:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
@@ -2230,10 +2912,11 @@ export interface components {
         | 'SUNDAY';
       /**
        * @description Represents a time entry automatic lock period enum.
+       * @default
        * @example DAYS
        * @enum {string}
        */
-      olderThanPeriod?: 'DAYS' | 'WEEKS' | 'MONTHS';
+      olderThanPeriod: 'DAYS' | 'WEEKS' | 'MONTHS';
       /**
        * Format: int32
        * @description Represents an integer as the criteria for locking time entries.
@@ -2242,287 +2925,524 @@ export interface components {
       olderThanValue?: number;
       /**
        * @description Represents a time entry automatic lock type enum.
+       * @default
        * @example WEEKLY
        * @enum {string}
        */
-      type?: 'WEEKLY' | 'MONTHLY' | 'OLDER_THAN';
+      type: 'WEEKLY' | 'MONTHLY' | 'OLDER_THAN';
     };
+    /**
+     * @description Represents automatic time entry creation settings.
+     * @default null
+     */
     AutomaticTimeEntryCreationDto: {
       defaultEntities?: components['schemas']['DefaultEntitiesDto'];
       enabled?: boolean;
     };
-    /** @description Provides automatic time entry creation settings. */
+    /**
+     * @description Provides automatic time entry creation settings.
+     * @default null
+     */
     AutomaticTimeEntryCreationRequest: {
       defaultEntities: components['schemas']['DefaultEntitiesRequest'];
-      /** @description Indicates that automatic time entry creation is enabled. */
-      enabled?: boolean;
-    };
-    ChangeEmailRequest: {
       /**
-       * @description Represents email address of the user.
-       * @example johndoe@example.com
+       * @description Indicates that automatic time entry creation is enabled.
+       * @default false
        */
-      email: string;
+      enabled: boolean;
     };
+    BalanceAssignmentV1Dto: {
+      /** Format: double */
+      accrued?: number;
+      /** Format: double */
+      balance?: number;
+      dateRange?: components['schemas']['DateRange'];
+      id?: string;
+      policyId?: string;
+      userId?: string;
+      workspaceId?: string;
+    };
+    /**
+     * @description Represent the list of balances.
+     * @default null
+     */
+    BalanceDtoV1: {
+      /**
+       * Format: double
+       * @description Represents the balance amount of the time unit
+       * @example 20
+       */
+      balance?: number;
+      /**
+       * @description Represent balance identifier across the system.
+       * @default
+       * @example 5b715448b079875110792222
+       */
+      id: string;
+      /**
+       * Format: double
+       * @description Represent negative balance amount.
+       * @example 2
+       */
+      negativeBalanceAmount?: number;
+      /**
+       * @description Indicates whether the negative balance limit is allowed.
+       * @default false
+       * @example true
+       */
+      negativeBalanceLimit: boolean;
+      /**
+       * Format: double
+       * @description Represents the amount of balance used outside of existing balance and validity period
+       * @example 20
+       */
+      negativeBalanceUsed?: number;
+      /**
+       * @description Indicates whether the policy is archived.
+       * @default false
+       * @example false
+       */
+      policyArchived: boolean;
+      /**
+       * @description Represent policy identifier across the system.
+       * @default
+       * @example 5b715448b079875110793333
+       */
+      policyId: string;
+      /**
+       * @description Represent policy name.
+       * @default
+       * @example Days
+       */
+      policyName: string;
+      /**
+       * @description Represent policy time unit.
+       * @default
+       * @example DAYS
+       * @enum {string}
+       */
+      policyTimeUnit: 'DAYS' | 'HOURS';
+      /**
+       * Format: double
+       * @description Represents the total amount
+       * @example 18
+       */
+      total?: number;
+      /**
+       * Format: double
+       * @description Represents the balance used amount
+       * @example 2
+       */
+      used?: number;
+      /**
+       * @description Represent user identifier across the system.
+       * @default
+       * @example 5b715448b079875110791234
+       */
+      userId: string;
+      /**
+       * @description Represent user's username.
+       * @default
+       * @example nicholas
+       */
+      userName: string;
+      /**
+       * @description Represent workspace identifier across the system.
+       * @default
+       * @example 5b715448b079875110791111
+       */
+      workspaceId: string;
+    };
+    BalancesWithCountDtoV1: {
+      /** @default null */
+      balances: components['schemas']['BalanceDtoV1'][];
+      /**
+       * Format: int32
+       * @description Represents the count of balances.
+       * @example 2
+       */
+      count?: number;
+    };
+    /**
+     * @description Represents a company filter object. If provided, you'll get a filtered list of invoices that matches the specified company filter.
+     * @default null
+     */
+    BaseFilterRequest: {
+      /**
+       * @description Filter type.
+       * @default
+       * @example CONTAINS
+       * @enum {string}
+       */
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      /**
+       * @description Represents a list of filter identifiers.
+       * @default null
+       * @example [
+       *       "5a0ab5acb07987125438b60f",
+       *       "64c777ddd3fcab07cfbb210c"
+       *     ]
+       */
+      ids: string[];
+    };
+    /**
+     * @description Represents the settings for breaks.
+     * @default null
+     */
+    BreakSettingsDtoV1: {
+      /**
+       * @description Indicates whether breaks is enabled.
+       * @default false
+       */
+      breaksEnabled: boolean;
+      defaultBreakEntities?: components['schemas']['DefaultBreakEntitiesDtoV1'];
+    };
+    /**
+     * @description Represents an enum if tax is calculated as item based or invoice based.
+     * @default null
+     * @example INVOICE_BASED
+     */
+    CalculationType: {
+      /** @enum {string} */
+      INVOICE_BASED?: 'INVOICE_BASED' | 'ITEM_BASED';
+      /** @enum {string} */
+      ITEM_BASED?: 'INVOICE_BASED' | 'ITEM_BASED';
+      value?: string;
+    } & ('INVOICE_BASED' | 'ITEM_BASED');
     ChangeInvoiceStatusRequestV1: {
       /**
        * @description Represents the invoice status to be set.
+       * @default
        * @example PAID
        * @enum {string}
        */
-      invoiceStatus?:
+      invoiceStatus:
         'UNSENT' | 'SENT' | 'PAID' | 'PARTIALLY_PAID' | 'VOID' | 'OVERDUE';
+    };
+    ChangePolicyStatusRequestV1: {
+      /**
+       * @description Provide the status you would like to use for changing the policy.
+       * @default
+       * @example ACTIVE
+       * @enum {string}
+       */
+      status: 'ACTIVE' | 'ARCHIVED' | 'ALL';
     };
     ClientDtoV1: {
       /**
        * @description Represents client's address.
+       * @default
        * @example Ground Floor, ABC Bldg., Palo Alto, California, USA 94020
        */
-      address?: string;
-      /** @description Represents whether a client is archived or not. */
-      archived?: boolean;
+      address: string;
       /**
-       * @description Represents currency identifier across the system.
-       * @example 33t687e29ae1f428e7ebe505
+       * @description Represents whether a client is archived or not.
+       * @default false
        */
-      currencyId?: string;
+      archived: boolean;
       /**
-       * @description Represents client email.
+       * @description Represents additional emails for sending invoices.
+       * @default null
        * @example clientx@example.com
        */
-      email?: string;
+      ccEmails: string[];
+      /**
+       * @description Represents currency identifier across the system.
+       * @default
+       * @example 33t687e29ae1f428e7ebe505
+       */
+      currencyId: string;
+      /**
+       * @description Represents client email.
+       * @default
+       * @example clientx@example.com
+       */
+      email: string;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 44a687e29ae1f428e7ebe305
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents client name.
+       * @default
        * @example Client X
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents saved notes for the client.
+       * @default
        * @example This is a sample note for the client.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     ClientWithCurrencyDtoV1: {
       /**
        * @description Represents client's address.
+       * @default
        * @example Ground Floor, ABC Bldg., Palo Alto, California, USA 94020
        */
-      address?: string;
-      /** @description Represents whether a client is archived or not. */
-      archived?: boolean;
+      address: string;
       /**
-       * @description Represents client currency code.
-       * @example USD
+       * @description Represents whether a client is archived or not.
+       * @default false
        */
-      currencyCode?: string;
+      archived: boolean;
       /**
-       * @description Represents currency identifier across the system.
-       * @example 33t687e29ae1f428e7ebe505
-       */
-      currencyId?: string;
-      /**
-       * @description Represents client email.
+       * @description Represents additional emails for sending invoices.
+       * @default null
        * @example clientx@example.com
        */
-      email?: string;
+      ccEmails: string[];
+      /**
+       * @description Represents client currency code.
+       * @default
+       * @example USD
+       */
+      currencyCode: string;
+      /**
+       * @description Represents currency identifier across the system.
+       * @default
+       * @example 33t687e29ae1f428e7ebe505
+       */
+      currencyId: string;
+      /**
+       * @description Represents client email.
+       * @default
+       * @example clientx@example.com
+       */
+      email: string;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 44a687e29ae1f428e7ebe305
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents client name.
+       * @default
        * @example Client X
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents saved notes for the client.
+       * @default
        * @example This is a sample note for the client.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents a client filter object. If provided, you'll get a filtered list of invoices that matches the specified client filter. */
-    ContainsClientsFilterRequest: {
+    /**
+     * @description Represents a project filter for imported items.
+     * @default null
+     */
+    ContainsArchivedFilterRequest: {
       /**
        * @description Filter type.
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
        * @description Represents a list of filter identifiers.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "64c777ddd3fcab07cfbb210c"
        *     ]
        */
-      ids?: string[];
+      ids: string[];
       /**
        * @description Filters entities by status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'ACTIVE' | 'ARCHIVED' | 'ALL';
     };
-    /** @description Represents a company filter object. If provided, you'll get a filtered list of invoices that matches the specified company filter. */
-    ContainsCompaniesFilterRequest: {
-      /**
-       * @description Filter type.
-       * @example CONTAINS
-       * @enum {string}
-       */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
-      /**
-       * @description Represents a list of filter identifiers.
-       * @example [
-       *       "5a0ab5acb07987125438b60f",
-       *       "64c777ddd3fcab07cfbb210c"
-       *     ]
-       */
-      ids?: string[];
-      /**
-       * @description Filters entities by status.
-       * @example ACTIVE
-       * @enum {string}
-       */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
-    };
-    /** @description Provide list with user group ids and corresponding status. */
+    /**
+     * @description Provide list with user group ids and corresponding status.
+     * @default null
+     */
     ContainsUserGroupFilterRequest: {
       /**
        * @description Filter type.
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
        * @description Represents a list of filter identifiers.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "64c777ddd3fcab07cfbb210c"
        *     ]
        */
-      ids?: string[];
+      ids: string[];
       /**
        * @description Filters entities by status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
     };
-    /** @description Represents a user group filter request object. */
+    /**
+     * @description Represents a user group filter request object.
+     * @default null
+     */
     ContainsUserGroupFilterRequestV1: {
       /**
        * @description Filter type.
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
        * @description Represents a list of filter identifiers.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "64c777ddd3fcab07cfbb210c"
        *     ]
        */
-      ids?: string[];
+      ids: string[];
       /**
        * @description Filters entities by status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
     };
-    /** @description Provide list with users ids and corresponding status. */
+    /**
+     * @description Provide list with users ids and corresponding status.
+     * @default null
+     */
     ContainsUsersFilterRequestForHoliday: {
       /**
        * @description Filter type.
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
        * @description Represents a list of filter identifiers.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "64c777ddd3fcab07cfbb210c"
        *     ]
        */
-      ids?: string[];
+      ids: string[];
       /**
        * @description Filters entities by status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'ALL' | 'ACTIVE' | 'INACTIVE';
       statuses?: string[];
     };
-    /** @description Represents a user filter request object. */
+    /**
+     * @description Represents a user filter request object.
+     * @default null
+     */
     ContainsUsersFilterRequestV1: {
       /**
        * @description Filter type.
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
        * @description Represents a list of filter identifiers.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "64c777ddd3fcab07cfbb210c"
        *     ]
        */
-      ids?: string[];
+      ids: string[];
       /**
        * @description Valid authorization source type.
+       * @default
        * @example USER_GROUP
        * @enum {string}
        */
-      sourceType?: 'USER_GROUP';
+      sourceType: 'USER_GROUP';
       /**
        * @description Filters entities by status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
       /**
        * @description Valid array of membership statuses.
+       * @default null
        * @example [
        *       "PENDING",
        *       "INACTIVE"
        *     ]
        */
-      statuses?: ('PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL')[];
+      statuses: ('PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL')[];
     };
     CopyAssignmentRequestV1: {
       /**
-       * @description Represents series update option.
+       * @description Represents a series update option.
+       * @default
        * @example THIS_ONE
        * @enum {string}
        */
-      seriesUpdateOption?: 'THIS_ONE' | 'THIS_AND_FOLLOWING' | 'ALL';
+      seriesUpdateOption: 'THIS_ONE' | 'THIS_AND_FOLLOWING' | 'ALL';
       /**
-       * @description Represents user identifier across the system.
+       * @description Represents a user identifier across the system.
+       * @default
        * @example 72k687e29ae1f428e7ebe109
        */
       userId: string;
     };
-    /** @description Represents a cost rate request object. */
+    /**
+     * @description Represents a cost rate object.
+     * @default null
+     */
+    CostRateDtoV1: {
+      /**
+       * Format: int32
+       * @description Represents an amount as integer.
+       * @example 10500
+       */
+      amount?: number;
+      /**
+       * @description Represents a currency.
+       * @default
+       * @example USD
+       */
+      currency: string;
+    };
+    /**
+     * @description Represents a cost rate request object.
+     * @default null
+     */
     CostRateRequest: {
       /**
        * Format: int32
@@ -2530,11 +3450,13 @@ export interface components {
        * @example 2000
        */
       amount?: number;
+      includeApproved?: boolean;
       /**
        * @description Represents a datetime in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
-      since?: string;
+      since: string;
       /** Format: date-time */
       sinceAsInstant?: string;
     };
@@ -2546,75 +3468,145 @@ export interface components {
        */
       amount: number;
       /**
+       * @description Represents if approved time entries' rates should be updated.
+       * @default false
+       */
+      includeApproved: boolean;
+      /**
        * @description Represents a date and time in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
-      since?: string;
+      since: string;
     };
     CreateApprovalRequest: {
       /**
        * @description Specifies the approval period. It has to match the workspace approval period setting.
+       * @default
        * @example MONTHLY
        * @enum {string}
        */
-      period?: 'WEEKLY' | 'SEMI_MONTHLY' | 'MONTHLY';
+      period: 'WEEKLY' | 'SEMI_MONTHLY' | 'MONTHLY';
       /**
        * @description Specifies an approval period start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2020-01-01T00:00:00.000Z
+       */
+      periodStart: string;
+      type?: string;
+    };
+    CreateApprovalRequestNoType: {
+      /**
+       * @description Specifies the approval period. It has to match the workspace approval period setting.
+       * @default
+       * @example MONTHLY
+       * @enum {string}
+       */
+      period: 'WEEKLY' | 'SEMI_MONTHLY' | 'MONTHLY';
+      /**
+       * @description Specifies an approval period start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00.000Z
        */
       periodStart: string;
     };
+    CreateBalanceAssignmentV1Request: {
+      /**
+       * Format: double
+       * @description Represents the amount of balance to be created
+       * @example 12
+       */
+      balance: number;
+      dateRange?: components['schemas']['DateRangeV1Request'];
+      /**
+       * @description Represents note attached to updating balance.
+       * @default
+       * @example Bonus days added.
+       */
+      note: string;
+      /**
+       * @description Represents the identifier of the policy where the balance assignment will be created
+       * @default
+       * @example 63034cd0cb0fb876a57e93ad
+       */
+      policyId: string;
+      /**
+       * @description Represents list of users' identifiers whose balance is to be updated.
+       * @default null
+       * @example [
+       *       "5b715448b079875110792222",
+       *       "5b715448b079875110791111"
+       *     ]
+       */
+      userIds: string[];
+    };
     CreateClientRequestV1: {
       /**
-       * @description Represents client's address.
+       * @description Represents a client's address.
+       * @default
        * @example Ground Floor, ABC Bldg., Palo Alto, California, USA 94020
        */
-      address?: string;
+      address: string;
       /**
-       * @description Represents client email.
+       * Format: email
+       * @description Represents a client email.
+       * @default
        * @example clientx@example.com
        */
-      email?: string;
+      email: string;
       /**
-       * @description Represents client name.
+       * @description Represents a client name.
+       * @default
        * @example Client X
        */
       name: string;
       /**
        * @description Represents additional notes for the client.
+       * @default
        * @example This is a sample note for the client.
        */
-      note?: string;
+      note: string;
     };
-    /** @description Represents a list of create custom field request objects. */
+    /**
+     * @description Represents a list of create custom field request objects.
+     * @default null
+     */
     CreateCustomAttributeRequest: {
       /**
        * @description Represents custom attribute name.
-       * @example race
+       * @default
+       * @example Location
        */
       name: string;
       /**
        * @description Represents custom attribute namespace.
+       * @default
        * @example user_info
        */
       namespace: string;
       /**
        * @description Represents custom attribute value.
-       * @example Asian
+       * @default
+       * @example Belgrade
        */
       value: string;
     };
+    /** @default null */
     CreateExpenseV1Request: {
       /**
        * Format: double
-       * @description Represents expense amount as double data type.
+       * @description Represents an expense amount as the double data type.
        * @example 99.5
        */
       amount: number;
-      /** @description Indicates whether expense is billable or not. */
-      billable?: boolean;
       /**
-       * @description Represents category identifier across the system.
+       * @description Indicates whether expense is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a category identifier across the system.
+       * @default
        * @example 45y687e29ae1f428e7ebe890
        */
       categoryId: string;
@@ -2628,21 +3620,25 @@ export interface components {
       file: string;
       /**
        * @description Represents notes for an expense.
+       * @default
        * @example This is a sample note for this expense.
        */
-      notes?: string;
+      notes: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
       projectId: string;
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
+      taskId: string;
       /**
-       * @description Represents user identifier across the system.
+       * @description Represents a user identifier across the system.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
       userId: string;
@@ -2651,44 +3647,51 @@ export interface components {
       automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
       /**
        * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #8BC34A
        */
-      color?: string;
+      color: string;
       datePeriod: components['schemas']['DatePeriodRequest'];
       /**
        * @description Indicates whether the holiday is shown to new users.
+       * @default false
        * @example true
        */
-      everyoneIncludingNew?: boolean;
+      everyoneIncludingNew: boolean;
       /**
        * @description Provide the name of the holiday.
+       * @default
        * @example Labour Day
        */
       name: string;
       /**
        * @description Indicates whether the holiday occurs annually.
+       * @default false
        * @example true
        */
-      occursAnnually?: boolean;
+      occursAnnually: boolean;
       userGroups?: components['schemas']['UserGroupIdsSchema'];
       users?: components['schemas']['UserIdsSchema'];
     };
     CreateInvoiceDtoV1: {
       /**
        * @description Represents to whom the invoice should be billed from.
+       * @default
        * @example Business X
        */
-      billFrom?: string;
+      billFrom: string;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 34p687e29ae1f428e7ebe562
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
       /**
        * Format: date-time
        * @description Represents an invoice due date in yyyy-MM-ddThh:mm:ssZ format.
@@ -2697,9 +3700,10 @@ export interface components {
       dueDate?: string;
       /**
        * @description Represents invoice identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * Format: date-time
        * @description Represents an invoice issued date in yyyy-MM-ddThh:mm:ssZ format.
@@ -2708,9 +3712,43 @@ export interface components {
       issuedDate?: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
-      number?: string;
+      number: string;
+    };
+    CreateInvoiceItemRequestV1: {
+      /**
+       * @description Represents taxes applied to the invoice item. Applies only when the specified taxes are active on the invoice.
+       * @default
+       * @example TAX1TAX2
+       * @enum {string}
+       */
+      applyTaxes: 'TAX1' | 'TAX2' | 'TAX1TAX2' | 'NONE';
+      /**
+       * @description Represents an invoice item description.
+       * @default
+       * @example This is a description of an invoice item.
+       */
+      description: string;
+      /**
+       * @description Represents an item type.`Service` will be default
+       * @default
+       * @example Service
+       */
+      itemType: string;
+      /**
+       * Format: int64
+       * @description Represents an item quantity.
+       * @example 10000
+       */
+      quantity: number;
+      /**
+       * Format: int64
+       * @description Represents an item unit price.
+       * @example 500
+       */
+      unitPrice: number;
     };
     CreateInvoicePaymentRequest: {
       /**
@@ -2721,23 +3759,28 @@ export interface components {
       amount?: number;
       /**
        * @description Represents an invoice payment note.
+       * @default
        * @example This is a sample note for this invoice payment.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents an invoice payment date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2021-01-01T12:00:00Z
        */
-      paymentDate?: string;
+      paymentDate: string;
     };
+    /** @default null */
     CreateInvoiceRequest: {
       /**
-       * @description Represents client identifier across the system.
+       * @description Represents a client identifier across the system.
+       * @default
        * @example 98h687e29ae1f428e7ebe707
        */
       clientId: string;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
       currency: string;
@@ -2755,22 +3798,174 @@ export interface components {
       issuedDate: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
       number: string;
+      /** @enum {string} */
+      timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
+    };
+    CreatePolicyRequestV1: {
+      /**
+       * @description Indicates whether policy allows half days.
+       * @default false
+       * @example false
+       */
+      allowHalfDay: boolean;
+      /**
+       * @description Indicates whether policy allows negative balances.
+       * @default false
+       * @example true
+       */
+      allowNegativeBalance: boolean;
+      approve: components['schemas']['PolicyApprovalDto'];
+      /**
+       * @description Indicates whether policy is archived.
+       * @default false
+       * @example true
+       */
+      archived: boolean;
+      automaticAccrual?: components['schemas']['AutomaticAccrualRequest'];
+      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
+      /**
+       * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
+       * @example #8BC34A
+       */
+      color: string;
+      /**
+       * @description Indicates whether the policy is to be applied to future new users.
+       * @default false
+       * @example false
+       */
+      everyoneIncludingNew: boolean;
+      /**
+       * @description Indicates whether the policy balance should have expiration
+       * @default false
+       * @example false
+       */
+      hasExpiration: boolean;
+      /**
+       * @description Provide icon.
+       * @default
+       * @example UMBRELLA
+       * @enum {string}
+       */
+      icon:
+        | 'UMBRELLA'
+        | 'SNOWFLAKE'
+        | 'FAMILY'
+        | 'PLANE'
+        | 'STETHOSCOPE'
+        | 'HEALTH_METRICS'
+        | 'CHILDCARE'
+        | 'LUGGAGE'
+        | 'MONETIZATION'
+        | 'CALENDAR';
+      /**
+       * @description Represents a name of new policy.
+       * @default
+       * @example Mental health days
+       */
+      name: string;
+      negativeBalance?: components['schemas']['NegativeBalanceRequest'];
+      /**
+       * @description Indicates time unit of the policy.
+       * @default
+       * @example DAYS
+       * @enum {string}
+       */
+      timeUnit: 'DAYS' | 'HOURS';
+      userGroups?: components['schemas']['UserGroupIdsSchema'];
+      users?: components['schemas']['UserIdsSchema'];
+    };
+    CreateProjectFromTemplateV1: {
+      /**
+       * @description Represents a client identifier across the system.
+       * @default
+       * @example 9t641568b07987035750704
+       */
+      clientId: string;
+      /**
+       * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
+       * @example #000000
+       */
+      color: string;
+      /**
+       * @description Indicates whether the project is public or not.
+       * @default false
+       */
+      isPublic: boolean;
+      /**
+       * @description Represents a project name.
+       * @default
+       * @example Software Development
+       */
+      name: string;
+      /**
+       * @description Represents a project identifier across the system.
+       * @default
+       * @example 5b641568b07987035750505e
+       */
+      templateProjectId: string;
+    };
+    CreateRecurringAssignmentRequestV1: {
+      frequency?: components['schemas']['RecurringFrequency'];
+      /**
+       * Format: int32
+       * @description Represents interval for recurring (1 - every week/month, 2 - biweekly).
+       */
+      interval?: number | null;
+      monthlyRecurringType?: components['schemas']['MonthlyRecurringType'];
+      /**
+       * Format: int32
+       * @description Indicates number of occurrences for assignment.
+       * @example 5
+       */
+      occurrences?: number | null;
+      recurringEndType?: components['schemas']['RecurringEndType'];
+      /**
+       * @deprecated
+       * @description Indicates whether the assignment is recurring. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `recurringEndType`, `until`, and `occurrences`.
+       * @default false
+       */
+      repeat: boolean;
+      /**
+       * Format: date-time
+       * @description Date by which recurring assignments will be created
+       */
+      until?: string;
+      /**
+       * Format: int32
+       * @deprecated
+       * @description Represents number of weeks for this assignment. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `recurringEndType`, `until`, and `occurrences`.
+       * @example 5
+       */
+      weeks?: number;
     };
     CreateTimeEntryRequest: {
-      /** @description Indicates whether a time entry is billable or not. */
-      billable?: boolean;
-      /** @description Represents a list of create custom field request objects. */
-      customAttributes?: components['schemas']['CreateCustomAttributeRequest'][];
-      /** @description Represents a list of value objects for user’s custom fields. */
-      customFields?: components['schemas']['UpdateCustomFieldRequest'][];
+      /**
+       * @description Indicates whether a time entry is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of create custom field request objects.
+       * @default null
+       */
+      customAttributes: components['schemas']['CreateCustomAttributeRequest'][];
+      /**
+       * @description Represents a list of values for time entry custom fields defined in the workspace settings.
+       * @default null
+       */
+      customFields: components['schemas']['UpdateCustomFieldRequest'][];
       /**
        * @description Represents time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       /**
        * Format: date-time
        * @description Represents an end date in yyyy-MM-ddThh:mm:ssZ format.
@@ -2778,10 +3973,11 @@ export interface components {
        */
       end?: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * Format: date-time
        * @description Represents a start date in yyyy-MM-ddThh:mm:ssZ format.
@@ -2790,31 +3986,46 @@ export interface components {
       start?: string;
       /**
        * @description Represents a list of tag ids.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
+      taskId: string;
       /**
        * @description Valid time entry type.
+       * @default
        * @enum {string}
        */
-      type?: 'REGULAR' | 'BREAK';
+      type: 'REGULAR' | 'BREAK';
     };
+    CreateTimeOffRequestV1Request: {
+      /**
+       * @description Provide the note you would like to use for creating the time off request.
+       * @default
+       * @example Create Time Off Note
+       */
+      note: string;
+      timeOffPeriod: components['schemas']['TimeOffRequestPeriodV1Request'];
+    };
+    /** @default null */
     CreateWebhookRequestV1: {
       /**
-       * @description Represents webhook name.
+       * @description Represents a webhook name.
+       * @default
        * @example stripe
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents a list of trigger sources.
+       * @default null
        * @example [
        *       "54a687e29ae1f428e7ebe909",
        *       "87p187e29ae1f428e7ebej56"
@@ -2823,6 +4034,7 @@ export interface components {
       triggerSource: string[];
       /**
        * @description Represents a webhook event trigger source type.
+       * @default
        * @example PROJECT_ID
        * @enum {string}
        */
@@ -2832,17 +4044,18 @@ export interface components {
         | 'TAG_ID'
         | 'TASK_ID'
         | 'WORKSPACE_ID'
-        | 'USER_GROUP_ID'
-        | 'INVOICE_ID'
         | 'ASSIGNMENT_ID'
         | 'EXPENSE_ID';
       /**
-       * @description Represents webhook target url.
+       * @description Represents a webhook target url.
+       * @default
        * @example https://example-clockify.com/stripeEndpoint
        */
       url: string;
       /**
-       * @description Represents webhook event type.
+       * @description Represents a webhook event type.
+       * @default
+       * @example NEW_PROJECT
        * @enum {string}
        */
       webhookEvent:
@@ -2853,7 +4066,9 @@ export interface components {
         | 'TIMER_STOPPED'
         | 'TIME_ENTRY_UPDATED'
         | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
         | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
         | 'NEW_TAG'
         | 'USER_DELETED_FROM_WORKSPACE'
         | 'USER_JOINED_WORKSPACE'
@@ -2866,132 +4081,255 @@ export interface components {
         | 'NEW_APPROVAL_REQUEST'
         | 'APPROVAL_REQUEST_STATUS_UPDATED'
         | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
         | 'TIME_OFF_REQUEST_APPROVED'
         | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
         | 'TIME_OFF_REQUEST_WITHDRAWN'
-        | 'BALANCE_UPDATED';
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
     };
-    /** @description Represents currency with default info object. */
+    CreateWorkspaceRequestV1: {
+      /**
+       * @description Represents a workspace name.
+       * @default
+       * @example Cool Company
+       */
+      name: string;
+      /**
+       * @description Represents the Cake organization identifier across the system.
+       * @default
+       * @example 67d471fb56aa9668b7bfa295
+       */
+      organizationId: string;
+    };
+    /**
+     * @description Represents currency with default info object.
+     * @default null
+     */
     CurrencyWithDefaultInfoDtoV1: {
       /**
        * @description Represents currency code.
+       * @default
        * @example USD
        */
-      code?: string;
+      code: string;
       /**
        * @description Represents currency identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      id?: string;
+      id: string;
       /**
        * @description Indicates whether curency should be set as default.
+       * @default false
        * @example true
        */
-      isDefault?: boolean;
+      isDefault: boolean;
     };
-    /** @description Represents a list of custom field default values data transfer objects. */
+    /**
+     * @description Represents a list of custom field default values data transfer objects.
+     * @default null
+     */
     CustomFieldDefaultValuesDtoV1: {
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents custom field status
+       * @default
        * @example VISIBLE
        */
-      status?: string;
+      status: string;
       /**
        * @description Represents a custom field's default value
-       * @example NA
+       * @default null
+       * @example Manila
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
     CustomFieldDtoV1: {
       /**
        * @description Represents a list of custom field's allowed values.
+       * @default null
        * @example [
-       *       "NA",
-       *       "White",
-       *       "Black",
-       *       "Asian",
-       *       "Hispanic"
+       *       "New York",
+       *       "London",
+       *       "Manila",
+       *       "Sydney",
+       *       "Belgrade"
        *     ]
        */
-      allowedValues?: string[];
+      allowedValues: string[];
       /**
        * @description Represents custom field description.
-       * @example This field contains a user's race.
+       * @default
+       * @example This field contains a location.
        */
-      description?: string;
+      description: string;
       /**
        * @description Represents custom field entity type
+       * @default
        * @example USER
        */
-      entityType?: string;
+      entityType: string;
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 44a687e29ae1f428e7ebe305
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents custom field name.
-       * @example race
+       * @default
+       * @example location
        */
-      name?: string;
-      /** @description Flag to set whether custom field is modifiable only by admin users. */
-      onlyAdminCanEdit?: boolean;
+      name: string;
+      /**
+       * @description Flag to set whether custom field is modifiable only by admin users.
+       * @default false
+       */
+      onlyAdminCanEdit: boolean;
       /**
        * @description Represents custom field placeholder value.
-       * @example Race/ethnicity
+       * @default
+       * @example Location
        */
-      placeholder?: string;
-      /** @description Represents a list of custom field default values data transfer objects. */
-      projectDefaultValues?: components['schemas']['CustomFieldDefaultValuesDtoV1'][];
-      /** @description Flag to set whether custom field is mandatory or not. */
-      required?: boolean;
+      placeholder: string;
+      /**
+       * @description Represents a list of custom field default values data transfer objects.
+       * @default null
+       */
+      projectDefaultValues: components['schemas']['CustomFieldDefaultValuesDtoV1'][];
+      /**
+       * @description Flag to set whether custom field is mandatory or not.
+       * @default false
+       */
+      required: boolean;
       /**
        * @description Represents custom field status
+       * @default
        * @example VISIBLE
        */
-      status?: string;
+      status: string;
       /**
        * @description Represents custom field type.
+       * @default
        * @example DROPDOWN_MULTIPLE
        */
-      type?: string;
+      type: string;
       /**
        * @description Represents a custom field's default value in the workspace.
-       * @example NA
+       * @default null
+       * @example [
+       *       "Manila"
+       *     ]
        */
-      workspaceDefaultValue?: Record<string, never>;
+      workspaceDefaultValue: Record<string, never>;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     CustomFieldProjectDefaultValuesRequest: {
       /**
        * @description Represents a custom field's default value.
-       * @example NA
+       * @default null
+       * @example Manila
        */
-      defaultValue?: Record<string, never>;
+      defaultValue: Record<string, never>;
       /**
-       * @description Represents custom field status.
+       * @description Represents a custom field status.
+       * @default
        * @example VISIBLE
        * @enum {string}
        */
-      status?: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
+      status: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
     };
+    /** @default null */
     CustomFieldRequestV1: {
-      allowedValues?: string[];
-      description?: string;
-      entityType?: string;
+      /**
+       * @description Represents a list of custom field's allowed values.
+       * @default null
+       * @example [
+       *       "New York",
+       *       "London",
+       *       "Manila",
+       *       "Sydney",
+       *       "Belgrade"
+       *     ]
+       */
+      allowedValues: string[];
+      /**
+       * @description Represents custom field description.
+       * @default
+       * @example This field contains a location.
+       */
+      description: string;
+      /**
+       * @description Represents custom field entity type
+       * @default
+       * @example TIMEENTRY
+       * @enum {string}
+       */
+      entityType: 'TIMEENTRY' | 'USER';
+      /**
+       * @description Represents custom field name.
+       * @default
+       * @example location
+       */
       name: string;
-      onlyAdminCanEdit?: boolean;
-      placeholder?: string;
-      /** @enum {string} */
+      /**
+       * @description Flag to set whether custom field is modifiable only by admin users.
+       * @default false
+       */
+      onlyAdminCanEdit: boolean;
+      /**
+       * @description Represents custom field placeholder value.
+       * @default
+       * @example Location
+       */
+      placeholder: string;
+      /**
+       * @description Represents custom field status
+       * @default
+       * @example VISIBLE
+       * @enum {string}
+       */
+      status: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
+      /**
+       * @description Represents custom field type.
+       * @default
+       * @example DROPDOWN_MULTIPLE
+       * @enum {string}
+       */
       type:
         | 'TXT'
         | 'NUMBER'
@@ -2999,161 +4337,345 @@ export interface components {
         | 'DROPDOWN_MULTIPLE'
         | 'CHECKBOX'
         | 'LINK';
-      /** @description <li>if type = NUMBER, then value must be a number</li><li>if type = DROPDOWN_MULTIPLE, value must be a list</li><li>if type = CHECKBOX, value must be true/false</li><li>otherwise any string</li> */
-      workspaceDefaultValue?: Record<string, never>;
+      /**
+       * @description Represents a custom field's default value in the workspace.<li>if type = NUMBER, then value must be a number</li><li>if type = DROPDOWN_MULTIPLE, value must be a list</li><li>if type = CHECKBOX, value must be true/false</li><li>otherwise any string</li>
+       * @default null
+       * @example [
+       *       "Manila"
+       *     ]
+       */
+      workspaceDefaultValue: Record<string, never>;
     };
     /**
      * @description Represents custom field type.
+     * @default null
      * @example TXT
      */
-    CustomFieldType:
+    CustomFieldType: {
+      /** @enum {string} */
+      CHECKBOX?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+      /** @enum {string} */
+      DROPDOWN_MULTIPLE?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+      /** @enum {string} */
+      DROPDOWN_SINGLE?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+      /** @enum {string} */
+      LINK?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+      /** @enum {string} */
+      NUMBER?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+      /** @enum {string} */
+      TXT?:
+        | 'TXT'
+        | 'NUMBER'
+        | 'DROPDOWN_SINGLE'
+        | 'DROPDOWN_MULTIPLE'
+        | 'CHECKBOX'
+        | 'LINK';
+    } & (
       | 'TXT'
       | 'NUMBER'
       | 'DROPDOWN_SINGLE'
       | 'DROPDOWN_MULTIPLE'
       | 'CHECKBOX'
-      | 'LINK';
-    /** @description Represents a list of custom field value objects. */
+      | 'LINK'
+    );
+    /**
+     * @description Represents a list of custom field value objects.
+     * @default null
+     */
     CustomFieldValueDto: {
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 44a687e29ae1f428e7ebe305
        */
-      customFieldId?: string;
+      customFieldId: string;
       /**
        * @description Represents a custom field value source type.
+       * @default
        * @example WORKSPACE
        * @enum {string}
        */
-      sourceType?: 'WORKSPACE' | 'PROJECT' | 'TIMEENTRY';
+      sourceType: 'WORKSPACE' | 'PROJECT' | 'TIMEENTRY';
       /**
        * @description Represents time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      timeEntryId?: string;
+      timeEntryId: string;
       /**
        * @description Represents custom field value.
+       * @default null
        * @example 20231211-12345
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
-    /** @description Represents a list of custom field value objects. */
+    /**
+     * @description Represents a list of custom field value objects.
+     * @default null
+     */
     CustomFieldValueDtoV1: {
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
-      customFieldId?: string;
+      customFieldId: string;
       /**
        * @description Represents custom field name.
+       * @default
        * @example TIN
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      timeEntryId?: string;
+      timeEntryId: string;
       /**
        * @description Represents a custom field value source type.
+       * @default
        * @example WORKSPACE
        */
-      type?: string;
+      type: string;
       /**
        * @description Represents custom field value.
+       * @default null
        * @example 20231211-12345
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
-    /** @description Represents startDate and endDate of the holiday. Date is in format yyyy-mm-dd */
+    /**
+     * @description Represents the custom labels.
+     * @default null
+     */
+    CustomLabelsDtoV1: {
+      /**
+       * @description Represents a project grouping label.
+       * @default
+       */
+      projectGroupingLabel: string;
+      /**
+       * @description Represents a project label.
+       * @default
+       */
+      projectLabel: string;
+      /**
+       * @description Represents a task label.
+       * @default
+       */
+      taskLabel: string;
+    };
+    /**
+     * @description Represents startDate and endDate of the holiday. Date is in format yyyy-mm-dd
+     * @default null
+     */
     DatePeriod: {
       /** Format: date */
       endDate?: string;
       /** Format: date */
       startDate?: string;
     };
-    /** @description Provide startDate and endDate for the holiday. */
+    /**
+     * @description Provide startDate and endDate for the holiday.
+     * @default null
+     */
     DatePeriodRequest: {
       /**
        * @description yyyy-MM-dd format date
+       * @default
        * @example 2023-02-16
        */
       endDate: string;
       /**
        * @description yyyy-MM-dd format date
+       * @default
        * @example 2023-02-14
        */
       startDate: string;
     };
-    /** @description Represents a date range object. */
+    DateRange: {
+      /** Format: date-time */
+      end?: string;
+      /** Format: date-time */
+      start?: string;
+    } | null;
+    /**
+     * @description Represents date range object.
+     * @default null
+     */
     DateRangeDto: {
       /** Format: date-time */
       end?: string;
       /** Format: date-time */
       start?: string;
     };
+    /**
+     * @description Represents the date range when the new balance will be usable. If null, this will default to the current day until the same day next year.
+     * @default null
+     */
+    DateRangeV1Request: {
+      /**
+       * @description Provide end date in YYYY-MM-DD format.
+       * @default
+       * @example 2021-12-25
+       */
+      end: string;
+      /**
+       * @description Provide start date in YYYY-MM-DD format.
+       * @default
+       * @example 2021-12-23
+       */
+      start: string;
+    };
+    /**
+     * @description Represents the default break entities.
+     * @default null
+     */
+    DefaultBreakEntitiesDtoV1: {
+      /**
+       * @description Represents the project id.
+       * @default
+       */
+      projectId: string;
+      /**
+       * @description Represents the task id.
+       * @default
+       */
+      taskId: string;
+    };
     DefaultEntitiesDto: {
       projectId?: string;
       taskId?: string;
     };
-    /** @description Provides information about default project and task for automatically created time entries. */
+    /**
+     * @description Provides information about default project and task for automatically created time entries.
+     * @default null
+     */
     DefaultEntitiesRequest: {
-      /** @description Default project for automatically created time entries */
-      projectId?: string;
-      /** @description Default task for automatically created time entries */
-      taskId?: string;
+      /**
+       * @description Default project for automatically created time entries
+       * @default
+       */
+      projectId: string;
+      /**
+       * @description Default task for automatically created time entries
+       * @default
+       */
+      taskId: string;
     };
-    /** @description Represents project estimate object. */
+    DeleteBalanceAssignmentV1Request: {
+      /**
+       * @description Represents a note explaining balance deletion
+       * @default
+       * @example All balance used.
+       */
+      note: string;
+    };
+    /**
+     * @description Represents an entity creation permission enum.
+     * @default null
+     * @example EVERYONE
+     */
+    EntityCreationPermission: {
+      /** @enum {string} */
+      ADMINS?: 'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'EVERYONE';
+      /** @enum {string} */
+      ADMINS_AND_PROJECT_MANAGERS?:
+        'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'EVERYONE';
+      /** @enum {string} */
+      EVERYONE?: 'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'EVERYONE';
+      creators?: string[];
+    } & ('ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'EVERYONE');
+    /**
+     * @description Represents an entity creation permission object.
+     * @default null
+     */
+    EntityCreationPermissionsDtoV1: {
+      whoCanCreateProjectsAndClients?: components['schemas']['EntityCreationPermission'];
+      whoCanCreateTags?: components['schemas']['EntityCreationPermission'];
+      whoCanCreateTasks?: components['schemas']['EntityCreationPermission'];
+    };
+    /**
+     * @description Contains names of user groups that are assigned to holiday.
+     * @default null
+     */
+    EntityIdNameDto: {
+      id?: string;
+      name?: string;
+    };
+    /**
+     * @description Represents a project estimate object.
+     * @default null
+     */
     EstimateDtoV1: {
       /**
        * @description Represents a task duration estimate.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
+      estimate: string;
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
     };
-    /** @description Represents an estimate request object. */
+    /**
+     * @description Represents an estimate request object.
+     * @default null
+     */
     EstimateRequest: {
       /**
        * @description Represents a time duration in ISO-8601 format.
+       * @default
        * @example PT1H30M
        */
-      estimate?: {
-        /** Format: int32 */
-        nano?: number;
-        negative?: boolean;
-        positive?: boolean;
-        /** Format: int64 */
-        seconds?: number;
-        units?: {
-          dateBased?: boolean;
-          duration?: {
-            /** Format: int32 */
-            nano?: number;
-            negative?: boolean;
-            positive?: boolean;
-            /** Format: int64 */
-            seconds?: number;
-            zero?: boolean;
-          };
-          durationEstimated?: boolean;
-          timeBased?: boolean;
-        }[];
-        zero?: boolean;
-      };
+      estimate: string;
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
     };
-    /** @description Represents project estimate reset object */
+    /**
+     * @description Represents project estimate reset object
+     * @default null
+     */
     EstimateResetDto: {
       /** Format: int32 */
       dayOfMonth?: number;
@@ -3185,8 +4707,12 @@ export interface components {
         | 'NOVEMBER'
         | 'DECEMBER';
     };
-    /** @description Represents estimate reset request object. */
+    /**
+     * @description Represents estimate reset request object.
+     * @default null
+     */
     EstimateResetRequest: {
+      active?: boolean;
       /**
        * Format: int32
        * @description Represents a day of the month.
@@ -3195,10 +4721,11 @@ export interface components {
       dayOfMonth?: number;
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
        * @enum {string}
        */
-      dayOfWeek?:
+      dayOfWeek:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
@@ -3214,16 +4741,19 @@ export interface components {
       hour?: number;
       /**
        * @description Represents a reset option enum.
+       * @default
        * @example MONTHLY
        * @enum {string}
        */
-      interval?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      interval: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      isActive?: boolean;
       /**
        * @description Represents a month enum.
+       * @default
        * @example FEBRUARY
        * @enum {string}
        */
-      month?:
+      month:
         | 'JANUARY'
         | 'FEBRUARY'
         | 'MARCH'
@@ -3237,7 +4767,10 @@ export interface components {
         | 'NOVEMBER'
         | 'DECEMBER';
     };
-    /** @description Represents project budget estimate object. */
+    /**
+     * @description Represents a project budget estimate object.
+     * @default null
+     */
     EstimateWithOptionsDto: {
       active?: boolean;
       /**
@@ -3246,49 +4779,90 @@ export interface components {
        * @example 600000
        */
       estimate?: number;
-      /** @description Indicates whether estimate includes non-billable or not. */
-      includeExpenses?: boolean;
+      /**
+       * @description Indicates whether estimate includes non-billable or not.
+       * @default false
+       */
+      includeExpenses: boolean;
       /**
        * @description Represents a reset option enum.
+       * @default
        * @example WEEKLY
        * @enum {string}
        */
-      resetOption?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      resetOption: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
     };
-    /** @description Represents estimate with options request object. */
+    /**
+     * @description Represents estimate with options request object.
+     * @default null
+     */
     EstimateWithOptionsRequest: {
-      /** @description Flag whether to set estimate as active or not. */
-      active?: boolean;
+      /**
+       * @description Flag whether to set estimate as active or not.
+       * @default false
+       */
+      active: boolean;
       /**
        * Format: int64
        * @description Represents an estimate as long.
        * @example 10000
        */
       estimate?: number;
-      /** @description Flag whether to include billable expenses. */
-      includeExpenses?: boolean;
+      /**
+       * @description Flag whether to include billable expenses.
+       * @default false
+       */
+      includeExpenses: boolean;
       /**
        * @description Represents a reset option enum.
+       * @default
        * @example MONTHLY
        * @enum {string}
        */
-      resetOption?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      resetOption: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
+    };
+    /**
+     * @description Represents the settings for expense approval.
+     * @default null
+     */
+    ExpenseApprovalSettingsDtoV1: {
+      /**
+       * @description Indicates whether approval is enabled.
+       * @default false
+       */
+      approvalEnabled: boolean;
+      /**
+       * @description Represents the approval period.
+       * @default
+       * @enum {string}
+       */
+      approvalPeriod: 'WEEKLY' | 'SEMI_MONTHLY' | 'MONTHLY';
+      /**
+       * @description Represents the list of roles who can approve.
+       * @default null
+       */
+      approvalRoles: ('ADMIN' | 'TEAM_MANAGER' | 'PROJECT_MANAGER')[];
     };
     ExpenseCategoriesWithCountDtoV1: {
-      /** @description Represents a list of expense categories data transfer object. */
-      categories?: components['schemas']['ExpenseCategoryDtoV1'][];
+      /**
+       * @description Represents a list of expense categories data transfer object.
+       * @default null
+       */
+      categories: components['schemas']['ExpenseCategoryDtoV1'][];
       /**
        * Format: int32
        * @description Indicates the number of expense categories returned.
@@ -3297,25 +4871,39 @@ export interface components {
       count?: number;
     };
     ExpenseCategoryArchiveV1Request: {
-      /** @description Flag whether to archive the expense category or not. */
-      archived?: boolean;
+      /**
+       * @description Flag whether to archive the expense category or not.
+       * @default false
+       */
+      archived: boolean;
     };
-    /** @description Represents expense category object. */
+    /**
+     * @description Represents an expense category object.
+     * @default null
+     */
     ExpenseCategoryDto: {
-      /** @description Flag that indicates whether the expense category is archived or not. */
-      archived?: boolean;
-      /** @description Represents whether expense category has unit price or none. */
-      hasUnitPrice?: boolean;
+      /**
+       * @description Flag that indicates whether the expense category is archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Represents whether expense category has unit price or none.
+       * @default false
+       */
+      hasUnitPrice: boolean;
       /**
        * @description Represents expense category identifier across the system.
+       * @default
        * @example 89a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents expense category name.
+       * @default
        * @example Procurement
        */
-      name?: string;
+      name: string;
       /**
        * Format: int32
        * @description Represents price in cents as integer.
@@ -3324,30 +4912,44 @@ export interface components {
       priceInCents?: number;
       /**
        * @description Represents expense category unit.
+       * @default
        * @example piece
        */
-      unit?: string;
+      unit: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
+    /**
+     * @description Represents a list of expense categories data transfer object.
+     * @default null
+     */
     ExpenseCategoryDtoV1: {
-      /** @description Flag that indicates whether the expense category is archived or not. */
-      archived?: boolean;
-      /** @description Represents whether expense category has unit price or none. */
-      hasUnitPrice?: boolean;
+      /**
+       * @description Flag that indicates whether the expense category is archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Represents whether expense category has unit price or none.
+       * @default false
+       */
+      hasUnitPrice: boolean;
       /**
        * @description Represents expense category identifier across the system.
+       * @default
        * @example 89a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents expense category name.
+       * @default
        * @example Procurement
        */
-      name?: string;
+      name: string;
       /**
        * Format: int32
        * @description Represents price in cents as integer.
@@ -3356,20 +4958,26 @@ export interface components {
       priceInCents?: number;
       /**
        * @description Represents expense category unit.
+       * @default
        * @example piece
        */
-      unit?: string;
+      unit: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     ExpenseCategoryV1Request: {
-      /** @description Flag whether expense category has unit price or none. */
-      hasUnitPrice?: boolean;
+      /**
+       * @description Flag whether expense category has unit price or none.
+       * @default false
+       */
+      hasUnitPrice: boolean;
       /**
        * @description Represents a valid expense category name.
+       * @default
        * @example Procurement
        */
       name: string;
@@ -3381,17 +4989,22 @@ export interface components {
       priceInCents?: number;
       /**
        * @description Represents a valid expense category unit.
+       * @default
        * @example piece
        */
-      unit?: string;
+      unit: string;
     };
-    /** @description Represents a list of expense daily total data transfer objects. */
+    /**
+     * @description Represents a list of expense daily total data transfer objects.
+     * @default null
+     */
     ExpenseDailyTotalsDtoV1: {
       /**
        * @description Represents a date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      date?: string;
+      date: string;
       /** Format: date-time */
       dateAsInstant?: string;
       /**
@@ -3402,40 +5015,49 @@ export interface components {
       total?: number;
     };
     ExpenseDtoV1: {
-      /** @description Indicates whether expense is billable or not. */
-      billable?: boolean;
+      /**
+       * @description Indicates whether expense is billable or not.
+       * @default false
+       */
+      billable: boolean;
       /**
        * @description Represents category identifier across the system.
+       * @default
        * @example 45y687e29ae1f428e7ebe890
        */
-      categoryId?: string;
+      categoryId: string;
       /**
        * @description Represents a date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      date?: string;
+      date: string;
       /**
        * @description Represents file identifier across the system.
+       * @default
        * @example 745687e29ae1f428e7ebe890
        */
-      fileId?: string;
+      fileId: string;
       /**
        * @description Represents expense identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
+      id: string;
       isLocked?: boolean;
       locked?: boolean;
       /**
        * @description Represents notes for an expense.
+       * @default
        * @example This is a sample note for this expense.
        */
-      notes?: string;
+      notes: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * Format: double
        * @description Represents expense quantity as double data type.
@@ -3443,9 +5065,10 @@ export interface components {
       quantity?: number;
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      taskId?: string;
+      taskId: string;
       /**
        * Format: double
        * @description Represents expense total as double data type.
@@ -3454,63 +5077,109 @@ export interface components {
       total?: number;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents a list of expense hydrated data transfer objects. */
+    /**
+     * @description Represents a list of expense hydrated data transfer objects.
+     * @default null
+     */
     ExpenseHydratedDto: {
       /**
        * @description Represents approval request identifier across the system.
+       * @default
        * @example 445687e29ae1f428e7ebe893
        */
-      approvalRequestId?: string;
+      approvalRequestId: string;
       /**
        * @description Represents the approval status of the expense
+       * @default
        * @example PENDING
        * @enum {string}
        */
-      approvalStatus?: 'PENDING' | 'APPROVED' | 'UNSUBMITTED';
-      /** @description Indicates whether expense is billable or not. */
-      billable?: boolean;
+      approvalStatus:
+        | 'PENDING'
+        | 'APPROVED'
+        | 'UNSUBMITTED'
+        | 'REJECTED'
+        | 'WITHDRAWN_APPROVAL'
+        | 'WITHDRAWN_SUBMISSION';
+      /**
+       * @description Indicates whether expense is billable or not.
+       * @default false
+       */
+      billable: boolean;
       category?: components['schemas']['ExpenseCategoryDto'];
       /**
        * @description Represents a currency.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
+      /**
+       * Format: int32
+       * @description Represents the approval level the expense is currently in
+       * @example 1
+       */
+      currentApprovalLevel?: number;
       /**
        * @description Represents a date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      date?: string;
+      date: string;
+      /**
+       * @description Represents a detailed approval status of the expense
+       * @default
+       * @example PENDING
+       * @enum {string}
+       */
+      detailedApprovalStatus:
+        | 'PENDING'
+        | 'APPROVED'
+        | 'UNSUBMITTED'
+        | 'REJECTED'
+        | 'WITHDRAWN_APPROVAL'
+        | 'WITHDRAWN_SUBMISSION';
       /**
        * @description Represents file identifier across the system.
+       * @default
        * @example 745687e29ae1f428e7ebe890
        */
-      fileId?: string;
+      fileId: string;
       /**
        * @description Represents file name.
+       * @default
        * @example file_12345.csv
        */
-      fileName?: string;
+      fileName: string;
+      /**
+       * @description Represents file URL.
+       * @default
+       */
+      fileUrl: string;
       /**
        * @description Represents expense identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
+      id: string;
       isLocked?: boolean;
       locked?: boolean;
       /**
        * @description Represents notes for an expense.
+       * @default
        * @example This is a sample note for this expense.
        */
-      notes?: string;
+      notes: string;
       project?: components['schemas']['ProjectInfoDto'];
       /**
        * Format: double
@@ -3526,47 +5195,60 @@ export interface components {
       total?: number;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represent a list of hydrated expense objects. */
+    /**
+     * @description Represent a list of hydrated expense objects.
+     * @default null
+     */
     ExpenseHydratedDtoV1: {
-      /** @description Indicates whether expense is billable or not. */
-      billable?: boolean;
+      /**
+       * @description Indicates whether expense is billable or not.
+       * @default false
+       */
+      billable: boolean;
       category?: components['schemas']['ExpenseCategoryDto'];
       /**
        * @description Represents a date in yyyy-MM-dd format.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
-      date?: string;
+      date: string;
       /**
        * @description Represents file identifier across the system.
+       * @default
        * @example 745687e29ae1f428e7ebe890
        */
-      fileId?: string;
+      fileId: string;
       /**
        * @description Represents file name.
+       * @default
        * @example expense_20200101
        */
-      fileName?: string;
+      fileName: string;
       /**
        * @description Represents expense identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
+      id: string;
       isLocked?: boolean;
       locked?: boolean;
       /**
        * @description Represents notes for an expense.
+       * @default
        * @example This is a sample note for this expense.
        */
-      notes?: string;
+      notes: string;
       project?: components['schemas']['ProjectInfoDto'];
       /**
        * Format: double
@@ -3582,22 +5264,28 @@ export interface components {
       total?: number;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents a list of expense weekly total data transfer objects. */
+    /**
+     * @description Represents a list of expense weekly total data transfer objects.
+     * @default null
+     */
     ExpenseWeeklyTotalsDtoV1: {
       /**
        * @description Represents a date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      date?: string;
+      date: string;
       /**
        * Format: double
        * @description Represents expense total.
@@ -3606,13 +5294,22 @@ export interface components {
       total?: number;
     };
     ExpensesAndTotalsDtoV1: {
-      /** @description Represents a list of expense daily total data transfer objects. */
-      dailyTotals?: components['schemas']['ExpenseDailyTotalsDtoV1'][];
+      /**
+       * @description Represents a list of expense daily total data transfer objects.
+       * @default null
+       */
+      dailyTotals: components['schemas']['ExpenseDailyTotalsDtoV1'][];
       expenses?: components['schemas']['ExpensesWithCountDtoV1'];
-      /** @description Represents a list of expense weekly total data transfer objects. */
-      weeklyTotals?: components['schemas']['ExpenseWeeklyTotalsDtoV1'][];
+      /**
+       * @description Represents a list of expense weekly total data transfer objects.
+       * @default null
+       */
+      weeklyTotals: components['schemas']['ExpenseWeeklyTotalsDtoV1'][];
     };
-    /** @description Represents an expense with count data transfer object. */
+    /**
+     * @description Represents an expense with count data transfer object.
+     * @default null
+     */
     ExpensesWithCountDtoV1: {
       /**
        * Format: int32
@@ -3620,11 +5317,15 @@ export interface components {
        * @example 25
        */
       count?: number;
-      /** @description Represent a list of hydrated expense objects. */
-      expenses?: components['schemas']['ExpenseHydratedDtoV1'][];
+      /**
+       * @description Represent a list of hydrated expense objects.
+       * @default null
+       */
+      expenses: components['schemas']['ExpenseHydratedDtoV1'][];
     };
     /**
      * @description Represents a list of features.
+     * @default null
      * @example [
      *       "ADD_TIME_FOR_OTHERS",
      *       "ADMIN_PANEL",
@@ -3632,72 +5333,10 @@ export interface components {
      *       "APPROVAL"
      *     ]
      */
-    Feature:
-      | 'ADD_TIME_FOR_OTHERS'
-      | 'ADMIN_PANEL'
-      | 'ALERTS'
-      | 'APPROVAL'
-      | 'AUDIT_LOG'
-      | 'AUTOMATIC_LOCK'
-      | 'BRANDED_REPORTS'
-      | 'BULK_EDIT'
-      | 'CUSTOM_FIELDS'
-      | 'CUSTOM_REPORTING'
-      | 'CUSTOM_SUBDOMAIN'
-      | 'DECIMAL_FORMAT'
-      | 'DISABLE_MANUAL_MODE'
-      | 'EDIT_MEMBER_PROFILE'
-      | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
-      | 'EXPENSES'
-      | 'FILE_IMPORT'
-      | 'HIDE_PAGES'
-      | 'HISTORIC_RATES'
-      | 'INVOICING'
-      | 'INVOICE_EMAILS'
-      | 'LABOR_COST'
-      | 'LOCATIONS'
-      | 'MANAGER_ROLE'
-      | 'MULTI_FACTOR_AUTHENTICATION'
-      | 'PROJECT_BUDGET'
-      | 'PROJECT_TEMPLATES'
-      | 'QUICKBOOKS_INTEGRATION'
-      | 'RECURRING_ESTIMATES'
-      | 'REQUIRED_FIELDS'
-      | 'SCHEDULED_REPORTS'
-      | 'SCHEDULING'
-      | 'SCREENSHOTS'
-      | 'SSO'
-      | 'SUMMARY_ESTIMATE'
-      | 'TARGETS_AND_REMINDERS'
-      | 'TASK_RATES'
-      | 'TIME_OFF'
-      | 'UNLIMITED_REPORTS'
-      | 'USER_CUSTOM_FIELDS'
-      | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
-      | 'BREAKS'
-      | 'KIOSK_SESSION_DURATION'
-      | 'KIOSK_PIN_REQUIRED'
-      | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
-      | 'WHO_CAN_SEE_PROJECT_STATUS'
-      | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
-      | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
-      | 'WORKSPACE_LOCK_TIMEENTRIES'
-      | 'WORKSPACE_TIME_AUDIT'
-      | 'WORKSPACE_TIME_ROUNDING'
-      | 'KIOSK'
-      | 'FORECASTING'
-      | 'TIME_TRACKING'
-      | 'ATTENDANCE_REPORT'
-      | 'WORKSPACE_TRANSFER'
-      | 'FAVORITE_ENTRIES'
-      | 'SPLIT_TIME_ENTRY'
-      | 'CLIENT_CURRENCY';
-    /**
-     * @description Represents a feature subscription type enum.
-     * @example PREMIUM
-     */
-    FeatureSubscriptionType: {
-      featurePermissions?: (
+    Feature: {
+      /** @enum {string} */
+      ACTIVITY_MONITORING?:
+        | 'ACTIVITY_MONITORING'
         | 'ADD_TIME_FOR_OTHERS'
         | 'ADMIN_PANEL'
         | 'ALERTS'
@@ -3709,33 +5348,45 @@ export interface components {
         | 'CUSTOM_FIELDS'
         | 'CUSTOM_REPORTING'
         | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
         | 'DECIMAL_FORMAT'
         | 'DISABLE_MANUAL_MODE'
         | 'EDIT_MEMBER_PROFILE'
         | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
         | 'EXPENSES'
         | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
         | 'HIDE_PAGES'
         | 'HISTORIC_RATES'
         | 'INVOICING'
         | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
         | 'LABOR_COST'
         | 'LOCATIONS'
         | 'MANAGER_ROLE'
         | 'MULTI_FACTOR_AUTHENTICATION'
         | 'PROJECT_BUDGET'
         | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
         | 'QUICKBOOKS_INTEGRATION'
         | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
         | 'REQUIRED_FIELDS'
         | 'SCHEDULED_REPORTS'
         | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
         | 'SCREENSHOTS'
         | 'SSO'
         | 'SUMMARY_ESTIMATE'
         | 'TARGETS_AND_REMINDERS'
         | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
         | 'TIME_OFF'
+        | 'TOIL'
         | 'UNLIMITED_REPORTS'
         | 'USER_CUSTOM_FIELDS'
         | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
@@ -3750,88 +5401,8372 @@ export interface components {
         | 'WORKSPACE_TIME_AUDIT'
         | 'WORKSPACE_TIME_ROUNDING'
         | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
         | 'FORECASTING'
         | 'TIME_TRACKING'
         | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
         | 'WORKSPACE_TRANSFER'
         | 'FAVORITE_ENTRIES'
         | 'SPLIT_TIME_ENTRY'
         | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ADD_TIME_FOR_OTHERS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ADMIN_PANEL?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ALERTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      APPROVAL?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ATTENDANCE_REPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      AUDIT_LOG?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      AUTOMATIC_LOCK?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      BILLABLE_HOURS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      BRANDED_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      BREAKS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      BULK_EDIT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CLIENT_CURRENCY?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CREATION_PERMISSIONS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CSV_EXPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CUSTOM_FIELDS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CUSTOM_REPORTING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      CUSTOM_SUBDOMAIN?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      DECIMAL_FORMAT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      DEFAULT_BILLABLE_PROJECT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      DISABLE_MANUAL_MODE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      EDIT_MEMBER_PROFILE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      EXCLUDE_NON_BILLABLE_FROM_ESTIMATE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      EXPENSES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      FAVORITE_ENTRIES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      FILE_IMPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      FORECASTING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      GRANT_PROJECT_MANAGER_ROLE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      HIDE_PAGES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      HISTORIC_RATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      INVOICE_EMAILS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      INVOICE_REMINDERS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      INVOICING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK_PHOTO_CAPTURE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK_PIN_REQUIRED?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK_QR_CODE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK_SESSION_DURATION?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      KIOSK_SIX_DIGIT_PIN?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      LABOR_COST?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      LIMITED_USERS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      LOCATIONS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      MANAGER_ROLE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      MONTHLY_OVERTIME_CALCULATION_PERIOD?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      MULTI_FACTOR_AUTHENTICATION?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ONE_MONTH_RANGE_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      ONE_YEAR_RANGE_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      PRIVATE_PROJECT_ACCESS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      PROJECT_BUDGET?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      PROJECT_ESTIMATE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      PROJECT_TEMPLATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      QUICKBOOKS_INTEGRATION?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      RECURRING_ESTIMATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      RECURRING_INVOICES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      REQUIRED_FIELDS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCHEDULED_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCHEDULING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCHEDULING_BILLABLE_AND_COST_AMOUNT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCHEDULING_FORECASTING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCIM?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SCREENSHOTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SHARED_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SPLIT_TIME_ENTRY?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SSO?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      SUMMARY_ESTIMATE?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TARGETS_AND_REMINDERS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TASK_COST_RATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TASK_HOURLY_RATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TASK_RATES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TIMESHEET_IMPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TIME_ENTRY_ROUNDING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TIME_OFF?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TIME_TRACKING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      TOIL?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      UNLIMITED_REPORTS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      UNLIMITED_USER_SEATS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      USER_CUSTOM_FIELDS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      USER_IMPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WEEKLY_OVERTIME_CALCULATION_PERIOD?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WHO_CAN_SEE_ALL_TIME_ENTRIES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WHO_CAN_SEE_PROJECT_STATUS?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WHO_CAN_SEE_TEAMS_DASHBOARD?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WORKSPACE_LOCK_TIMEENTRIES?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WORKSPACE_TIME_AUDIT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WORKSPACE_TIME_ROUNDING?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      WORKSPACE_TRANSFER?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
+      XLSX_EXPORT?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+    } & (
+      | 'ACTIVITY_MONITORING'
+      | 'ADD_TIME_FOR_OTHERS'
+      | 'ADMIN_PANEL'
+      | 'ALERTS'
+      | 'APPROVAL'
+      | 'AUDIT_LOG'
+      | 'AUTOMATIC_LOCK'
+      | 'BRANDED_REPORTS'
+      | 'BULK_EDIT'
+      | 'CUSTOM_FIELDS'
+      | 'CUSTOM_REPORTING'
+      | 'CUSTOM_SUBDOMAIN'
+      | 'CREATION_PERMISSIONS'
+      | 'DECIMAL_FORMAT'
+      | 'DISABLE_MANUAL_MODE'
+      | 'EDIT_MEMBER_PROFILE'
+      | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+      | 'EXPENSES'
+      | 'FILE_IMPORT'
+      | 'TIMESHEET_IMPORT'
+      | 'USER_IMPORT'
+      | 'HIDE_PAGES'
+      | 'HISTORIC_RATES'
+      | 'INVOICING'
+      | 'INVOICE_EMAILS'
+      | 'INVOICE_REMINDERS'
+      | 'LABOR_COST'
+      | 'LOCATIONS'
+      | 'MANAGER_ROLE'
+      | 'MULTI_FACTOR_AUTHENTICATION'
+      | 'PROJECT_BUDGET'
+      | 'PROJECT_TEMPLATES'
+      | 'GRANT_PROJECT_MANAGER_ROLE'
+      | 'PRIVATE_PROJECT_ACCESS'
+      | 'DEFAULT_BILLABLE_PROJECT'
+      | 'QUICKBOOKS_INTEGRATION'
+      | 'RECURRING_ESTIMATES'
+      | 'RECURRING_INVOICES'
+      | 'REQUIRED_FIELDS'
+      | 'SCHEDULED_REPORTS'
+      | 'SCHEDULING'
+      | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+      | 'SCREENSHOTS'
+      | 'SSO'
+      | 'SUMMARY_ESTIMATE'
+      | 'TARGETS_AND_REMINDERS'
+      | 'TASK_RATES'
+      | 'TASK_COST_RATES'
+      | 'TASK_HOURLY_RATES'
+      | 'TIME_OFF'
+      | 'TOIL'
+      | 'UNLIMITED_REPORTS'
+      | 'USER_CUSTOM_FIELDS'
+      | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+      | 'BREAKS'
+      | 'KIOSK_SESSION_DURATION'
+      | 'KIOSK_PIN_REQUIRED'
+      | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+      | 'WHO_CAN_SEE_PROJECT_STATUS'
+      | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+      | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+      | 'WORKSPACE_LOCK_TIMEENTRIES'
+      | 'WORKSPACE_TIME_AUDIT'
+      | 'WORKSPACE_TIME_ROUNDING'
+      | 'KIOSK'
+      | 'KIOSK_SIX_DIGIT_PIN'
+      | 'KIOSK_QR_CODE'
+      | 'KIOSK_PHOTO_CAPTURE'
+      | 'LIMITED_USERS'
+      | 'FORECASTING'
+      | 'TIME_TRACKING'
+      | 'ATTENDANCE_REPORT'
+      | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+      | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+      | 'WORKSPACE_TRANSFER'
+      | 'FAVORITE_ENTRIES'
+      | 'SPLIT_TIME_ENTRY'
+      | 'CLIENT_CURRENCY'
+      | 'SCHEDULING_FORECASTING'
+      | 'SCIM'
+      | 'UNLIMITED_USER_SEATS'
+      | 'BILLABLE_HOURS'
+      | 'PROJECT_ESTIMATE'
+      | 'CSV_EXPORT'
+      | 'XLSX_EXPORT'
+      | 'ONE_MONTH_RANGE_REPORTS'
+      | 'ONE_YEAR_RANGE_REPORTS'
+      | 'SHARED_REPORTS'
+      | 'TIME_ENTRY_ROUNDING'
+    );
+    /**
+     * @description Represents a feature plan type enum.
+     * @default null
+     * @example STANDARD_2021
+     */
+    FeaturePlan: {
+      /** @enum {string} */
+      addonSubscriptionPlan?:
+        'FREE' | 'BASIC' | 'STANDARD' | 'PRO' | 'ENTERPRISE';
+      featurePermissions?: (
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING'
       )[];
       legacy?: boolean;
+      paidPlan?: boolean;
       regionalAllowed?: boolean;
       /** Format: int32 */
       weight?: number;
-    } & (
-      | 'PREMIUM'
-      | 'PREMIUM_YEAR'
-      | 'SPECIAL'
-      | 'SPECIAL_YEAR'
-      | 'TRIAL'
-      | 'ENTERPRISE'
-      | 'ENTERPRISE_YEAR'
-      | 'BASIC_2021'
-      | 'BASIC_YEAR_2021'
-      | 'STANDARD_2021'
-      | 'STANDARD_YEAR_2021'
-      | 'PRO_2021'
-      | 'PRO_YEAR_2021'
-      | 'ENTERPRISE_2021'
-      | 'ENTERPRISE_YEAR_2021'
-      | 'BUNDLE_2024'
-      | 'BUNDLE_YEAR_2024'
-      | 'SELF_HOSTED'
-      | 'FREE'
-    );
+    } & components['schemas']['FeaturePlan'];
+    GetTimeEntriesByIdsRequest: {
+      /**
+       * @description Flag to set whether to include additional information of time entries or not.
+       * @default false
+       * @example false
+       */
+      hydrated: boolean;
+      /**
+       * @description Represents time entry identifiers across the system.
+       * @default null
+       * @example [
+       *       "64c777ddd3fcab07cfbb210c"
+       *     ]
+       */
+      timeEntryIds: string[];
+    };
+    GetTimeOffRequestsV1Request: {
+      /**
+       * Format: date-time
+       * @description Provide the end of the filtering period. Used with `start` to filter for time-off requests periods that occur (fully or partially) within this range. Both parameters must be provided for filtering to take effect. Provide end in format YYYY-MM-DDTHH:MM:SS.ssssssZ
+       * @example 2022-08-26T23:55:06.281873Z
+       */
+      end?: string;
+      /**
+       * Format: int32
+       * @description Page number.
+       * @default 1
+       * @example 1
+       */
+      page: number;
+      /**
+       * Format: int32
+       * @description Page size.
+       * @default 50
+       * @example 50
+       */
+      pageSize: number;
+      /**
+       * Format: date-time
+       * @description Provide the beginning of the filtering period. Used with `end` to filter for time-off requests periods that occur (fully or partially) within this range. Both parameters must be provided for filtering to take effect. Provide start in format YYYY-MM-DDTHH:MM:SS.ssssssZ
+       * @example 2022-08-26T08:00:06.281873Z
+       */
+      start?: string;
+      /**
+       * @description Filters time off requests by status.
+       * @default null
+       * @example [
+       *       "APPROVED",
+       *       "PENDING"
+       *     ]
+       */
+      statuses: ('PENDING' | 'APPROVED' | 'REJECTED' | 'ALL')[];
+      /**
+       * @description Provide the user group ids of time off requests.
+       * @default null
+       * @example [
+       *       "5b715612b079875110791342",
+       *       "5b715612b079875110791324",
+       *       "5b715612b079875110793142"
+       *     ]
+       */
+      userGroups: string[];
+      /**
+       * @description Provide the user ids of time off requests. If empty, will return time off requests of all users (with a maximum of 5000 users).
+       * @default null
+       * @example [
+       *       "5b715612b079875110791432",
+       *       "b715612b079875110791234"
+       *     ]
+       */
+      users: string[];
+    };
+    /** @default null */
     GetUserTotalsRequestV1: {
       /**
        * Format: date-time
-       * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2021-01-01T00:00:00Z
        */
       end: string;
       /**
        * Format: int32
        * @description Page number.
+       * @default 1
        * @example 1
        */
-      page?: number;
+      page: number;
       /**
        * Format: int32
        * @description Page size.
+       * @default 50
        * @example 50
        */
-      pageSize?: number;
+      pageSize: number;
       /**
-       * @description Represents keyword for searching users by name or email.
+       * @description Represents the keyword for searching users by name or email.
+       * @default
        * @example keyword
        */
-      search?: string;
+      search: string;
       /**
        * Format: date-time
-       * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2020-01-01T00:00:00Z
        */
       start: string;
+      /**
+       * @description Filters assignments by status.
+       * @default
+       * @example PUBLISHED
+       * @enum {string}
+       */
+      statusFilter: 'PUBLISHED' | 'UNPUBLISHED' | 'ALL';
       userFilter?: components['schemas']['ContainsUsersFilterRequestV1'];
       userGroupFilter?: components['schemas']['ContainsUserGroupFilterRequestV1'];
     };
     GetUsersRequestV1: {
       /**
        * @description If provided, you'll get a filtered list of users with the corresponding account status filter. If not, this will only filter ACTIVE, PENDING_EMAIL_VERIFICATION, and NOT_REGISTERED Users.
+       * @default null
        * @example [
        *       "LIMITED",
        *       "ACTIVE"
        *     ]
        */
-      accountStatuses?: string[];
+      accountStatuses: string[];
       /**
        * @description If provided, you'll get a filtered list of users that contain the provided string in their email address.
+       * @default
        * @example mail@example.com
        */
-      email?: string;
-      /** @description If you pass along includeRoles=true, you'll get each user's detailed manager role (including projects and members for whom they're managers) */
-      includeRoles?: boolean;
+      email: string;
+      /**
+       * @description If you pass along includeRoles=true, you'll get each user's detailed manager role (including projects and members for whom they're managers)
+       * @default false
+       */
+      includeRoles: boolean;
       /**
        * @description If provided, you'll get all users along with workspaces, groups, or projects they have access to.
        * @default NONE
@@ -3841,42 +13776,48 @@ export interface components {
       memberships: 'ALL' | 'NONE' | 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
       /**
        * @description If provided, you'll get a filtered list of users that contain the provided string in their name.
+       * @default
        * @example John
        */
-      name?: string;
+      name: string;
       /**
        * Format: int32
        * @description Page number.
+       * @default 1
        * @example 1
        */
-      page?: number;
+      page: number;
       /**
        * Format: int32
        * @description Page size.
+       * @default 50
        * @example 50
        */
-      pageSize?: number;
+      pageSize: number;
       /**
        * @description If provided, you'll get a list of users that have access to the project.
+       * @default
        * @example 21a687e29ae1f428e7ebe606
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description If provided, you'll get a filtered list of users that have any of the specified roles. Owners are counted as admins when filtering.
+       * @default null
        * @example [
        *       "WORKSPACE_ADMIN",
        *       "OWNER"
        *     ]
        */
-      roles?: (
+      roles: (
         'WORKSPACE_ADMIN' | 'OWNER' | 'TEAM_MANAGER' | 'PROJECT_MANAGER'
       )[];
       /**
        * @description Sorting criteria
+       * @default
        * @example ID
        * @enum {string}
        */
-      sortColumn?:
+      sortColumn:
         | 'ID'
         | 'EMAIL'
         | 'NAME'
@@ -3886,137 +13827,178 @@ export interface components {
         | 'COSTRATE';
       /**
        * @description Sorting mode
+       * @default
        * @example ASCENDING
        * @enum {string}
        */
-      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      sortOrder: 'ASCENDING' | 'DESCENDING';
       /**
        * @description If provided, you'll get a filtered list of users with the corresponding status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      status: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
       /**
        * @description If provided, you'll get a list of users that belong to the specified user group IDs.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "72wab5acb07987125438b564"
        *     ]
        */
-      userGroups?: string[];
+      userGroups: string[];
     };
     HolidayDto: {
+      autoImportHolidaySettingDto?: components['schemas']['AutoImportHolidaySettingDto'];
       automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationDto'];
       /**
        * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #8BC34A
        */
-      color?: string;
+      color: string;
+      /**
+       * @description Represents imported public holiday country name.
+       * @default
+       */
+      countryName: string;
       datePeriod?: components['schemas']['DatePeriod'];
       /**
        * @description Indicates whether the holiday is shown to new users.
+       * @default false
        * @example false
        */
-      everyoneIncludingNew?: boolean;
+      everyoneIncludingNew: boolean;
       /**
        * @description Represents holiday identifier across the system.
+       * @default
        * @example 5b715612b079875110791111
        */
-      id?: string;
+      id: string;
+      imported?: boolean;
       /**
        * @description Represents the name of the holiday.
+       * @default
        * @example New Year's Day
        */
-      name?: string;
+      name: string;
       /**
        * @description Indicates whether the holiday occurs annually.
+       * @default false
        * @example true
        */
-      occursAnnually?: boolean;
+      occursAnnually: boolean;
       /**
        * @description Indicates which user groups are included.
+       * @default null
        * @example [
        *       "5b715612b079875110791342",
        *       "5b715612b079875110791324",
        *       "5b715612b079875110793142"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
+      /**
+       * @description Contains names of user groups that are assigned to holiday.
+       * @default null
+       */
+      userGroups: components['schemas']['EntityIdNameDto'][];
       /**
        * @description Indicates which users are included.
+       * @default null
        * @example [
        *       "5b715612b079875110791432",
        *       "5b715612b079875110791234"
        *     ]
        */
-      userIds?: string[];
+      userIds: string[];
+      /**
+       * @description Contains names of users that are assigned to holiday.
+       * @default null
+       */
+      users: components['schemas']['EntityIdNameDto'][];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 5b715612b079875110792222
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     HolidayDtoV1: {
       /**
        * @description Indicates that time entries will be automatically created for this holiday.
+       * @default false
        * @example false
        */
-      automaticTimeEntryCreation?: boolean;
+      automaticTimeEntryCreation: boolean;
       datePeriod?: components['schemas']['DatePeriod'];
       /**
        * @description Indicates whether the holiday is shown to new users.
+       * @default false
        * @example false
        */
-      everyoneIncludingNew?: boolean;
+      everyoneIncludingNew: boolean;
       /**
        * @description Represents holiday identifier across the system.
+       * @default
        * @example 5b715612b079875110791111
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents the name of the holiday.
+       * @default
        * @example New Year's Day
        */
-      name?: string;
+      name: string;
       /**
        * @description Indicates whether the holiday occurs annually.
+       * @default false
        * @example true
        */
-      occursAnnually?: boolean;
+      occursAnnually: boolean;
       /**
        * @description Represents projectId for automatic time entry creation.
+       * @default
        * @example 65b36d3c525e243c48f9150f
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents taskId for automatic time entry creation.
+       * @default
        * @example 65b36d46fa3df8607e42d21a
        */
-      taskId?: string;
+      taskId: string;
       /**
        * @description Indicates which user groups are included.
+       * @default null
        * @example [
        *       "5b715612b079875110791342",
        *       "5b715612b079875110791324",
        *       "5b715612b079875110793142"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
       /**
        * @description Indicates which users are included.
+       * @default null
        * @example [
        *       "5b715612b079875110791432",
        *       "5b715612b079875110791234"
        *     ]
        */
-      userIds?: string[];
+      userIds: string[];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 5b715612b079875110792222
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents an hourly rate object. */
+    /**
+     * @description Represents an hourly rate object.
+     * @default null
+     */
     HourlyRateDtoV1: {
       /**
        * Format: int32
@@ -4026,11 +14008,15 @@ export interface components {
       amount?: number;
       /**
        * @description Represents a currency.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
     };
-    /** @description Represents an hourly rate request object. */
+    /**
+     * @description Represents an hourly rate request object.
+     * @default null
+     */
     HourlyRateRequest: {
       /**
        * Format: int32
@@ -4038,11 +14024,13 @@ export interface components {
        * @example 20000
        */
       amount: number;
+      includeApproved?: boolean;
       /**
        * @description Represents a datetime in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
-      since?: string;
+      since: string;
     };
     HourlyRateRequestV1: {
       /**
@@ -4052,28 +14040,121 @@ export interface components {
        */
       amount: number;
       /**
+       * @description Represents if approved time entries' rates should be updated.
+       * @default false
+       */
+      includeApproved: boolean;
+      /**
        * @description Represents a date and time in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
-      since?: string;
+      since: string;
     };
-    /** @description Represents an invoice default settings object. */
+    ImportTimeEntriesAndExpensesRequestV1: {
+      /**
+       * @description Represents a set of expense fields to include when using the DETAILED expense grouping type.
+       * @default NOTE
+       * @example [
+       *       "NOTE"
+       *     ]
+       */
+      expenseFieldsForDetailedGroup: (
+        'PROJECT' | 'TASK' | 'CATEGORY' | 'NOTE' | 'DATE' | 'USER'
+      )[];
+      /**
+       * @description Represents a group field when using the GROUPED expense group type.
+       * @default PROJECT
+       * @example CATEGORY
+       * @enum {string}
+       */
+      expensesGroupBy: 'CATEGORY' | 'PROJECT' | 'USER';
+      /**
+       * @description Represents an expense group type.
+       * @default DETAILED
+       * @enum {string}
+       */
+      expensesGroupType: 'GROUPED' | 'DETAILED';
+      /**
+       * @description Represents date and time in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2025-06-01T00:00:00Z
+       */
+      from: string;
+      /**
+       * @description Indicates if billable expenses should be imported alongside time entries.
+       * @default false
+       */
+      importExpenses: boolean;
+      projectFilter: components['schemas']['ContainsArchivedFilterRequest'];
+      /**
+       * @description Indicates if imported time entry durations should be rounded to the nearest 15 minute interval.
+       * @default false
+       */
+      roundTimeEntryDuration: boolean;
+      /**
+       * @description Represents a set of time entry fields to include when using DETAILED time entry grouping type.
+       * @default null
+       * @example [
+       *       "PROJECT",
+       *       "DESCRIPTION"
+       *     ]
+       */
+      timeEntryFieldsForDetailedGroup: (
+        'PROJECT' | 'TASK' | 'TAGS' | 'DESCRIPTION' | 'DATE' | 'USER'
+      )[];
+      /**
+       * @description Represents a time entry group type.
+       * @default
+       * @example GROUPED
+       * @enum {string}
+       */
+      timeEntryGroupType: 'SINGLE_ITEM' | 'GROUPED' | 'DETAILED';
+      /**
+       * @description Represents a primary group field when using the GROUPED time entry grouping type.
+       * @default
+       * @example PROJECT
+       * @enum {string}
+       */
+      timeEntryPrimaryGroupBy: 'USER' | 'PROJECT' | 'DATE';
+      /**
+       * @description Represents a secondary group field when using the GROUPED time entry grouping type. Should not have the same grouping type as the primary group field.
+       * @default
+       * @example TASK
+       * @enum {string}
+       */
+      timeEntrySecondaryGroupBy:
+        'PROJECT' | 'USER' | 'TASK' | 'DATE' | 'DESCRIPTION' | 'NONE';
+      /**
+       * @description Represents date and time in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2025-06-07T00:00:00Z
+       */
+      to: string;
+    };
+    /**
+     * @description Represents an invoice default settings object.
+     * @default null
+     */
     InvoiceDefaultSettingsDto: {
       /**
        * @description Represents company identifier across the system.
+       * @default
        * @example 34a687e29ae1f428e7ebe101
        */
-      companyId?: string;
+      companyId: string;
       /**
        * @description Represents item type identifier across the system.
+       * @default
        * @example 88a687e29ae1f428e7ebe303
        */
-      defaultImportExpenseItemTypeId?: string;
+      defaultImportExpenseItemTypeId: string;
       /**
        * @description Represents item type identifier across the system.
+       * @default
        * @example 18a687e29ae1f428e7ebe303
        */
-      defaultImportTimeItemTypeId?: string;
+      defaultImportTimeItemTypeId: string;
       /**
        * Format: int32
        * @description Represents an invoice number of due days.
@@ -4083,19 +14164,22 @@ export interface components {
       itemType?: string;
       /**
        * @description Represents item type identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      itemTypeId?: string;
+      itemTypeId: string;
       /**
        * @description Represents an invoice note.
+       * @default
        * @example This is a sample note for this invoice.
        */
-      notes?: string;
+      notes: string;
       /**
        * @description Represents an invoice subject.
+       * @default
        * @example January salary
        */
-      subject?: string;
+      subject: string;
       /**
        * Format: int64
        * @deprecated
@@ -4120,18 +14204,23 @@ export interface components {
       taxPercent?: number;
       /**
        * @description Represents a tax type.
+       * @default
        * @example COMPOUND
        * @enum {string}
        */
-      taxType?: 'COMPOUND' | 'SIMPLE' | 'NONE';
+      taxType: 'COMPOUND' | 'SIMPLE' | 'NONE';
     };
-    /** @description Represents an invoice default settings object. */
+    /**
+     * @description Represents an invoice default settings object.
+     * @default null
+     */
     InvoiceDefaultSettingsRequestV1: {
       /**
        * @description Represents company identifier across the system.
+       * @default
        * @example 34a687e29ae1f428e7ebe101
        */
-      companyId?: string;
+      companyId: string;
       /**
        * Format: int32
        * @description Represents an invoice number of due days.
@@ -4140,16 +14229,19 @@ export interface components {
       dueDays?: number;
       /**
        * @description Represents item type identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      itemTypeId?: string;
+      itemTypeId: string;
       /**
        * @description Represents an invoice note.
+       * @default
        * @example This is a sample note for this invoice.
        */
       notes: string;
       /**
        * @description Represents an invoice subject.
+       * @default
        * @example January salary
        */
       subject: string;
@@ -4167,12 +14259,16 @@ export interface components {
       taxPercent?: number;
       /**
        * @description Represents a tax type.
+       * @default
        * @example COMPOUND
        * @enum {string}
        */
-      taxType?: 'COMPOUND' | 'SIMPLE' | 'NONE';
+      taxType: 'COMPOUND' | 'SIMPLE' | 'NONE';
     };
-    /** @description Represents a list of invoices. */
+    /**
+     * @description Represents a list of invoices.
+     * @default null
+     */
     InvoiceDtoV1: {
       /**
        * Format: int64
@@ -4188,19 +14284,22 @@ export interface components {
       balance?: number;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 98h687e29ae1f428e7ebe707
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents client name for an invoice.
+       * @default
        * @example Client X
        */
-      clientName?: string;
+      clientName: string;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
       /**
        * Format: date-time
        * @description Represents an invoice due date in yyyy-MM-ddThh:mm:ssZ format.
@@ -4209,9 +14308,10 @@ export interface components {
       dueDate?: string;
       /**
        * @description Represents invoice identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * Format: date-time
        * @description Represents an invoice issued date in yyyy-MM-ddThh:mm:ssZ format.
@@ -4220,9 +14320,10 @@ export interface components {
       issuedDate?: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
-      number?: string;
+      number: string;
       /**
        * Format: int64
        * @description Represents an invoice paid amount as long.
@@ -4231,38 +14332,65 @@ export interface components {
       paid?: number;
       /**
        * @description Represents the status of an invoice.
+       * @default
        * @example PAID
        * @enum {string}
        */
-      status?:
+      status:
         'UNSENT' | 'SENT' | 'PAID' | 'PARTIALLY_PAID' | 'VOID' | 'OVERDUE';
     };
-    /** @description Represents an invoice export fields object. */
+    /**
+     * @description Represents an invoice export fields object.
+     * @default null
+     */
     InvoiceExportFields: {
       RTL?: boolean;
       itemType?: boolean;
       quantity?: boolean;
       rtl?: boolean;
+      tax?: boolean;
+      tax2?: boolean;
       unitPrice?: boolean;
     };
-    /** @description Represents an invoice export fields object. */
+    /**
+     * @description Represents an invoice export fields object.
+     * @default null
+     */
     InvoiceExportFieldsRequest: {
-      /** @description Indicates whether to export item type. */
-      itemType?: boolean;
-      /** @description Indicates whether to export quantity. */
-      quantity?: boolean;
-      /** @description Indicates whether to export RTL. */
-      rtl?: boolean;
-      /** @description Indicates whether to export unit price. */
-      unitPrice?: boolean;
+      /**
+       * @description Indicates whether to export item type.
+       * @default false
+       */
+      itemType: boolean;
+      /**
+       * @description Indicates whether to export quantity.
+       * @default false
+       */
+      quantity: boolean;
+      /**
+       * @description Indicates whether to export RTL.
+       * @default false
+       */
+      rtl: boolean;
+      /**
+       * @description Indicates whether to export tax.
+       * @default false
+       */
+      tax: boolean;
+      /**
+       * @description Indicates whether to export tax2.
+       * @default false
+       */
+      tax2: boolean;
+      /**
+       * @description Indicates whether to export unit price.
+       * @default false
+       */
+      unitPrice: boolean;
     };
     InvoiceFilterRequestV1: {
-      clients?: components['schemas']['ContainsClientsFilterRequest'];
-      companies?: components['schemas']['ContainsCompaniesFilterRequest'];
-      /** Format: int64 */
-      'exact-amount'?: number;
-      /** Format: int64 */
-      'exact-balance'?: number;
+      clients?: components['schemas']['ContainsArchivedFilterRequest'];
+      companies?: components['schemas']['BaseFilterRequest'];
       /**
        * Format: int64
        * @description Represents an invoice amount. If provided, you'll get a filtered list of invoices that has the equal amount as specified.
@@ -4275,10 +14403,6 @@ export interface components {
        * @example 1000
        */
       exactBalance?: number;
-      /** Format: int64 */
-      'greater-than-amount'?: number;
-      /** Format: int64 */
-      'greater-than-balance'?: number;
       /**
        * Format: int64
        * @description Represents an invoice amount. If provided, you'll get a filtered list of invoices that has amount greater than specified.
@@ -4293,15 +14417,11 @@ export interface components {
       greaterThanBalance?: number;
       /**
        * @description If provided, you'll get a filtered list of invoices that contain the provided string in their invoice number.
+       * @default
        * @example Invoice-01
        */
-      invoiceNumber?: string;
-      'issue-date'?: components['schemas']['TimeRangeRequestDtoV1'];
+      invoiceNumber: string;
       issueDate?: components['schemas']['TimeRangeRequestDtoV1'];
-      /** Format: int64 */
-      'less-than-amount'?: number;
-      /** Format: int64 */
-      'less-than-balance'?: number;
       /**
        * Format: int64
        * @description Represents an invoice amount. If provided, you'll get a filtered list of invoices that has amount less than specified.
@@ -4317,45 +14437,54 @@ export interface components {
       /**
        * Format: int32
        * @description Page number.
-       * @example 1
+       * @default 1
        */
       page: number;
       /**
        * Format: int32
        * @description Page size.
-       * @example 50
+       * @default 50
        */
       pageSize: number;
       /**
        * @description Represents the column name to be used as sorting criteria.
+       * @default
        * @example ID
        * @enum {string}
        */
-      sortColumn?:
+      sortColumn:
         'ID' | 'CLIENT' | 'DUE_ON' | 'ISSUE_DATE' | 'AMOUNT' | 'BALANCE';
       /**
        * @description Represents the sorting order.
+       * @default
        * @example ASCENDING
        * @enum {string}
        */
-      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      sortOrder: 'ASCENDING' | 'DESCENDING';
       /**
        * @description Represents a list of invoice statuses. If provided, you'll get a filtered list of invoices that matches any of the invoice status provided.
+       * @default null
        * @example [
        *       "SENT",
        *       "PAID",
        *       "PARTIALLY_PAID"
        *     ]
        */
-      statuses?: (
+      statuses: (
         'UNSENT' | 'SENT' | 'PAID' | 'PARTIALLY_PAID' | 'VOID' | 'OVERDUE'
       )[];
-      /** @description Flag to toggle on/off strict search mode. When set to true, search by invoice number only will return invoices whose number exactly matches the string value given for the 'invoiceNumber' parameter. When set to false, results will also include invoices whose number contain the string value, but could be longer than the string value itself. For example, if there is an invoice with the number '123456', and the search value is '123', setting strict-name-search to true will not return that invoice in the results, whereas setting it to false will. */
-      strictSearch?: boolean;
+      /**
+       * @description Flag to toggle on/off strict search mode. When set to true, search by invoice number only will return invoices whose number exactly matches the string value given for the 'invoiceNumber' parameter. When set to false, results will also include invoices whose number contain the string value, but could be longer than the string value itself. For example, if there is an invoice with the number '123456', and the search value is '123', setting strict-name-search to true will not return that invoice in the results, whereas setting it to false will.
+       * @default false
+       */
+      strictSearch: boolean;
     };
     InvoiceInfoResponseDtoV1: {
-      /** @description Represents a list of invoice info. */
-      invoices?: components['schemas']['InvoiceInfoV1'][];
+      /**
+       * @description Represents a list of invoice info.
+       * @default null
+       */
+      invoices: components['schemas']['InvoiceInfoV1'][];
       /**
        * Format: int64
        * @description Represents the total invoice count.
@@ -4363,7 +14492,10 @@ export interface components {
        */
       total?: number;
     };
-    /** @description Represents a list of invoice info. */
+    /**
+     * @description Represents a list of invoice info.
+     * @default null
+     */
     InvoiceInfoV1: {
       /**
        * Format: int64
@@ -4379,24 +14511,28 @@ export interface components {
       balance?: number;
       /**
        * @description Represents to whom an invoice is billed from.
+       * @default
        * @example Company XYZ
        */
-      billFrom?: string;
+      billFrom: string;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 98h687e29ae1f428e7ebe707
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents client name for an invoice.
+       * @default
        * @example Client X
        */
-      clientName?: string;
+      clientName: string;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
       /**
        * Format: int64
        * @description Represents the number of days an invoice is overdue.
@@ -4411,9 +14547,10 @@ export interface components {
       dueDate?: string;
       /**
        * @description Represents invoice identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * Format: date-time
        * @description Represents an invoice issued date in yyyy-MM-ddThh:mm:ssZ format.
@@ -4422,9 +14559,10 @@ export interface components {
       issuedDate?: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
-      number?: string;
+      number: string;
       /**
        * Format: int64
        * @description Represents an invoice paid amount as long.
@@ -4433,14 +14571,18 @@ export interface components {
       paid?: number;
       /**
        * @description Represents the status of an invoice.
+       * @default
        * @example PAID
        * @enum {string}
        */
-      status?:
+      status:
         'UNSENT' | 'SENT' | 'PAID' | 'PARTIALLY_PAID' | 'VOID' | 'OVERDUE';
       visibleZeroFields?: components['schemas']['VisibleZeroFieldsInvoice'];
     };
-    /** @description Represents a list of invoice item datatransfer objects. */
+    /**
+     * @description Represents a list of invoice item datatransfer objects.
+     * @default null
+     */
     InvoiceItemDto: {
       /**
        * Format: int64
@@ -4448,16 +14590,32 @@ export interface components {
        * @example 5000
        */
       amount?: number;
+      applyTaxes?: components['schemas']['ApplyTaxes'];
       /**
        * @description Represents an invoice item description.
+       * @default
        * @example This is a description of an invoice item.
        */
-      description?: string;
+      description: string;
+      /**
+       * @description Represents a list of imported expense ids.
+       * @default null
+       * @example []
+       */
+      expenseIds: string[];
+      /**
+       * @description Represents the invoice item import type.
+       * @default
+       * @example NOT_IMPORTED
+       * @enum {string}
+       */
+      importType: 'NOT_IMPORTED' | 'TIME_ENTRY_IMPORT' | 'EXPENSE_IMPORT';
       /**
        * @description Represents item type.
+       * @default
        * @example Goods
        */
-      itemType?: string;
+      itemType: string;
       /**
        * Format: int32
        * @description Represents an integer.
@@ -4471,13 +14629,11 @@ export interface components {
        */
       quantity?: number;
       /**
-       * @description Represents a list of time entrry IDs.
-       * @example [
-       *       "5b715448b0798751107918ab",
-       *       "5b641568b07987035750505e"
-       *     ]
+       * @description Represents a list of imported time entry ids.
+       * @default null
+       * @example []
        */
-      timeEntryIds?: string[];
+      timeEntryIds: string[];
       /**
        * Format: int64
        * @description Represents item unit price.
@@ -4500,38 +14656,51 @@ export interface components {
       balance?: number;
       /**
        * @description Represents to whom the invoice should be billed from.
+       * @default
        * @example Business X
        */
-      billFrom?: string;
+      billFrom: string;
+      calculationType?: components['schemas']['CalculationType'];
       /**
        * @description Represents client address.
+       * @default
        * @example Ground Floor, ABC Bldg., Palo Alto, California, USA 94020
        */
-      clientAddress?: string;
+      clientAddress: string;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 98h687e29ae1f428e7ebe707
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents client name for an invoice.
+       * @default
        * @example Client X
        */
-      clientName?: string;
+      clientName: string;
       /**
        * @description Represents company identifier across the system.
+       * @default
        * @example 04g687e29ae1f428e7ebe123
        */
-      companyId?: string;
-      /** @description Indicates whether invoice contains imported expenses. */
-      containsImportedExpenses?: boolean;
-      /** @description Indicates whether invoice contains imported items. */
-      containsImportedTimes?: boolean;
+      companyId: string;
+      /**
+       * @description Indicates whether invoice contains imported expenses.
+       * @default false
+       */
+      containsImportedExpenses: boolean;
+      /**
+       * @description Indicates whether invoice contains imported items.
+       * @default false
+       */
+      containsImportedTimes: boolean;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
       /**
        * Format: double
        * @description Represents an invoice discount amount as double.
@@ -4552,27 +14721,33 @@ export interface components {
       dueDate?: string;
       /**
        * @description Represents invoice identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * Format: date-time
        * @description Represents an invoice issued date in yyyy-MM-ddThh:mm:ssZ format.
        * @example 2020-01-01T08:00:00Z
        */
       issuedDate?: string;
-      /** @description Represents a list of invoice item datatransfer objects. */
-      items?: components['schemas']['InvoiceItemDto'][];
+      /**
+       * @description Represents a list of invoice item datatransfer objects.
+       * @default null
+       */
+      items: components['schemas']['InvoiceItemDto'][];
       /**
        * @description Represents an invoice note.
+       * @default
        * @example This is a sample note for this invoice.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
-      number?: string;
+      number: string;
       /**
        * Format: int64
        * @description Represents an invoice paid amount as long.
@@ -4581,16 +14756,18 @@ export interface components {
       paid?: number;
       /**
        * @description Represents the status of an invoice.
+       * @default
        * @example PAID
        * @enum {string}
        */
-      status?:
+      status:
         'UNSENT' | 'SENT' | 'PAID' | 'PARTIALLY_PAID' | 'VOID' | 'OVERDUE';
       /**
        * @description Represents an invoice subject.
+       * @default
        * @example January salary
        */
-      subject?: string;
+      subject: string;
       /**
        * Format: int64
        * @description Represents an invoice subtotal as long.
@@ -4621,11 +14798,13 @@ export interface components {
        * @example 1
        */
       taxAmount?: number;
+      taxType?: components['schemas']['TaxType'];
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 12t687e29ae1f428e7ebe202
        */
-      userId?: string;
+      userId: string;
       visibleZeroFields?: components['schemas']['VisibleZeroFieldsInvoice'];
     };
     InvoicePaymentDtoV1: {
@@ -4637,9 +14816,10 @@ export interface components {
       amount?: number;
       /**
        * @description Represents an invoice payment author.
+       * @default
        * @example John Doe
        */
-      author?: string;
+      author: string;
       /**
        * Format: date-time
        * @description Represents an invoice payment date in yyyy-MM-ddThh:mm:ssZ format.
@@ -4648,14 +14828,16 @@ export interface components {
       date?: string;
       /**
        * @description Represents invoice payment identifier across the system.
+       * @default
        * @example 78a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents an invoice payment note.
+       * @default
        * @example This is a sample note for this invoice payment.
        */
-      note?: string;
+      note: string;
     };
     InvoiceSettingsDtoV1: {
       defaults?: components['schemas']['InvoiceDefaultSettingsDto'];
@@ -4663,8 +14845,11 @@ export interface components {
       labels?: components['schemas']['LabelsCustomization'];
     };
     InvoicesListDtoV1: {
-      /** @description Represents a list of invoices. */
-      invoices?: components['schemas']['InvoiceDtoV1'][];
+      /**
+       * @description Represents a list of invoices.
+       * @default null
+       */
+      invoices: components['schemas']['InvoiceDtoV1'][];
       /**
        * Format: int64
        * @description Represents the total invoice count.
@@ -4672,247 +14857,363 @@ export interface components {
        */
       total?: number;
     };
-    /** @description Represents a label customization object. */
+    /**
+     * @description Represents a label customization object.
+     * @default null
+     */
     LabelsCustomization: {
       /**
        * @description Represents invoice amount.
+       * @default
        * @example 1000
        */
-      amount?: string;
+      amount: string;
       /**
        * @description Represents a string an invoice is billed from.
+       * @default
        * @example Entity A
        */
-      billFrom?: string;
+      billFrom: string;
       /**
        * @description Represents a string an invoice is billed to.
+       * @default
        * @example Entity B
        */
-      billTo?: string;
+      billTo: string;
       /**
        * @description Represents a description of an invoice.
+       * @default
        * @example This is a sample description for this invoice.
        */
-      description?: string;
+      description: string;
       /**
        * @description Represents invoice discount amount.
+       * @default
        * @example 0
        */
-      discount?: string;
+      discount: string;
       /**
        * @description Represents a due date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      dueDate?: string;
+      dueDate: string;
       /**
        * @description Represents an issue date in yyyy-MM-dd format.
+       * @default
        * @example 2020-01-01
        */
-      issueDate?: string;
+      issueDate: string;
       /**
        * @description Represents an item type.
+       * @default
        * @example Service
        */
-      itemType?: string;
+      itemType: string;
       /**
        * @description Represents notes for an invoice.
+       * @default
        * @example This is a sample note for this invoice.
        */
-      notes?: string;
+      notes: string;
       /**
        * @description Represents invoice paid amount.
+       * @default
        * @example 1000
        */
-      paid?: string;
+      paid: string;
       /**
        * @description Represents quantity.
+       * @default
        * @example 10
        */
-      quantity?: string;
+      quantity: string;
       /**
        * @description Represents invoice subtotal.
+       * @default
        * @example 1000
        */
-      subtotal?: string;
+      subtotal: string;
       /**
        * @description Represents invoice tax amount.
+       * @default
        * @example 10
        */
-      tax?: string;
+      tax: string;
       /**
        * @description Represents invoice tax amount.
+       * @default
        * @example 0
        */
-      tax2?: string;
+      tax2: string;
       /**
        * @description Represents invoice total amount.
+       * @default
        * @example 1010
        */
-      total?: string;
+      total: string;
       /**
        * @description Represents invoice total amount.
+       * @default
        * @example 1010
        */
-      totalAmount?: string;
+      totalAmount: string;
       /**
        * @description Represents unit price.
+       * @default
        * @example 100
        */
-      unitPrice?: string;
+      unitPrice: string;
     };
-    /** @description Represents a label customization object. */
+    /**
+     * @description Represents a label customization object.
+     * @default null
+     */
     LabelsCustomizationRequest: {
       /**
        * @description Represents invoice amount label.
+       * @default
        * @example AMOUNT
        */
       amount: string;
       /**
        * @description Represents invoice bill from label.
+       * @default
        * @example BILL FROM
        */
       billFrom: string;
       /**
        * @description Represents invoice bill to label.
+       * @default
        * @example BILL TO
        */
       billTo: string;
       /**
        * @description Represents invoice description label.
+       * @default
        * @example DESCRIPTION
        */
       description: string;
       /**
        * @description Represents invoice discount amount label.
+       * @default
        * @example DISCOUNT
        */
       discount: string;
       /**
        * @description Represents invoice due date label.
+       * @default
        * @example DUE DATE
        */
       dueDate: string;
       /**
        * @description Represents invoice issue date label.
+       * @default
        * @example ISSUE DATE
        */
       issueDate: string;
       /**
        * @description Represents invoice item type label.
+       * @default
        * @example ITEM TYPE
        */
       itemType: string;
       /**
        * @description Represents invoice notes label.
+       * @default
        * @example NOTES
        */
       notes: string;
       /**
        * @description Represents invoice paid amount label.
+       * @default
        * @example PAID
        */
       paid: string;
       /**
        * @description Represents invoice quantity label.
+       * @default
        * @example QUANTITY
        */
       quantity: string;
       /**
        * @description Represents invoice subtotal label.
+       * @default
        * @example SUBTOTAL
        */
       subtotal: string;
       /**
        * @description Represents invoice tax amount label.
+       * @default
        * @example TAX
        */
       tax: string;
       /**
        * @description Represents invoice tax 2 amount label.
+       * @default
        * @example TAX2
        */
       tax2: string;
       /**
        * @description Represents invoice total amount label.
+       * @default
        * @example AMOUNT
        */
       total: string;
       /**
        * @description Represents invoice total amount due label.
+       * @default
        * @example TOTAL AMOUNT DUE
        */
       totalAmountDue: string;
       /**
        * @description Represents invoice unit price label.
+       * @default
        * @example UNIT PRICE
        */
       unitPrice: string;
     };
+    LimitedUserRequest: {
+      /**
+       * Format: int32
+       * @description Represents cost rate of user. Example: 12300 for 123
+       */
+      costRate?: number;
+      /**
+       * Format: int32
+       * @description Represents hourly rate of user. Example: 12300 for 123
+       */
+      hourlyRate?: number;
+      /**
+       * @description Represents name of the user.
+       * @default
+       * @example John Doe
+       */
+      name: string;
+      /**
+       * @description Represents a list of upsert user custom field request.
+       * @default null
+       */
+      userCustomFields: components['schemas']['UpsertUserCustomFieldRequest'][];
+      /**
+       * @description Represents the user group names of the user
+       * @default null
+       * @example [
+       *       "Team One",
+       *       "Team Two"
+       *     ]
+       */
+      userGroups: string[];
+      /**
+       * @description Represents a day of the week.
+       * @default
+       * @example MONDAY
+       * @enum {string}
+       */
+      weekStart:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      /**
+       * @description Represents work capacity as a time duration in the ISO-8601 format.
+       * @default
+       * @example PT7H
+       */
+      workCapacity: string;
+      /**
+       * @description Represents a list of days of the week.
+       * @default
+       * @example ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"]
+       * @enum {string}
+       */
+      workingDays:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+    };
+    LogBinDocumentDto: {
+      /** Format: date-time */
+      deletedAt?: string;
+      document?: Record<string, never>;
+      documentCode?: string;
+      id?: string;
+    };
     MemberProfileDtoV1: {
       /**
        * @description Represents email address of the user.
+       * @default
        * @example johndoe@example.com
        */
-      email?: string;
-      /** @description Indicates whether user has password or none. */
-      hasPassword?: boolean;
-      /** @description Indicates whether user has pending approval request. */
-      hasPendingApprovalRequest?: boolean;
+      email: string;
+      /**
+       * @description Indicates whether user has password or none.
+       * @default false
+       */
+      hasPassword: boolean;
+      /**
+       * @description Indicates whether user has pending approval request.
+       * @default false
+       */
+      hasPendingApprovalRequest: boolean;
       /**
        * @description Represents an image url.
+       * @default
        * @example https://www.url.com/imageurl-1234567890.jpg
        */
-      imageUrl?: string;
+      imageUrl: string;
       /**
        * @description Represents name of the user.
+       * @default
        * @example John Doe
        */
-      name?: string;
-      /** @description Represents a list of value objects for user’s custom fields. */
-      userCustomFieldValues?: components['schemas']['UserCustomFieldValueFullDtoV1'][];
+      name: string;
+      /**
+       * @description Represents a list of value objects for user’s custom fields.
+       * @default null
+       */
+      userCustomFieldValues: components['schemas']['UserCustomFieldValueFullDtoV1'][];
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
+       * @enum {string}
        */
-      weekStart?: {
-        /** Format: int32 */
-        value?: number;
-      } & (
+      weekStart:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
         | 'THURSDAY'
         | 'FRIDAY'
         | 'SATURDAY'
-        | 'SUNDAY'
-      );
+        | 'SUNDAY';
       /**
-       * @description Represents work capacity as duration.
-       * @example 50000
+       * @description Represents work capacity as a time duration in the ISO-8601 format.
+       * @default
+       * @example PT7H
        */
-      workCapacity?: string;
+      workCapacity: string;
       /**
        * @description Represents a list of days of the week.
-       * @example [
-       *       "MONDAY",
-       *       "TUESDAY",
-       *       "WEDNESDAY",
-       *       "THURSDAY",
-       *       "FRIDAY"
-       *     ]
+       * @default
+       * @example ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"]
+       * @enum {string}
        */
-      workingDays?: {
-        /** Format: int32 */
-        value?: number;
-      } & (
+      workingDays:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
         | 'THURSDAY'
         | 'FRIDAY'
         | 'SATURDAY'
-        | 'SUNDAY'
-      );
+        | 'SUNDAY';
       /**
        * Format: int32
        * @description Represents the number of workspace(s) the user is associated to.
@@ -4922,25 +15223,35 @@ export interface components {
     };
     MemberProfileFullRequestV1: {
       /**
-       * @description Represents an image url.
+       * @description Represents an image url. A field that can only be updated for limited users.
+       * @default
        * @example https://www.url.com/imageurl-1234567890.jpg
        */
-      imageUrl?: string;
+      imageUrl: string;
       /**
-       * @description Represents name of the user.
+       * @deprecated
+       * @description This body field is deprecated and can only be updated for limited users. Represents name of the user and can be changed on the CAKE.com Account profile page.
+       * @default
        * @example John Doe
        */
-      name?: string;
-      /** @description Indicates whether to remove profile image or not. */
-      removeProfileImage?: boolean;
-      /** @description Represents a list of upsert user custom field objects. */
-      userCustomFields?: components['schemas']['UpsertUserCustomFieldRequest'][];
+      name: string;
+      /**
+       * @description Indicates whether to remove profile image or not. A field that can only be updated for limited users.
+       * @default false
+       */
+      removeProfileImage: boolean;
+      /**
+       * @description Represents a list of upsert user custom field objects.
+       * @default null
+       */
+      userCustomFields: components['schemas']['UpsertUserCustomFieldRequest'][];
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
        * @enum {string}
        */
-      weekStart?:
+      weekStart:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
@@ -4949,82 +15260,91 @@ export interface components {
         | 'SATURDAY'
         | 'SUNDAY';
       /**
-       * @description Represents work capacity as duration in seconds. For example, for a 7hr work day, input should be 25200.
-       * @example 25200
+       * @description Represents work capacity as a time duration in the ISO-8601 format. For example, for a 7hr work day, input should be PT7H.
+       * @default
+       * @example PT7H
        */
-      workCapacity?: string;
+      workCapacity: string;
       /**
        * @description Represents a list of days of the week.
-       * @example [
-       *       "MONDAY",
-       *       "TUESDAY",
-       *       "WEDNESDAY",
-       *       "THURSDAY",
-       *       "FRIDAY"
-       *     ]
+       * @default
+       * @example ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"]
+       * @enum {string}
        */
-      workingDays?: {
-        /** Format: int32 */
-        value?: number;
-      } & (
+      workingDays:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
         | 'THURSDAY'
         | 'FRIDAY'
         | 'SATURDAY'
-        | 'SUNDAY'
-      );
+        | 'SUNDAY';
     };
-    /** @description Represents a list of membership objects. */
+    /**
+     * @description Represents a list of membership objects.
+     * @default null
+     */
     MembershipDtoV1: {
-      costRate?: components['schemas']['RateDtoV1'];
+      costRate?: components['schemas']['CostRateDtoV1'];
       hourlyRate?: components['schemas']['HourlyRateDtoV1'];
       /**
        * @description Represents a membership status enum.
+       * @default
        * @example PENDING
        * @enum {string}
        */
-      membershipStatus?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      membershipStatus: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
       /**
        * @description Represents membership type enum.
+       * @default
        * @example PROJECT
        * @enum {string}
        */
-      membershipType?: 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
+      membershipType: 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
       /**
        * @description Represents target identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      targetId?: string;
+      targetId: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
     };
-    /** @description Represents a list of membership request objects. */
+    /**
+     * @description Represents a list of membership request objects.
+     * @default null
+     */
     MembershipRequest: {
       hourlyRate?: components['schemas']['HourlyRateRequest'];
       /**
        * @description Represents a membership status enum.
+       * @default
        * @example PENDING
        * @enum {string}
        */
-      membershipStatus?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
+      membershipStatus: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
       /**
        * @description Represents membership type enum.
+       * @default
        * @example PROJECT
        * @enum {string}
        */
-      membershipType?: 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
+      membershipType: 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 12t687e29ae1f428e7ebe202
        */
-      userId?: string;
+      userId: string;
     };
-    /** @description Represents a list of milestone objects. */
+    /**
+     * @description Represents a list of milestone objects.
+     * @default null
+     */
     MilestoneDto: {
       /**
        * Format: date-time
@@ -5034,204 +15354,598 @@ export interface components {
       date?: string;
       /**
        * @description Represents milestone identifier across the system.
+       * @default
        * @example 34a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents milestone name.
+       * @default
        * @example Q3
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
+    };
+    /**
+     * @description Represents monthly recurring type
+     * @default null
+     * @example FIXED_DAY
+     */
+    MonthlyRecurringType: {
+      /** @enum {string} */
+      FIXED_DAY?: 'FIXED_DAY' | 'WEEK_POSITION';
+      /** @enum {string} */
+      WEEK_POSITION?: 'FIXED_DAY' | 'WEEK_POSITION';
+    } & ('FIXED_DAY' | 'WEEK_POSITION');
+    /**
+     * @description Represents the data about negative balance including amount, time unit and period.
+     * @default null
+     */
+    NegativeBalanceDto: {
+      /** Format: double */
+      amount?: number;
+      period?: string;
+      shouldReset?: boolean;
+      timeUnit?: string;
+    };
+    /**
+     * @description Provide the negative balance data you would like to use for updating the policy.
+     * @default null
+     */
+    NegativeBalanceRequest: {
+      /**
+       * Format: double
+       * @description Represents negative balance amount.
+       * @example 2
+       */
+      amount: number;
+      /**
+       * @description Represents negative balance period.
+       * @default
+       * @example MONTH
+       * @enum {string}
+       */
+      period: 'MONTH' | 'YEAR';
+      /**
+       * @description Indicates whether negative balance should be reset at the end of the negative balance period.
+       * @default false
+       * @example true
+       */
+      shouldReset: boolean;
+    };
+    PageableCollectionLogBinDocumentDto: {
+      response?: components['schemas']['LogBinDocumentDto'][];
     };
     PatchProjectTemplateRequest: {
-      /** @description Indicates whether project is a template or not. */
-      isTemplate?: boolean;
+      /**
+       * @description Indicates whether project is a template or not.
+       * @default false
+       */
+      isTemplate: boolean;
+    };
+    Period: {
+      /** Format: date-time */
+      end?: string;
+      /** Format: date-time */
+      start?: string;
+    };
+    /**
+     * @description Represents period of time off request including start and end date.
+     * @default null
+     */
+    PeriodV1Request: {
+      /**
+       * Format: int32
+       * @description Provide number of days.
+       * @example 3
+       */
+      days?: number;
+      /**
+       * @description Provide end date in YYYY-MM-DD format.
+       * @default
+       * @example 2021-12-25
+       */
+      end: string;
+      /**
+       * @description Provide start date in YYYY-MM-DD format.
+       * @default
+       * @example 2021-12-23
+       */
+      start: string;
+    };
+    /**
+     * @description Represents approval settings.
+     * @default null
+     */
+    PolicyApprovalDto: {
+      /**
+       * @description Indicates whether it requires approval
+       * @default false
+       * @example true
+       */
+      requiresApproval: boolean;
+      /**
+       * @description Indicates whether it requires specific members
+       * @default false
+       * @example false
+       */
+      specificMembers: boolean;
+      /**
+       * @description Indicates whether it requires team manager's approval
+       * @default false
+       * @example false
+       */
+      teamManagers: boolean;
+      /**
+       * @description Represents set of user's identifier across the system
+       * @default null
+       * @example [
+       *       "6579d126c2fe3b25f20ea001",
+       *       "6579d126c2fe3b25f20ea002"
+       *     ]
+       */
+      userIds: string[];
+    };
+    PolicyDtoV1: {
+      /**
+       * @description Indicates whether the half day is allowed.
+       * @default false
+       * @example false
+       */
+      allowHalfDay: boolean;
+      /**
+       * @description Indicates whether the negative balance is allowed.
+       * @default false
+       * @example true
+       */
+      allowNegativeBalance: boolean;
+      approve?: components['schemas']['PolicyApprovalDto'];
+      /**
+       * @description Indicates whether the policy is archived.
+       * @default false
+       * @example true
+       */
+      archived: boolean;
+      automaticAccrual?: components['schemas']['AutomaticAccrualDto'];
+      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationDto'];
+      /**
+       * @description Represents the color assigned to the policy.
+       * @default
+       * @example #8BC34A
+       */
+      color: string;
+      /**
+       * @description Indicates whether the policy is applied to future new users.
+       * @default false
+       * @example false
+       */
+      everyoneIncludingNew: boolean;
+      /**
+       * @description Represents the icon assigned to the policy.
+       * @default
+       * @example UMBRELLA
+       * @enum {string}
+       */
+      icon:
+        | 'UMBRELLA'
+        | 'SNOWFLAKE'
+        | 'FAMILY'
+        | 'PLANE'
+        | 'STETHOSCOPE'
+        | 'HEALTH_METRICS'
+        | 'CHILDCARE'
+        | 'LUGGAGE'
+        | 'MONETIZATION'
+        | 'CALENDAR';
+      /**
+       * @description Represents policy identifier across the system.
+       * @default
+       * @example 5b715612b079875110791111
+       */
+      id: string;
+      /**
+       * @description Represents the name of the policy.
+       * @default
+       * @example Days
+       */
+      name: string;
+      negativeBalance?: components['schemas']['NegativeBalanceDto'];
+      /**
+       * @description Represents project identifier across the system.
+       * @default
+       */
+      projectId: string;
+      /**
+       * @description Represents the time unit of the policy.
+       * @default
+       * @example DAYS
+       * @enum {string}
+       */
+      timeUnit: 'DAYS' | 'HOURS';
+      /**
+       * @description Represents user groups' identifiers across the system. Indicates which user groups are included in the policy.
+       * @default null
+       * @example [
+       *       "5b715612b079875110791342",
+       *       "5b715612b079875110791324",
+       *       "5b715612b079875110793142"
+       *     ]
+       */
+      userGroupIds: string[];
+      /**
+       * @description Represents users' identifiers across the system. Indicates which users are included in the policy.
+       * @default null
+       * @example [
+       *       "5b715612b079875110791432",
+       *       "5b715612b079875110791234"
+       *     ]
+       */
+      userIds: string[];
+      /**
+       * @description Represents workspace identifier across the system.
+       * @default
+       * @example 5b715612b079875110792222
+       */
+      workspaceId: string;
     };
     ProjectDtoImplV1: {
-      /** @description Indicates whether project is archived or not. */
-      archived?: boolean;
-      /** @description Indicates whether project is billable or not. */
-      billable?: boolean;
+      /**
+       * @description Indicates whether project is archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Indicates whether project is billable or not.
+       * @default false
+       */
+      billable: boolean;
       budgetEstimate?: components['schemas']['EstimateWithOptionsDto'];
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 9t641568b07987035750704
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents client name.
+       * @default
        * @example Client X
        */
-      clientName?: string;
+      clientName: string;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      color?: string;
-      costRate?: components['schemas']['RateDtoV1'];
+      color: string;
+      costRate?: components['schemas']['CostRateDtoV1'];
       /**
        * @description Represents project duration in milliseconds.
+       * @default
        * @example 60000
        */
-      duration?: string;
+      duration: string;
       estimate?: components['schemas']['EstimateDtoV1'];
       estimateReset?: components['schemas']['EstimateResetDto'];
-      hourlyRate?: components['schemas']['RateDtoV1'];
+      hourlyRate?: components['schemas']['HourlyRateDtoV1'];
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      id?: string;
+      id: string;
       isPublic?: boolean;
       isTemplate?: boolean;
-      /** @description Represents a list of membership objects. */
-      memberships?: components['schemas']['MembershipDtoV1'][];
+      /**
+       * @description Represents a list of membership objects.
+       * @default null
+       */
+      memberships: components['schemas']['MembershipDtoV1'][];
       /**
        * @description Represents a project name.
+       * @default
        * @example Software Development
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents project note.
+       * @default
        * @example This is a sample note for the project.
        */
-      note?: string;
-      /** @description Indicates whether project is public or not. */
-      public?: boolean;
-      template?: boolean;
+      note: string;
+      /**
+       * @description Indicates whether project is public or not.
+       * @default false
+       */
+      public: boolean;
+      /**
+       * @description Indicates whether project is a template or not.
+       * @default false
+       */
+      template: boolean;
       timeEstimate?: components['schemas']['TimeEstimateDto'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     ProjectDtoV1: {
       /**
+       * @description Indicates whether project is archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Indicates whether project is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      budgetEstimate?: components['schemas']['EstimateWithOptionsDto'];
+      /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      color?: string;
+      color: string;
+      costRate?: components['schemas']['CostRateDtoV1'];
       /**
        * @description Represents project duration in milliseconds.
+       * @default
        * @example 60000
        */
-      duration?: string;
+      duration: string;
+      estimate?: components['schemas']['EstimateDtoV1'];
+      hourlyRate?: components['schemas']['HourlyRateDtoV1'];
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      id?: string;
-      /** @description Represents a list of membership objects. */
-      memberships?: components['schemas']['MembershipDtoV1'][];
+      id: string;
+      /**
+       * @description Represents a list of membership objects.
+       * @default null
+       */
+      memberships: components['schemas']['MembershipDtoV1'][];
       /**
        * @description Represents a project name.
+       * @default
        * @example Software Development
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents project note.
+       * @default
        * @example This is a sample note for the project.
        */
-      note?: string;
-      /** @description Indicates whether project is public or not. */
-      public?: boolean;
+      note: string;
+      /**
+       * @description Indicates whether project is public or not.
+       * @default false
+       */
+      public: boolean;
+      /**
+       * @description Indicates whether project is a template or not.
+       * @default false
+       */
+      template: boolean;
+      timeEstimate?: components['schemas']['TimeEstimateDto'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     ProjectEstimateRequest: {
       budgetEstimate?: components['schemas']['EstimateWithOptionsRequest'];
       estimateReset?: components['schemas']['EstimateResetRequest'];
       timeEstimate?: components['schemas']['TimeEstimateRequest'];
     };
-    /** @description Represents project info object. */
+    /**
+     * @description Represents a project info object.
+     * @default null
+     */
     ProjectInfoDto: {
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents client name.
+       * @default
        * @example Client X
        */
-      clientName?: string;
+      clientName: string;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      color?: string;
+      color: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents a project name.
+       * @default
        * @example Software Development
        */
-      name?: string;
+      name: string;
     };
     ProjectRequest: {
-      /** @description Indicates whether project is billable or not. */
-      billable?: boolean;
+      /**
+       * @description Indicates whether project is billable or not.
+       * @default false
+       */
+      billable: boolean;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 9t641568b07987035750704
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      color?: string;
+      color: string;
+      costRate?: components['schemas']['CostRateRequestV1'];
       estimate?: components['schemas']['EstimateRequest'];
       hourlyRate?: components['schemas']['HourlyRateRequestV1'];
-      /** @description Indicates whether project is public or not. */
-      isPublic?: boolean;
-      /** @description Represents a list of membership request objects. */
-      memberships?: components['schemas']['MembershipRequest'][];
+      /**
+       * @description Indicates whether project is public or not.
+       * @default false
+       */
+      isPublic: boolean;
+      /**
+       * @description Represents a list of membership request objects.
+       * @default null
+       */
+      memberships: components['schemas']['MembershipRequest'][];
       /**
        * @description Represents a project name.
+       * @default
        * @example Software Development
        */
       name: string;
       /**
        * @description Represents project note.
+       * @default
        * @example This is a sample note for the project.
        */
-      note?: string;
-      /** @description Represents a list of task request objects. */
-      tasks?: components['schemas']['TaskRequest'][];
-    };
-    PublishAssignmentsRequestV1: {
+      note: string;
       /**
-       * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents a list of task request objects.
+       * @default null
+       */
+      tasks: components['schemas']['TaskRequest'][];
+    };
+    /**
+     * @description Represents a list of template's projects and tasks.
+     * @default null
+     */
+    ProjectTaskTupleDto: {
+      /**
+       * @description Represents a project identifier across the system.
+       * @default
+       * @example 25b687e29ae1f428e7ebe123
+       */
+      projectId: string;
+      /**
+       * @description Represents a task identifier across the system.
+       * @default
+       * @example 54m377ddd3fcab07cfbb432w
+       */
+      taskId: string;
+    };
+    /**
+     * @description Represents a list of template's projects and tasks.
+     * @default null
+     */
+    ProjectTaskTupleRequest: {
+      /**
+       * @description Represents a project identifier across the system.
+       * @default
+       * @example 25b687e29ae1f428e7ebe123
+       */
+      projectId: string;
+      /**
+       * @description Represents a task identifier across the system.
+       * @default
+       * @example 54m377ddd3fcab07cfbb432w
+       */
+      taskId: string;
+      /**
+       * @description Represents a time entry type.
+       * @default
+       * @example REGULAR
+       */
+      type: string;
+    };
+    /** @default null */
+    ProjectTotalsRequestV1: {
+      /**
+       * Format: date-time
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2021-01-01T00:00:00Z
        */
       end: string;
-      /** @description Indicates whether to notify users when assignment is published. */
-      notifyUsers?: boolean;
+      /**
+       * Format: int32
+       * @description Page number.
+       * @default 1
+       * @example 1
+       */
+      page: number;
+      /**
+       * Format: int32
+       * @description Page size.
+       * @default 50
+       * @example 50
+       */
+      pageSize: number;
+      /**
+       * @description Represents a term for searching projects and clients by name.
+       * @default
+       * @example Project name
+       */
+      search: string;
+      /**
+       * Format: date-time
+       * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @example 2020-01-01T00:00:00Z
+       */
+      start: string;
+      /**
+       * @description Filters assignments by status.
+       * @default
+       * @example PUBLISHED
+       * @enum {string}
+       */
+      statusFilter: 'PUBLISHED' | 'UNPUBLISHED' | 'ALL';
+    };
+    /** @default null */
+    PublishAssignmentsRequestV1: {
+      /**
+       * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2021-01-01T00:00:00Z
+       */
+      end: string;
+      /**
+       * @description Indicates whether to notify users when assignment is published.
+       * @default false
+       */
+      notifyUsers: boolean;
       /**
        * @description Represents a search string.
+       * @default
        * @example search keyword
        */
-      search?: string;
+      search: string;
       /**
        * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
       start: string;
@@ -5239,12 +15953,16 @@ export interface components {
       userGroupFilter?: components['schemas']['ContainsUserGroupFilterRequestV1'];
       /**
        * @description Represents view type.
+       * @default
        * @example PROJECTS
        * @enum {string}
        */
-      viewType?: 'PROJECTS' | 'TEAM' | 'ALL';
+      viewType: 'PROJECTS' | 'TEAM' | 'ALL';
     };
-    /** @description Represents cost rate object. */
+    /**
+     * @description Represents cost rate object.
+     * @default null
+     */
     RateDto: {
       /**
        * Format: int32
@@ -5254,11 +15972,15 @@ export interface components {
       amount?: number;
       /**
        * @description Represents a currency.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
     };
-    /** @description Represents a cost rate object. */
+    /**
+     * @description Represents a cost rate object.
+     * @default null
+     */
     RateDtoV1: {
       /**
        * Format: int32
@@ -5268,9 +15990,10 @@ export interface components {
       amount?: number;
       /**
        * @description Represents a currency.
+       * @default
        * @example USD
        */
-      currency?: string;
+      currency: string;
     };
     RateWithCurrencyRequestV1: {
       /**
@@ -5286,95 +16009,210 @@ export interface components {
        */
       currency: string;
       /**
+       * @description Represents if approved time entries' rates should be updated.
+       * @default false
+       */
+      includeApproved: boolean;
+      /**
        * @description Represents a date and time in yyyy-MM-ddThh:mm:ssZ format.
+       * @default
        * @example 2020-01-01T00:00:00Z
        */
-      since?: string;
+      since: string;
     };
-    /** @description Represents recurring assignment object. */
-    RecurringAssignmentDto: {
-      /** @description Indicates whether assignment is recurring or not. */
-      repeat?: boolean;
-      /**
-       * @description Represents series identifier.
-       * @example 64c777ddd3fcab07cfbb210c
-       */
-      seriesId?: string;
+    /**
+     * @description Represents recurring assignment object.
+     * @default null
+     */
+    RecurringAssignmentDtoV1: {
+      frequency: components['schemas']['RecurringFrequency'];
       /**
        * Format: int32
-       * @description Represents number of weeks for thhis assignment.
+       * @description Represents interval for recurring (1 - every week/month, 2 - biweekly).
+       */
+      interval?: number;
+      monthlyRecurringType?: components['schemas']['MonthlyRecurringType'];
+      /**
+       * Format: int32
+       * @description Number of occurrences
+       */
+      occurrences?: number;
+      /**
+       * @deprecated
+       * @description Indicates whether the assignment is recurring. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `until`, and `occurrences`.
+       * @default false
+       */
+      repeat: boolean;
+      /**
+       * @description Represents series identifier.
+       * @default
+       * @example 64c777ddd3fcab07cfbb210c
+       */
+      seriesId: string;
+      /**
+       * Format: date-time
+       * @description Date by which recurring assignments will be created
+       */
+      until?: string;
+      /**
+       * Format: int32
+       * @deprecated
+       * @description Represents number of weeks for this assignment. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `until`, and `occurrences`.
        * @example 5
        */
       weeks?: number;
     };
     RecurringAssignmentRequestV1: {
-      /** @description Indicates whether assignment is recurring or not. */
-      repeat?: boolean;
+      frequency?: components['schemas']['RecurringFrequency'];
       /**
        * Format: int32
-       * @description Indicates number of weeks for assignment.
+       * @description Represents interval for recurring (1 - every week/month, 2 - biweekly).
+       */
+      interval?: number | null;
+      monthlyRecurringType?: components['schemas']['MonthlyRecurringType'];
+      /**
+       * Format: int32
+       * @description Indicates number of occurrences for assignment.
        * @example 5
        */
-      weeks: number;
+      occurrences?: number | null;
+      recurringEndType?: components['schemas']['RecurringEndType'];
+      /**
+       * @deprecated
+       * @description Indicates whether the assignment is recurring. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `recurringEndType`, `until`, and `occurrences`.
+       * @default false
+       */
+      repeat: boolean;
+      /**
+       * Format: date-time
+       * @description Date by which recurring assignments will be created
+       */
+      until?: string;
+      /**
+       * Format: int32
+       * @deprecated
+       * @description Represents number of weeks for this assignment. This field is deprecated in favor of a more flexible recurrence model. To define recurrence, use the following fields instead: `frequency`, `interval`, `monthlyRecurringType`, `recurringEndType`, `until`, and `occurrences`.
+       * @example 5
+       */
+      weeks?: number;
     };
+    /**
+     * @description Represents recurring end type
+     * @default null
+     * @example UNTIL_DATE
+     */
+    RecurringEndType: {
+      /** @enum {string} */
+      AFTER_OCCURRENCES?: 'UNTIL_DATE' | 'AFTER_OCCURRENCES';
+      /** @enum {string} */
+      UNTIL_DATE?: 'UNTIL_DATE' | 'AFTER_OCCURRENCES';
+    } & ('UNTIL_DATE' | 'AFTER_OCCURRENCES');
+    /**
+     * @description Represents recurring frequency type
+     * @default null
+     * @example WEEKLY
+     */
+    RecurringFrequency: {
+      /** @enum {string} */
+      MONTHLY?: 'NONE' | 'WEEKLY' | 'MONTHLY';
+      /** @enum {string} */
+      NONE?: 'NONE' | 'WEEKLY' | 'MONTHLY';
+      /** @enum {string} */
+      WEEKLY?: 'NONE' | 'WEEKLY' | 'MONTHLY';
+    } & ('NONE' | 'WEEKLY' | 'MONTHLY');
     RoleDetailsDtoV1: {
       role?: components['schemas']['RoleDtoV1'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents a role data transfer object. */
+    /**
+     * @description Represents a role data transfer object.
+     * @default null
+     */
     RoleDtoV1: {
       /**
        * @description Represents role identifier across the system.
+       * @default
        * @example 60f91b3ffdaf031696ec61a8
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents a role name.
+       * @default
        * @example Administrator
        */
-      name?: string;
+      name: string;
       source?: components['schemas']['AuthorizationSourceDtoV1'];
     };
+    /** @default null */
     RoleRequestV1: {
       /**
-       * @description Represents entity identifier across the system.
+       * @description Represents an entity identifier across the system.
+       * @default
        * @example 60f924bafdaf031696ec6218
        */
       entityId: string;
       /**
-       * @description Represents valid role.
-       * @example WORKSPACE_ADMIN
+       * @description Represents a valid role.
+       * @default
+       * @example TEAM_MANAGER
        * @enum {string}
        */
       role: 'WORKSPACE_ADMIN' | 'TEAM_MANAGER' | 'PROJECT_MANAGER';
       /**
-       * @description Represents the source type of this request.
-       *     This helps the API to determine on where to select this 'entity', and applies a corresponding
-       *     action base on the endpoint.
-       *     The entityId should be relative to this source, and can be used whenever the endpoint needs to
-       *     access a certain resource. e.g. User group (USER_GROUP)
+       * @description Optional field used to indicate that the target of the operation is a
+       *     user group, in which case the value USER_GROUP should be used, alongside a valid user group
+       *     ID for the entityId field. If omitted, a user ID should be used for the entityId field.
+       * @default
        * @example USER_GROUP
        * @enum {string}
        */
       sourceType: 'USER_GROUP';
     };
-    /** @description Represents a time rounding object. */
+    /**
+     * @description Represents a time rounding object.
+     * @default null
+     */
     RoundDto: {
-      /** @example 15 */
-      minutes?: string;
-      /** @example Round to nearest */
-      round?: string;
+      /**
+       * @default
+       * @example 15
+       */
+      minutes: string;
+      /**
+       * @default
+       * @example Round to nearest
+       */
+      round: string;
     };
-    /** @description Represents a list of excluded days objects */
+    /**
+     * @description Represents the entity who can create assignments.
+     * @default null
+     * @example ADMINS_AND_PROJECT_MANAGERS
+     */
+    SchedulingAssignmentCreators: {
+      /** @enum {string} */
+      ADMINS?: 'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'ANYONE';
+      /** @enum {string} */
+      ADMINS_AND_PROJECT_MANAGERS?:
+        'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'ANYONE';
+      /** @enum {string} */
+      ANYONE?: 'ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'ANYONE';
+    } & ('ADMINS' | 'ADMINS_AND_PROJECT_MANAGERS' | 'EVERYONE');
+    /**
+     * @description Represents a list of excluded days objects
+     * @default null
+     */
     SchedulingExcludeDay: {
       /**
        * Format: date-time
@@ -5384,40 +16222,69 @@ export interface components {
       date?: string;
       /**
        * @description Represents the scheduling exclude day enum.
+       * @default
        * @example WEEKEND
        * @enum {string}
        */
-      type?: 'WEEKEND' | 'HOLIDAY' | 'TIME_OFF';
+      type: 'WEEKEND' | 'HOLIDAY' | 'TIME_OFF';
     };
     SchedulingProjectsTotalsDtoV1: {
-      /** @description Represents a list of assignment per day objects. */
-      assignments?: components['schemas']['AssignmentPerDayDto'][];
+      /**
+       * @description Represents a list of assignment per day objects.
+       * @default null
+       */
+      assignments: components['schemas']['AssignmentPerDayDto'][];
       /**
        * @description Represents project name.
+       * @default
        * @example Software Development
        */
-      clientName?: string;
-      /** @description Represents a list of milestone objects. */
-      milestones?: components['schemas']['MilestoneDto'][];
-      /** @description Indicates whether project is archived or not. */
-      projectArchived?: boolean;
-      /** @description Indicates whether project is billable or not. */
-      projectBillable?: boolean;
+      clientName: string;
+      /**
+       * @description Represents a list of milestone objects.
+       * @default null
+       */
+      milestones: components['schemas']['MilestoneDto'][];
+      /**
+       * @description Indicates whether project is archived or not.
+       * @default false
+       */
+      projectArchived: boolean;
+      /**
+       * @description Indicates whether project is billable or not.
+       * @default false
+       */
+      projectBillable: boolean;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      projectColor?: string;
+      projectColor: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 56b687e29ae1f428e7ebe504
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents project name.
+       * @default
        * @example Software Development
        */
-      projectName?: string;
+      projectName: string;
+      /**
+       * @description Represents task identifier across the system.
+       * @default
+       * @example 36b687e29ae1f428e7ebe109
+       */
+      taskId: string;
+      /**
+       * @description Represents task name.
+       * @default
+       * @example Bugfixing
+       */
+      taskName: string;
       /**
        * Format: double
        * @description Represents project total hours as double.
@@ -5426,9 +16293,32 @@ export interface components {
       totalHours?: number;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
+    };
+    /**
+     * @description Represents the settings for scheduling.
+     * @default null
+     */
+    SchedulingSettingsDtoV1: {
+      /**
+       * @description Indicates whether billable and cost amount are visible or not.
+       * @default false
+       */
+      canSeeBillableAndCostAmount: boolean;
+      /**
+       * @description Indicates whether scheduling is enabled.
+       * @default false
+       */
+      enabled: boolean;
+      /**
+       * @description Indicates whether everyone can see all assignments.
+       * @default false
+       */
+      everyoneCanSeeAllAssignments: boolean;
+      whoCanCreateAssignments?: components['schemas']['SchedulingAssignmentCreators'];
     };
     SchedulingUsersTotalsDtoV1: {
       /**
@@ -5437,110 +16327,153 @@ export interface components {
        * @example 25200
        */
       capacityPerDay?: number;
-      /** @description Represents total hours per day object. */
-      totalHoursPerDay?: components['schemas']['TotalHoursPerDayDto'][];
+      /**
+       * @description Represents total hours per day object.
+       * @default null
+       */
+      totalHoursPerDay: components['schemas']['TotalsPerDayDto'][];
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 72k687e29ae1f428e7ebe109
        */
-      userId?: string;
-      /** @description Represents url path to user image. */
-      userImage?: string;
+      userId: string;
+      /**
+       * @description Represents url path to user image.
+       * @default
+       */
+      userImage: string;
       /**
        * @description Represents user name.
+       * @default
        * @example John Doe
        */
-      userName?: string;
+      userName: string;
       /**
        * @description Represents user status.
+       * @default
        * @example ACTIVE
        */
-      userStatus?: string;
+      userStatus: string;
       /**
        * @description Represents list of days of the week.
-       * @example [
-       *       "MONDAY",
-       *       "TUESDAY",
-       *       "WEDNESDAY",
-       *       "THURSDAY",
-       *       "FRIDAY"
-       *     ]
+       * @default
+       * @example ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"]
+       * @enum {string}
        */
-      workingDays?: {
-        /** Format: int32 */
-        value?: number;
-      } & (
+      workingDays:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
         | 'THURSDAY'
         | 'FRIDAY'
         | 'SATURDAY'
-        | 'SUNDAY'
-      );
+        | 'SUNDAY';
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
+    StatusTimeOffRequestV1Request: {
+      /**
+       * @description Provide the note you would like to use for changing the time off request.
+       * @default
+       * @example Time Off Request Note
+       */
+      note: string;
+      /**
+       * @description Provide the status you would like to use for changing the time off request.
+       * @default
+       * @example APPROVED
+       * @enum {string}
+       */
+      status: 'APPROVED' | 'REJECTED';
+    };
+    /** @default null */
     StopTimeEntryRequest: {
       /**
        * Format: date-time
-       * @description Represents an end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2021-01-01T00:00:00Z
        */
       end: string;
     };
-    /** @description Represents a summary report settings object. */
+    /**
+     * @description Represents a summary report settings object.
+     * @default null
+     */
     SummaryReportSettingsDtoV1: {
-      /** @example PROJECT */
+      /**
+       * @default
+       * @example PROJECT
+       */
       group: string;
-      /** @example CLIENT */
+      /**
+       * @default
+       * @example CLIENT
+       */
       subgroup: string;
     };
-    /** @description Represents a list of tag objects. */
+    /**
+     * @description Represents a list of tag objects.
+     * @default null
+     */
     TagDto: {
-      /** @description Indicates whether tag is archived or not. */
-      archived?: boolean;
+      /**
+       * @description Indicates whether tag is archived or not.
+       * @default false
+       */
+      archived: boolean;
       /**
        * @description Represents tag identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents tag name.
+       * @default
        * @example Sprint1
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     TagDtoV1: {
-      /** @description Indicates whether a tag is archived or not. */
-      archived?: boolean;
+      /**
+       * @description Indicates whether a tag is archived or not.
+       * @default false
+       */
+      archived: boolean;
       /**
        * @description Represents tag identifier across the system.
+       * @default
        * @example 21s687e29ae1f428e7ebe404
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents tag name.
+       * @default
        * @example Sprint1
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     TagRequest: {
       /**
-       * @description Represents tag name.
+       * @description Represents a tag name.
+       * @default
        * @example Sprint1
        */
       name: string;
@@ -5550,84 +16483,109 @@ export interface components {
       assigneeId?: string;
       /**
        * @description Represents list of assignee ids for the task.
+       * @default null
        * @example [
        *       "45b687e29ae1f428e7ebe123",
        *       "67s687e29ae1f428e7ebe678"
        *     ]
        */
-      assigneeIds?: string[];
-      /** @description Indicates whether a task is billable or not. */
-      billable?: boolean;
+      assigneeIds: string[];
+      /**
+       * @description Indicates whether a task is billable or not.
+       * @default false
+       */
+      billable: boolean;
       /**
        * Format: int64
        * @description Represents a task budget estimate as long.
        * @example 10000
        */
       budgetEstimate?: number;
-      costRate?: components['schemas']['RateDtoV1'];
+      costRate?: components['schemas']['CostRateDtoV1'];
       /**
        * @description Represents a task duration.
+       * @default
        * @example PT1H30M
        */
-      duration?: string;
+      duration: string;
       /**
        * @description Represents a task duration estimate.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
-      hourlyRate?: components['schemas']['RateDtoV1'];
+      estimate: string;
+      hourlyRate?: components['schemas']['HourlyRateDtoV1'];
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 57a687e29ae1f428e7ebe107
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents task name.
+       * @default
        * @example Bugfixing
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       status?: components['schemas']['TaskStatus'];
       /**
        * @description Represents list of user group ids for the task.
+       * @default null
        * @example [
        *       "67b687e29ae1f428e7ebe123",
        *       "12s687e29ae1f428e7ebe678"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
     };
-    /** @description Represents task info object. */
+    /**
+     * @description Represents a project info object.
+     * @default null
+     */
     TaskInfoDto: {
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 5b715448b0798751107918ab
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents task name.
+       * @default
        * @example Bugfixing
        */
-      name?: string;
+      name: string;
     };
-    /** @description Represents a list of task request objects. */
+    /**
+     * @description Represents a list of task request objects.
+     * @default null
+     */
     TaskRequest: {
-      /** @deprecated */
-      assigneeId?: string;
+      /**
+       * @deprecated
+       * @default
+       */
+      assigneeId: string;
       /**
        * @description Represents list of assignee ids for the task.
+       * @default null
        * @example [
        *       "45b687e29ae1f428e7ebe123",
        *       "67s687e29ae1f428e7ebe678"
        *     ]
        */
-      assigneeIds?: string[];
-      /** @description Flag to set whether task is billable or not */
-      billable?: boolean;
+      assigneeIds: string[];
+      /**
+       * @description Flag to set whether task is billable or not
+       * @default false
+       */
+      billable: boolean;
       /**
        * Format: int64
        * @example 10000
@@ -5636,47 +16594,59 @@ export interface components {
       costRate?: components['schemas']['CostRateRequest'];
       /**
        * @description Represents a task duration estimate.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
+      estimate: string;
       hourlyRate?: components['schemas']['HourlyRateRequest'];
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 57a687e29ae1f428e7ebe107
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents task name.
+       * @default
        * @example Bugfixing
        */
       name: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 5b641568b07987035750505e
        */
-      projectId?: string;
-      /** @example DONE */
-      status?: string;
+      projectId: string;
+      /**
+       * @default
+       * @example DONE
+       */
+      status: string;
       /**
        * @description Represents list of user group ids for the task.
+       * @default null
        * @example [
        *       "67b687e29ae1f428e7ebe123",
        *       "12s687e29ae1f428e7ebe678"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
     };
     TaskRequestV1: {
-      /** @deprecated */
-      assigneeId?: string;
+      /**
+       * @deprecated
+       * @default
+       */
+      assigneeId: string;
       /**
        * @description Represents list of assignee ids for the task.
+       * @default null
        * @example [
        *       "45b687e29ae1f428e7ebe123",
        *       "67s687e29ae1f428e7ebe678"
        *     ]
        */
-      assigneeIds?: string[];
+      assigneeIds: string[];
       /**
        * Format: int64
        * @description Represents a task budget estimate as long.
@@ -5685,159 +16655,347 @@ export interface components {
       budgetEstimate?: number;
       /**
        * @description Represents a task duration estimate in ISO-8601 format.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
+      estimate: string;
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 57a687e29ae1f428e7ebe107
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents task name.
+       * @default
        * @example Bugfixing
        */
       name: string;
       /**
        * @description Represents task status.
+       * @default
        * @example DONE
        * @enum {string}
        */
-      status?: 'ACTIVE' | 'DONE' | 'ALL';
+      status: 'ACTIVE' | 'DONE' | 'ALL';
       /**
        * @description Represents list of user group ids for the task.
+       * @default null
        * @example [
        *       "67b687e29ae1f428e7ebe123",
        *       "12s687e29ae1f428e7ebe678"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
     };
     /**
      * @description Represents task status.
+     * @default null
      * @example DONE
      */
     TaskStatus: {
+      /** @enum {string} */
+      ACTIVE?: 'ACTIVE' | 'DONE' | 'ALL';
+      /** @enum {string} */
+      ALL?: 'ACTIVE' | 'DONE' | 'ALL';
+      /** @enum {string} */
+      DONE?: 'ACTIVE' | 'DONE' | 'ALL';
       active?: boolean;
     } & ('ACTIVE' | 'DONE' | 'ALL');
+    /**
+     * @description Represents an invoice taxation type.
+     * @default null
+     * @example SIMPLE
+     */
+    TaxType: {
+      /** @enum {string} */
+      COMPOUND?: 'COMPOUND' | 'SIMPLE' | 'NONE';
+      /** @enum {string} */
+      NONE?: 'COMPOUND' | 'SIMPLE' | 'NONE';
+      /** @enum {string} */
+      SIMPLE?: 'COMPOUND' | 'SIMPLE' | 'NONE';
+      value?: string;
+    } & ('COMPOUND' | 'SIMPLE' | 'NONE');
+    TemplateDto: {
+      /**
+       * @description Represents a template identifier across the system.
+       * @default
+       * @example 5b6d45c4b0798751107762b8
+       */
+      id: string;
+      /**
+       * @description Represents a template name.
+       * @default
+       * @example exampleTemplate
+       */
+      name: string;
+      /**
+       * @description Represents a user identifier across the system.
+       * @default
+       * @example 89b687e29ae1f428e7ebe912
+       */
+      userId: string;
+      /**
+       * @description Represents a workspace identifier across the system.
+       * @default
+       * @example 64a687e29ae1f428e7ebe303
+       */
+      workspaceId: string;
+    };
+    TemplateDtoImpl: {
+      /**
+       * @description Represents a set of template time entries.
+       * @default null
+       */
+      entries: components['schemas']['TimeEntryWithCustomFieldsDto'][];
+      /**
+       * @description Represents a template identifier across the system.
+       * @default
+       * @example 5b6d45c4b0798751107762b8
+       */
+      id: string;
+      /**
+       * @description Represents a template name.
+       * @default
+       * @example exampleTemplate
+       */
+      name: string;
+      /**
+       * @description Represents a list of template's projects and tasks.
+       * @default null
+       */
+      projectsAndTasks: components['schemas']['ProjectTaskTupleDto'][];
+      /**
+       * @description Represents a user identifier across the system.
+       * @default
+       * @example 89b687e29ae1f428e7ebe912
+       */
+      userId: string;
+      /**
+       * Format: date
+       * @description Represents a day of the week.
+       */
+      weekStart?: string;
+      /**
+       * @description Represents a workspace identifier across the system.
+       * @default
+       * @example 64a687e29ae1f428e7ebe303
+       */
+      workspaceId: string;
+    };
+    TemplatePatchRequest: {
+      /**
+       * @description Represents a template name.
+       * @default
+       * @example exampleTemplate
+       */
+      name: string;
+    };
+    TemplateRequest: {
+      /**
+       * @description Represents a template name.
+       * @default
+       * @example exampleTemplate
+       */
+      name: string;
+      /**
+       * @description Represents a list of template's projects and tasks.
+       * @default null
+       */
+      projectsAndTasks: components['schemas']['ProjectTaskTupleRequest'][];
+      /**
+       * @description Represents a set of template time entry ids.
+       * @default null
+       * @example [
+       *       "64c777ddd3fcab07cfbb210c"
+       *     ]
+       */
+      timeEntryIds: string[];
+      timeViewMode?: string;
+      /**
+       * Format: date
+       * @description Represents a date of the starting day of the week in the yyyy-MM-dd format.
+       * @example 2019-08-24
+       */
+      weekStart?: string;
+    };
+    /**
+     * @description Represents the settings for time approval.
+     * @default null
+     */
+    TimeApprovalSettingsDtoV1: {
+      /**
+       * @description Indicates whether approval is enabled.
+       * @default false
+       */
+      approvalEnabled: boolean;
+      /**
+       * @description Represents the approval period.
+       * @default
+       * @enum {string}
+       */
+      approvalPeriod: 'WEEKLY' | 'SEMI_MONTHLY' | 'MONTHLY';
+      /**
+       * @description Represents the list of roles who can approve.
+       * @default null
+       */
+      approvalRoles: ('ADMIN' | 'TEAM_MANAGER' | 'PROJECT_MANAGER')[];
+    };
     TimeEntryDtoImplV1: {
-      /** @description Indicates whether a time entry is billable. */
-      billable?: boolean;
-      /** @description Represents a list of custom field value objects. */
-      customFieldValues?: components['schemas']['CustomFieldValueDtoV1'][];
+      /**
+       * @description Indicates whether a time entry is billable.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of custom field value objects.
+       * @default null
+       */
+      customFieldValues: components['schemas']['CustomFieldValueDtoV1'][];
       /**
        * @description Represents time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       /**
        * @description Represents time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
-      /** @description Represents whether time entry is locked for modification. */
-      isLocked?: boolean;
+      id: string;
+      /**
+       * @description Represents whether time entry is locked for modification.
+       * @default false
+       */
+      isLocked: boolean;
       /**
        * @description Represents kiosk identifier across the system.
+       * @default
        * @example 94c777ddd3fcab07cfbb210d
        */
-      kioskId?: string;
+      kioskId: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents a list of tag identifiers across the system.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
+      taskId: string;
       timeInterval?: components['schemas']['TimeIntervalDtoV1'];
       /**
        * @description Represents a time entry type enum.
+       * @default
        * @example BREAK
        * @enum {string}
        */
-      type?: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
+      type: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     TimeEntryDtoV1: {
-      /** @description Indicates whether a time entry is billable. */
-      billable?: boolean;
-      /** @description Represents a list of custom field value objects. */
-      customFieldValues?: components['schemas']['CustomFieldValueDtoV1'][];
+      /**
+       * @description Indicates whether a time entry is billable.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of custom field value objects.
+       * @default null
+       */
+      customFieldValues: components['schemas']['CustomFieldValueDtoV1'][];
       /**
        * @description Represents time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       /**
        * @description Represents time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
-      /** @description Represents whether time entry is locked for modification. */
-      isLocked?: boolean;
+      id: string;
+      /**
+       * @description Represents whether time entry is locked for modification.
+       * @default false
+       */
+      isLocked: boolean;
       /**
        * @description Represents kiosk identifier across the system.
+       * @default
        * @example 94c777ddd3fcab07cfbb210d
        */
-      kioskId?: string;
+      kioskId: string;
       /**
        * @description Represents project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents a list of tag identifiers across the system.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
        * @description Represents task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
+      taskId: string;
       timeInterval?: components['schemas']['TimeIntervalDtoV1'];
       /**
        * @description Represents a time entry type enum.
+       * @default
        * @example BREAK
        * @enum {string}
        */
-      type?: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
+      type: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
     /**
      * @description Represents a list of invoiced time entry ids
+     * @default null
      * @example [
      *       "54m377ddd3fcab07cfbb432w",
      *       "25b687e29ae1f428e7ebe123"
@@ -5846,170 +17004,315 @@ export interface components {
     TimeEntryId: {
       /** Format: date-time */
       dateOfCreationFromObjectId?: string;
-      id?: string;
     };
-    /** @description Represents a list of time entry info data transfer objects. */
+    /**
+     * @description Represents a list of time entry info data transfer objects.
+     * @default null
+     */
     TimeEntryInfoDto: {
       /**
+       * Format: double
+       * @description Indicates billable amount.
+       */
+      amount?: number;
+      /**
        * @description Represents approval identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
-      approvalRequestId?: string;
-      /** @description Indicates whether time entry is billable or not. */
-      billable?: boolean;
+      approvalRequestId: string;
+      /**
+       * @description Indicates whether time entry is billable or not.
+       * @default false
+       */
+      billable: boolean;
       costRate?: components['schemas']['RateDto'];
-      /** @description Represents a list of custom field value objects. */
-      customFieldValues?: components['schemas']['CustomFieldValueDto'][];
+      /**
+       * @description Represents a list of custom field value objects.
+       * @default null
+       */
+      customFieldValues: components['schemas']['CustomFieldValueDto'][];
       /**
        * @description Represents a time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       hourlyRate?: components['schemas']['RateDto'];
       /**
        * @description Represents time entry identifier across the system.
+       * @default
        * @example 5b715448b0798751107918ab
        */
-      id?: string;
-      /** @description Indicates whether time entry is locked or not. */
-      isLocked?: boolean;
+      id: string;
+      /**
+       * @description Indicates whether time entry is locked or not.
+       * @default false
+       */
+      isLocked: boolean;
       project?: components['schemas']['ProjectInfoDto'];
-      /** @description Represents a list of tag objects. */
-      tags?: components['schemas']['TagDto'][];
+      /**
+       * @description Represents a list of tag objects.
+       * @default null
+       */
+      tags: components['schemas']['TagDto'][];
       task?: components['schemas']['TaskInfoDto'];
       timeInterval?: components['schemas']['TimeIntervalDto'];
       /**
        * @description Represents a time entry type enum.
+       * @default
        * @example REGULAR
        * @enum {string}
        */
-      type?: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
+      type: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
     };
-    TimeEntryWithRatesDtoV1: {
-      /** @description Indicates whether a time entry is billable. */
-      billable?: boolean;
-      costRate?: components['schemas']['RateDtoV1'];
-      /** @description Represents a list of custom field value objects. */
-      customFieldValues?: components['schemas']['CustomFieldValueDtoV1'][];
+    /**
+     * @description Represents a set of template time entries.
+     * @default null
+     */
+    TimeEntryWithCustomFieldsDto: {
       /**
-       * @description Represents time entry description.
+       * @description Indicates whether a time entry is billable.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of custom field value objects.
+       * @default null
+       */
+      customFieldValues: components['schemas']['CustomFieldValueDto'][];
+      /**
+       * @description Represents a time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
-      hourlyRate?: components['schemas']['RateDtoV1'];
+      description: string;
       /**
-       * @description Represents time entry identifier across the system.
+       * @description Represents a time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
-      id?: string;
-      /** @description Represents whether time entry is locked for modification. */
-      isLocked?: boolean;
+      id: string;
       /**
-       * @description Represents kiosk identifier across the system.
-       * @example 94c777ddd3fcab07cfbb210d
-       */
-      kioskId?: string;
-      /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * @description Represents a list of tag identifiers across the system.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
+      taskId: string;
+      timeInterval?: components['schemas']['TimeIntervalDto'];
+      /**
+       * @description Represents a time entry type enum.
+       * @default
+       * @example REGULAR
+       * @enum {string}
+       */
+      type: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
+      /**
+       * @description Represents a user identifier across the system.
+       * @default
+       * @example 5a0ab5acb07987125438b60f
+       */
+      userId: string;
+      /**
+       * @description Represents a workspace identifier across the system.
+       * @default
+       * @example 64a687e29ae1f428e7ebe303
+       */
+      workspaceId: string;
+    };
+    TimeEntryWithRatesDtoV1: {
+      /**
+       * @description Indicates whether a time entry is billable.
+       * @default false
+       */
+      billable: boolean;
+      costRate?: components['schemas']['CostRateDtoV1'];
+      /**
+       * @description Represents a list of custom field value objects.
+       * @default null
+       */
+      customFieldValues: components['schemas']['CustomFieldValueDtoV1'][];
+      /**
+       * @description Represents time entry description.
+       * @default
+       * @example This is a sample time entry description.
+       */
+      description: string;
+      hourlyRate?: components['schemas']['HourlyRateDtoV1'];
+      /**
+       * @description Represents time entry identifier across the system.
+       * @default
+       * @example 64c777ddd3fcab07cfbb210c
+       */
+      id: string;
+      /**
+       * @description Represents whether time entry is locked for modification.
+       * @default false
+       */
+      isLocked: boolean;
+      /**
+       * @description Represents kiosk identifier across the system.
+       * @default
+       * @example 94c777ddd3fcab07cfbb210d
+       */
+      kioskId: string;
+      /**
+       * @description Represents project identifier across the system.
+       * @default
+       * @example 25b687e29ae1f428e7ebe123
+       */
+      projectId: string;
+      /**
+       * @description Represents a list of tag identifiers across the system.
+       * @default null
+       * @example [
+       *       "321r77ddd3fcab07cfbb567y",
+       *       "44x777ddd3fcab07cfbb88f"
+       *     ]
+       */
+      tagIds: string[];
+      /**
+       * @description Represents task identifier across the system.
+       * @default
+       * @example 54m377ddd3fcab07cfbb432w
+       */
+      taskId: string;
       timeInterval?: components['schemas']['TimeIntervalDtoV1'];
       /**
        * @description Represents a time entry type enum.
+       * @default
        * @example BREAK
        * @enum {string}
        */
-      type?: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
+      type: 'REGULAR' | 'BREAK' | 'HOLIDAY' | 'TIME_OFF';
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Represents project time estimate object. */
+    /**
+     * @description Represents a project time estimate object.
+     * @default null
+     */
     TimeEstimateDto: {
       active?: boolean;
       /**
        * @description Represents project duration in milliseconds.
+       * @default
        * @example 60000
        */
-      estimate?: string;
+      estimate: string;
       includeNonBillable?: boolean;
       /**
        * @description Represents a reset option enum.
+       * @default
        * @example WEEKLY
        * @enum {string}
        */
-      resetOption?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      resetOption: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
     };
-    /** @description Represents project time estimate request object. */
+    /**
+     * @description Represents project time estimate request object.
+     * @default null
+     */
     TimeEstimateRequest: {
-      /** @description Flag whether to include only active or inactive estimates. */
-      active?: boolean;
+      /**
+       * @description Flag whether to include only active or inactive estimates.
+       * @default false
+       */
+      active: boolean;
       /**
        * @description Represents a time duration in ISO-8601 format.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
-      /** @description Flag whether to include non-billable expenses. */
-      includeNonBillable?: boolean;
+      estimate: string;
+      /**
+       * @description Flag whether to include non-billable expenses.
+       * @default false
+       */
+      includeNonBillable: boolean;
       /**
        * @description Represents a reset option enum.
+       * @default
        * @example MONTHLY
        * @enum {string}
        */
-      resetOption?: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
+      resetOption: 'WEEKLY' | 'MONTHLY' | 'YEARLY';
       /**
        * @description Represents an estimate type enum.
+       * @default
        * @example AUTO
        * @enum {string}
        */
-      type?: 'AUTO' | 'MANUAL';
+      type: 'AUTO' | 'MANUAL';
     };
-    /** @description Represents a time interval object. */
+    /**
+     * @description Represents a time interval object.
+     * @default null
+     */
     TimeIntervalDto: {
       /**
        * @description Represents a time duration.
+       * @default
        * @example PT1H30M
        */
-      duration?: string;
+      duration: string;
       /** Format: date-time */
       end?: string;
+      /** Format: int32 */
+      offsetEnd?: number;
+      /** Format: int32 */
+      offsetStart?: number;
       /** Format: date-time */
       start?: string;
+      timeZone?: string;
+      /** Format: date-time */
+      zonedEnd?: string;
+      /** Format: date-time */
+      zonedStart?: string;
     };
-    /** @description Represents a time interval object. */
+    /**
+     * @description Represents a time interval object.
+     * @default null
+     */
     TimeIntervalDtoV1: {
       /**
        * @description Represents a time duration.
+       * @default
        * @example 8000
        */
-      duration?: string;
+      duration: string;
       /**
        * Format: date-time
        * @description Represents an end date in yyyy-MM-ddThh:mm:ssZ format.
@@ -6022,132 +17325,480 @@ export interface components {
        * @example 2020-01-01T00:00:00Z
        */
       start?: string;
+      /**
+       * @description Represents the user's timezone.
+       * @default
+       * @example America/New_York
+       */
+      timeZone: string;
+      /**
+       * Format: date-time
+       * @description Represents the end time in the user's timezone.
+       */
+      zonedEnd?: string;
+      /**
+       * Format: date-time
+       * @description Represents the start time in the user's timezone.
+       */
+      zonedStart?: string;
     };
-    /** @description Represents a time range object. If provided, you'll get a filtered list of invoices that has issue date within the time range specified. */
+    /**
+     * @description Represents the settings for time-off.
+     * @default null
+     */
+    TimeOffDtoV1: {
+      /**
+       * @description Indicates whether time-off is active.
+       * @default false
+       */
+      active: boolean;
+      /**
+       * @description Indicates whether regular user can see other user's time-off.
+       * @default false
+       */
+      regularUserCanSeeOtherUsersTimeOff: boolean;
+      /**
+       * @description Represents the list of show default policies message to users.
+       * @default null
+       */
+      showDefaultPoliciesMessageToUsers: string[];
+    };
+    TimeOffRequestFullV1Dto: {
+      /**
+       * Format: double
+       * @description Represents the time off balance.
+       * @example 10
+       */
+      balance?: number;
+      /**
+       * Format: double
+       * @description Represents the balance difference.
+       * @example 1
+       */
+      balanceDiff?: number;
+      /**
+       * Format: date-time
+       * @description Represents the date when time off request is created. It is in format YYYY-MM-DDTHH:MM:SS.ssssssZ
+       * @example 2022-08-26T08:32:01.640708Z
+       */
+      createdAt?: string;
+      /**
+       * @description Represents time off requester identifier across the system.
+       * @default
+       * @example 5b715612b079875110791111
+       */
+      id: string;
+      /**
+       * @description Represents the note of the time off request.
+       * @default
+       * @example Time Off Request Note
+       */
+      note: string;
+      /**
+       * @description Represents policy identifier across the system.
+       * @default
+       * @example 5b715612b079875110792333
+       */
+      policyId: string;
+      /**
+       * @description Represents the policy name of the time off request.
+       * @default
+       * @example Days
+       */
+      policyName: string;
+      /**
+       * @description Represents requester user's id.
+       * @default
+       * @example 5b715612b0798751107925555
+       */
+      requesterUserId: string;
+      /**
+       * @description Represents requester user's username.
+       * @default
+       * @example John
+       */
+      requesterUserName: string;
+      status?: components['schemas']['TimeOffRequestStatus'];
+      timeOffPeriod?: components['schemas']['TimeOffRequestPeriodDto'];
+      /**
+       * @description Represents the time unit of the time off request.
+       * @default
+       * @example DAYS
+       * @enum {string}
+       */
+      timeUnit: 'DAYS' | 'HOURS';
+      /**
+       * @description Represents user's email
+       * @default
+       * @example nicholas@clockify.com
+       */
+      userEmail: string;
+      /**
+       * @description Represents user identifier across the system.
+       * @default
+       * @example 5b715612b079875110794444
+       */
+      userId: string;
+      /**
+       * @description Represents user's username.
+       * @default
+       * @example Nicholas
+       */
+      userName: string;
+      /**
+       * @description Represents user's time zone
+       * @default
+       * @example Europe/Budapest
+       */
+      userTimeZone: string;
+      /**
+       * @description Represents workspace identifier across the system.
+       * @default
+       * @example 5b715612b079875110792222
+       */
+      workspaceId: string;
+    };
+    /**
+     * @description Represents the period of the time off request.
+     * @default null
+     * @example {
+     *       "period": {
+     *         "start": "2021-12-23T00:00:00Z",
+     *         "end": "2021-12-23T23:59:59.999999Z"
+     *       },
+     *       "halfDay": false,
+     *       "halfDayPeriod": "NOT_DEFINED",
+     *       "halfDayHours": null
+     *     }
+     */
+    TimeOffRequestPeriodDto: {
+      halfDay?: boolean;
+      halfDayHours?: components['schemas']['Period'];
+      halfDayPeriod?: string;
+      period?: components['schemas']['Period'];
+    };
+    /**
+     * @description Provide the period you would like to use for creating the time off request. If `timeZone` isn't set, it will be aligned with time zone for user in settings. Can be shifted from user time zone with explicit setting of `timeZone`.
+     * @default null
+     * @example {
+     *       "period": {
+     *         "start": "2021-12-23",
+     *         "end": "2021-12-25",
+     *         "days": 3
+     *       },
+     *       "isHalfDay": false,
+     *       "halfDayPeriod": "NOT_DEFINED"
+     *     }
+     */
+    TimeOffRequestPeriodV1Request: {
+      /**
+       * @description Represents the half day period.
+       * @default
+       * @example NOT_DEFINED
+       * @enum {string}
+       */
+      halfDayPeriod: 'FIRST_HALF' | 'SECOND_HALF' | 'NOT_DEFINED';
+      /**
+       * @description Indicates whether time off is half day.
+       * @default false
+       * @example false
+       */
+      isHalfDay: boolean;
+      period: components['schemas']['PeriodV1Request'];
+      /** @enum {string} */
+      timeOffHalfDayPeriod?: 'FIRST_HALF' | 'SECOND_HALF' | 'NOT_DEFINED';
+    };
+    /**
+     * @description Represents the status of the time off request.
+     * @default null
+     * @example {
+     *       "statusType": "APPROVED",
+     *       "changedByUserId": "5b715612b079875110794444",
+     *       "changedByUserName": "Nicholas",
+     *       "changedForUserName": "John",
+     *       "changedAt": "2022-08-26T08:32:01.640708Z",
+     *       "changedAtTimeZone": "Europe/Budapest",
+     *       "note": "Approved"
+     *     }
+     */
+    TimeOffRequestStatus: {
+      /** Format: date-time */
+      changedAt?: string;
+      changedAtTimeZone?: string;
+      changedByUserId?: string;
+      changedByUserName?: string;
+      changedForUserName?: string;
+      note?: string;
+      /** @enum {string} */
+      statusType?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'ALL';
+    };
+    TimeOffRequestV1Dto: {
+      /**
+       * Format: double
+       * @description Represents the balance difference
+       * @example 1
+       */
+      balanceDiff?: number;
+      /**
+       * Format: date-time
+       * @description Represents the date when time off request is created. Date is in format YYYY-MM-DDTHH:MM:SS.ssssssZ
+       * @example 2022-08-26T08:32:01.640708Z
+       */
+      createdAt?: string;
+      /**
+       * @description Represents time off requester identifier across the system.
+       * @default
+       * @example 5b715612b079875110791111
+       */
+      id: string;
+      /**
+       * @description Represents the note of the time off request.
+       * @default
+       * @example Time Off Request Note
+       */
+      note: string;
+      /**
+       * @description Represents policy identifier across the system.
+       * @default
+       * @example 5b715612b079875110792333
+       */
+      policyId: string;
+      status?: components['schemas']['TimeOffRequestStatus'];
+      timeOffPeriod?: components['schemas']['TimeOffRequestPeriodDto'];
+      /**
+       * @description Represents user identifier across the system.
+       * @default
+       * @example 5b715612b079875110794444
+       */
+      userId: string;
+      /**
+       * @description Represents workspace identifier across the system.
+       * @default
+       * @example 5b715612b079875110792222
+       */
+      workspaceId: string;
+    };
+    TimeOffRequestsWithCountV1Dto: {
+      /**
+       * Format: int32
+       * @description Total count of time off requests.
+       * @example 1
+       */
+      count?: number;
+      /** @default null */
+      requests: components['schemas']['TimeOffRequestFullV1Dto'][];
+    };
+    /**
+     * @description Represents a time range object. If provided, you'll get a filtered list of invoices that has issue date within the time range specified.
+     * @default null
+     */
     TimeRangeRequestDtoV1: {
       /**
        * @description Represents a date in yyyy-MM-dd format. This is the lower bound of the time range.
+       * @default
        * @example 2020-01-01
        */
-      'issue-date-end'?: string;
+      'issue-date-end': string;
       /**
        * @description Represents a date in yyyy-MM-dd format. This is the lower bound of the time range.
+       * @default
        * @example 2020-01-01
        */
-      'issue-date-start'?: string;
+      'issue-date-start': string;
     };
-    /** @description Represents total hours per day object. */
-    TotalHoursPerDayDto: {
+    /**
+     * @description Represents total hours per day object.
+     * @default null
+     */
+    TotalsPerDayDto: {
       /** Format: date-time */
       date?: string;
       /** Format: double */
       totalHours?: number;
     };
+    /** @default null */
     UpdateApprovalRequest: {
       /**
        * @description Additional notes for the approval request.
+       * @default
        * @example This is a sample note.
        */
-      note?: string;
+      note: string;
       /**
        * @description Specifies the approval state to set.
+       * @default
        * @example PENDING
        * @enum {string}
        */
       state:
-        | 'PENDING'
-        | 'APPROVED'
         | 'WITHDRAWN_SUBMISSION'
         | 'WITHDRAWN_APPROVAL'
-        | 'REJECTED';
+        | 'REJECTED'
+        | 'APPROVED'
+        | 'PENDING';
+    };
+    UpdateBalanceAssignmentV1Request: {
+      /**
+       * Format: double
+       * @description Represents the change in balance of the balance assignment
+       * @example 12
+       */
+      balanceChange: number;
+      dateRange?: components['schemas']['DateRangeV1Request'];
+      /**
+       * @description Represents note attached to updating balance.
+       * @default
+       * @example Bonus days added.
+       */
+      note: string;
+    };
+    UpdateBalanceRequestV1: {
+      dateRange?: components['schemas']['DateRangeV1Request'];
+      /**
+       * @description Represents a new balance note value.
+       * @default
+       * @example Bonus days added.
+       */
+      note: string;
+      /**
+       * @description Indicates whether the call should be executed synchronously. By default, call is done asynchronously
+       * @default false
+       * @example true
+       */
+      sync: boolean;
+      /**
+       * @description Represents the list of users' identifiers whose balance is to be updated.
+       * @default null
+       * @example [
+       *       "5b715448b079875110792222",
+       *       "5b715448b079875110791111"
+       *     ]
+       */
+      userIds: string[];
+      /**
+       * Format: double
+       * @description Represents the change in balance value.
+       * @example 22
+       */
+      value: number;
     };
     UpdateClientRequestV1: {
       /**
-       * @description Represents client's address.
+       * @description Represents a client's address.
+       * @default
        * @example Ground Floor, ABC Bldg., Palo Alto, California, USA 94020
        */
-      address?: string;
-      /** @description Indicates if client will be archived or not. */
-      archived?: boolean;
+      address: string;
       /**
-       * @description Represents currency identifier across the system.
+       * @description Indicates if client will be archived or not.
+       * @default false
+       */
+      archived: boolean;
+      ccEmails?: string[];
+      /**
+       * @description Represents a currency identifier across the system.
+       * @default
        * @example 53a687e29ae1f428e7ebe888
        */
-      currencyId?: string;
+      currencyId: string;
       /**
-       * @description Represents client email.
+       * Format: email
+       * @description Represents a client email.
+       * @default
        * @example clientx@example.com
        */
-      email?: string;
+      email: string;
       /**
-       * @description Represents client name.
+       * @description Represents a client name.
+       * @default
        * @example Client X
        */
       name: string;
       /**
        * @description Represents additional notes for the client.
+       * @default
        * @example This is a sample note for the client.
        */
-      note?: string;
+      note: string;
     };
-    /** @description Represents a list of value objects for user’s custom fields. */
+    /**
+     * @description Represents a list of value objects for user’s custom fields.
+     * @default null
+     */
     UpdateCustomFieldRequest: {
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
       customFieldId: string;
       /**
        * @description Represents a custom field value source type.
+       * @default
        * @example WORKSPACE
        * @enum {string}
        */
-      sourceType?: 'WORKSPACE' | 'PROJECT' | 'TIMEENTRY';
+      sourceType: 'WORKSPACE' | 'PROJECT' | 'TIMEENTRY';
       /**
        * @description Represents a custom field's value.
+       * @default null
        * @example new value
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
+    /** @default null */
     UpdateCustomFieldRequestV1: {
       /**
-       * @description Represents a list of custom field's allowed values.
+       * @description Represents a list of custom field's allowed values. If field type is not `DROPDOWN_SINGLE` or `DROPDOWN_MULTIPLE`, the values provided will be ignored by the server.
+       * @default null
        * @example [
-       *       "NA",
-       *       "White",
-       *       "Black",
-       *       "Asian",
-       *       "Hispanic"
+       *       "New York",
+       *       "London",
+       *       "Manila",
+       *       "Sydney",
+       *       "Belgrade"
        *     ]
        */
-      allowedValues?: string[];
+      allowedValues: string[];
       /**
-       * @description Represents custom field description.
-       * @example This field contains a user's race.
+       * @description Represents a custom field description.<br/>If this field is not included in the payload,it will automatically be set to `null`
+       * @default
+       * @example This field contains a location.
        */
-      description?: string;
+      description: string;
       /**
-       * @description Represents custom field name.
-       * @example race
+       * @description Represents a custom field name.
+       * @default
+       * @example location
        */
       name: string;
-      /** @description Flag to set whether custom field is modifiable only by admin users. */
-      onlyAdminCanEdit?: boolean;
       /**
-       * @description Represents a custom field placeholder value.
+       * @description Flag to set whether custom field is modifiable only by admin users.
+       * @default false
+       */
+      onlyAdminCanEdit: boolean;
+      /**
+       * @description Represents a custom field placeholder value.<br/>If this field is not included in the payload,it will automatically be set to `null`.
+       * @default
        * @example This is a sample placeholder.
        */
-      placeholder?: string;
-      /** @description Flag to set whether custom field is mandatory or not. */
-      required?: boolean;
+      placeholder: string;
       /**
-       * @description Represents custom field status
+       * @description Flag to set whether custom field is mandatory or not.
+       * @default false
+       */
+      required: boolean;
+      /**
+       * @description Represents a custom field status.<br/>If this field is not included in the payload,it will automatically be set to default `INACTIVE`.
+       * @default
        * @example VISIBLE
        * @enum {string}
        */
-      status?: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
+      status: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
       /**
-       * @description Represents custom field type.
+       * @deprecated
+       * @description Represents a custom field type. This field is now deprecated and it's value will be ignored by the server. It will be removed entirely in a future release. Please stop including it in your payloads. To change a custom field type, please create a new object with the desired type instead.
+       * @default
        * @example DROPDOWN_MULTIPLE
        * @enum {string}
        */
@@ -6159,27 +17810,36 @@ export interface components {
         | 'CHECKBOX'
         | 'LINK';
       /**
-       * @description Represents a custom field's default value in the workspace.
-       * @example NA
+       * @description Represents a custom field's default value in the workspace.<li>if type = NUMBER, then value must be a number</li><li>if type = DROPDOWN_MULTIPLE, value must be a list</li><li>if type = CHECKBOX, value must be true/false</li><li>otherwise any string</li>
+       * @default null
+       * @example [
+       *       "Manila"
+       *     ]
        */
-      workspaceDefaultValue?: Record<string, never>;
+      workspaceDefaultValue: Record<string, never>;
     };
+    /** @default null */
     UpdateExpenseV1Request: {
       /**
        * Format: double
-       * @description Represents expense amount as double data type.
+       * @description Represents an expense amount as the double data type.
        * @example 99.5
        */
       amount: number;
-      /** @description Indicates whether expense is billable or not. */
-      billable?: boolean;
       /**
-       * @description Represents category identifier across the system.
+       * @description Indicates whether expense is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a category identifier across the system.
+       * @default
        * @example 45y687e29ae1f428e7ebe890
        */
       categoryId: string;
       /**
        * @description Represents a list of expense change fields.
+       * @default null
        * @example [
        *       "USER",
        *       "DATE",
@@ -6207,21 +17867,25 @@ export interface components {
       file: string;
       /**
        * @description Represents notes for an expense.
+       * @default
        * @example This is a sample note for this expense.
        */
-      notes?: string;
+      notes: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      taskId?: string;
+      taskId: string;
       /**
-       * @description Represents user identifier across the system.
+       * @description Represents a user identifier across the system.
+       * @default
        * @example 89b687e29ae1f428e7ebe912
        */
       userId: string;
@@ -6230,41 +17894,49 @@ export interface components {
       automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
       /**
        * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #8BC34A
        */
-      color?: string;
+      color: string;
       datePeriod: components['schemas']['DatePeriodRequest'];
       /**
        * @description Indicates whether the holiday is shown to new users.
+       * @default false
        * @example false
        */
-      everyoneIncludingNew?: boolean;
+      everyoneIncludingNew: boolean;
       /**
        * @description Provide the name you would like to use for updating the holiday.
+       * @default
        * @example New Year's Day
        */
       name: string;
       /**
        * @description Indicates whether the holiday occurs annually.
+       * @default false
        * @example true
        */
       occursAnnually: boolean;
       userGroups?: components['schemas']['ContainsUserGroupFilterRequest'];
       users?: components['schemas']['ContainsUsersFilterRequestForHoliday'];
     };
+    /** @default null */
     UpdateInvoiceRequestV1: {
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 98h687e29ae1f428e7ebe707
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Represents company identifier across the system.
+       * @default
        * @example 04g687e29ae1f428e7ebe123
        */
-      companyId?: string;
+      companyId: string;
       /**
        * @description Represents the currency used by the invoice.
+       * @default
        * @example USD
        */
       currency: string;
@@ -6288,19 +17960,22 @@ export interface components {
       issuedDate: string;
       /**
        * @description Represents an invoice note.
+       * @default
        * @example This is a sample note for this invoice.
        */
-      note?: string;
+      note: string;
       /**
        * @description Represents an invoice number.
+       * @default
        * @example 202306121129
        */
       number: string;
       /**
        * @description Represents an invoice subject.
+       * @default
        * @example January salary
        */
-      subject?: string;
+      subject: string;
       /**
        * Format: double
        * @description Represents an invoice tax 2 percent as double.
@@ -6313,12 +17988,14 @@ export interface components {
        * @example 0.5
        */
       taxPercent: number;
+      taxType?: components['schemas']['TaxType'];
       /**
        * @description Represents a list of zero value invoice fields that will be visible.
+       * @default
        * @example ["TAX","TAX_2","DISCOUNT"]
        * @enum {string}
        */
-      visibleZeroFields?: 'TAX' | 'TAX_2' | 'DISCOUNT';
+      visibleZeroFields: 'TAX' | 'TAX_2' | 'DISCOUNT';
     };
     UpdateInvoiceSettingsRequestV1: {
       defaults?: components['schemas']['InvoiceDefaultSettingsRequestV1'];
@@ -6326,10 +18003,14 @@ export interface components {
       labels: components['schemas']['LabelsCustomizationRequest'];
     };
     UpdateInvoicedStatusRequest: {
-      /** @description Indicates whether time entry is invoiced or not. */
+      /**
+       * @description Indicates whether time entry is invoiced or not.
+       * @default false
+       */
       invoiced: boolean;
       /**
        * @description Represents a list of invoiced time entry ids
+       * @default null
        * @example [
        *       "54m377ddd3fcab07cfbb432w",
        *       "25b687e29ae1f428e7ebe123"
@@ -6337,62 +18018,168 @@ export interface components {
        */
       timeEntryIds: components['schemas']['TimeEntryId'][];
     };
+    UpdatePolicyRequestV1: {
+      /**
+       * @description Indicates whether policy allows half day.
+       * @default false
+       * @example true
+       */
+      allowHalfDay: boolean;
+      /**
+       * @description Indicates whether policy allows negative balance.
+       * @default false
+       * @example false
+       */
+      allowNegativeBalance: boolean;
+      approve: components['schemas']['PolicyApprovalDto'];
+      /**
+       * @description Indicates whether policy is archived.
+       * @default false
+       * @example false
+       */
+      archived: boolean;
+      automaticAccrual?: components['schemas']['AutomaticAccrualRequest'];
+      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
+      /**
+       * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
+       * @example #8BC34A
+       */
+      color: string;
+      /**
+       * @description Indicates whether the policy is shown to new users.
+       * @default false
+       * @example false
+       */
+      everyoneIncludingNew: boolean;
+      /**
+       * @description Indicates whether the policy has expiration.
+       * @default false
+       * @example false
+       */
+      hasExpiration: boolean;
+      /**
+       * @description Provide icon.
+       * @default
+       * @example UMBRELLA
+       * @enum {string}
+       */
+      icon:
+        | 'UMBRELLA'
+        | 'SNOWFLAKE'
+        | 'FAMILY'
+        | 'PLANE'
+        | 'STETHOSCOPE'
+        | 'HEALTH_METRICS'
+        | 'CHILDCARE'
+        | 'LUGGAGE'
+        | 'MONETIZATION'
+        | 'CALENDAR';
+      /**
+       * @description Provide the name you would like to use for updating the policy.
+       * @default
+       * @example Days
+       */
+      name: string;
+      negativeBalance?: components['schemas']['NegativeBalanceRequest'];
+      /**
+       * @description Indicates how changes to users and user groups should also affect related TOIL Policy users and user groups. This defaults to `ADD_NEW_USERS`, which means that when we find new users, we also just add them to the related TOIL Policies.
+       * @default
+       */
+      toilSyncMethod: string;
+      userGroups?: components['schemas']['UserGroupIdsSchema'];
+      users?: components['schemas']['UserIdsSchema'];
+    };
     UpdateProjectMembershipsRequest: {
-      /** @description Represents a list of users with id and hourly rate request objects. */
-      memberships: components['schemas']['UserIdWithHourlyRateRequest'][];
+      /**
+       * @description Represents a list of users with id and rates request objects.
+       * @default null
+       */
+      memberships: components['schemas']['UserIdWithRatesRequest'][];
+      userGroups?: components['schemas']['UserGroupIdsSchema'];
     };
     UpdateProjectRequest: {
-      /** @description Indicates whether project is archived or not. */
-      archived?: boolean;
-      /** @description Indicates whether project is billable or not. */
-      billable?: boolean;
+      /**
+       * @description Indicates whether project is archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Indicates whether project is billable or not.
+       * @default false
+       */
+      billable: boolean;
       /**
        * @description Represents client identifier across the system.
+       * @default
        * @example 9t641568b07987035750704
        */
-      clientId?: string;
+      clientId: string;
       /**
        * @description Color format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
+       * @default
        * @example #000000
        */
-      color?: string;
+      color: string;
       costRate?: components['schemas']['CostRateRequestV1'];
+      costRateSet?: boolean;
       hourlyRate?: components['schemas']['HourlyRateRequestV1'];
-      /** @description Indicates whether project is public or not. */
-      isPublic?: boolean;
+      hourlyRateSet?: boolean;
+      /**
+       * @description Indicates whether project is public or not.
+       *
+       *     **Important note:** setting a project to private requires at least a Basic plan.
+       *      If you are on a Free plan, you must explicitly set this value to `true`.
+       *      You can upgrade your current plan to unlock private projects.
+       * @default false
+       */
+      isPublic: boolean;
       /**
        * @description Represents a project name.
+       * @default
        * @example Software Development
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents project note.
+       * @default
        * @example This is a sample note for the project.
        */
-      note?: string;
+      note: string;
     };
     UpdateTagRequest: {
-      /** @description Indicates whether a tag will be archived or not. */
-      archived?: boolean;
       /**
-       * @description Represents tag name.
+       * @description Indicates whether a tag will be archived or not.
+       * @default false
+       */
+      archived: boolean;
+      /**
+       * @description Represents a tag name.
+       * @default
        * @example Sprint1
        */
       name: string;
     };
     UpdateTaskRequest: {
-      /** @deprecated */
-      assigneeId?: string;
+      /**
+       * @deprecated
+       * @default
+       */
+      assigneeId: string;
       /**
        * @description Represents list of assignee ids for the task.
+       * @default null
        * @example [
        *       "45b687e29ae1f428e7ebe123",
        *       "67s687e29ae1f428e7ebe678"
        *     ]
        */
-      assigneeIds?: string[];
-      /** @description Indicates whether a task is billable or not. */
-      billable?: boolean;
+      assigneeIds: string[];
+      /**
+       * @description Indicates whether a task is billable or not.
+       * @default false
+       */
+      billable: boolean;
       /**
        * Format: int64
        * @description Represents a task budget estimate as integer.
@@ -6401,86 +18188,111 @@ export interface components {
       budgetEstimate?: number;
       /**
        * @description Represents a task duration estimate.
+       * @default
        * @example PT1H30M
        */
-      estimate?: string;
+      estimate: string;
       /**
        * @description Represents task name.
+       * @default
        * @example Bugfixing
        */
       name: string;
       /**
        * @description Represents task status.
+       * @default
        * @example DONE
        * @enum {string}
        */
-      status?: 'ACTIVE' | 'DONE' | 'ALL';
+      status: 'ACTIVE' | 'DONE' | 'ALL';
       /**
        * @description Represents list of user group ids for the task.
+       * @default null
        * @example [
        *       "67b687e29ae1f428e7ebe123",
        *       "12s687e29ae1f428e7ebe678"
        *     ]
        */
-      userGroupIds?: string[];
+      userGroupIds: string[];
     };
+    /** @default null */
     UpdateTimeEntryBulkRequest: {
-      /** @description Indicates whether a time entry is billable or not. */
-      billable?: boolean;
-      customFields?: components['schemas']['UpdateCustomFieldRequest'][];
       /**
-       * @description Represents time entry description.
+       * @description Indicates whether a time entry is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /** @default null */
+      customFields: components['schemas']['UpdateCustomFieldRequest'][];
+      /**
+       * @description Represents a time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       /**
        * Format: date-time
-       * @description Represents an end date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2021-01-01T00:00:00Z
        */
       end?: string;
       /**
-       * @description Represents time entry identifier across the system.
+       * @description Represents a time entry identifier across the system.
+       * @default
        * @example 64c777ddd3fcab07cfbb210c
        */
       id: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * Format: date-time
-       * @description Represents a start date in yyyy-MM-ddThh:mm:ssZ format.
+       * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
        * @example 2020-01-01T00:00:00Z
        */
       start?: string;
       /**
        * @description Represents a list of tag ids.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
-      /** @enum {string} */
-      type?: 'REGULAR' | 'BREAK';
+      taskId: string;
+      /**
+       * @default
+       * @enum {string}
+       */
+      type: 'REGULAR' | 'BREAK';
     };
+    /** @default null */
     UpdateTimeEntryRequest: {
-      /** @description Indicates whether a time entry is billable or not. */
-      billable?: boolean;
-      /** @description Represents a list of value objects for user’s custom fields. */
-      customFields?: components['schemas']['UpdateCustomFieldRequest'][];
+      /**
+       * @description Indicates whether a time entry is billable or not.
+       * @default false
+       */
+      billable: boolean;
+      /**
+       * @description Represents a list of value objects for user’s custom fields.
+       * @default null
+       */
+      customFields: components['schemas']['UpdateCustomFieldRequest'][];
       /**
        * @description Represents time entry description.
+       * @default
        * @example This is a sample time entry description.
        */
-      description?: string;
+      description: string;
       /**
        * Format: date-time
        * @description Represents an end date in yyyy-MM-ddThh:mm:ssZ format.
@@ -6488,10 +18300,11 @@ export interface components {
        */
       end?: string;
       /**
-       * @description Represents project identifier across the system.
+       * @description Represents a project identifier across the system.
+       * @default
        * @example 25b687e29ae1f428e7ebe123
        */
-      projectId?: string;
+      projectId: string;
       /**
        * Format: date-time
        * @description Represents a start date in yyyy-MM-ddThh:mm:ssZ format.
@@ -6500,30 +18313,38 @@ export interface components {
       start: string;
       /**
        * @description Represents a list of tag ids.
+       * @default null
        * @example [
        *       "321r77ddd3fcab07cfbb567y",
        *       "44x777ddd3fcab07cfbb88f"
        *     ]
        */
-      tagIds?: string[];
+      tagIds: string[];
       /**
-       * @description Represents task identifier across the system.
+       * @description Represents a task identifier across the system.
+       * @default
        * @example 54m377ddd3fcab07cfbb432w
        */
-      taskId?: string;
-      /** @enum {string} */
-      type?: 'REGULAR' | 'BREAK';
+      taskId: string;
+      /**
+       * @default
+       * @enum {string}
+       */
+      type: 'REGULAR' | 'BREAK';
     };
     UpdateUserGroupRequest: {
       /**
-       * @description Represents user group name.
+       * @description Represents a user group name.
+       * @default
        * @example development_team
        */
       name: string;
     };
+    /** @default null */
     UpdateUserStatusRequest: {
       /**
        * @description Represents membership status.
+       * @default
        * @example ACTIVE
        * @enum {string}
        */
@@ -6531,12 +18352,14 @@ export interface components {
     };
     UpdateWebhookRequestV1: {
       /**
-       * @description Represents webhook name.
+       * @description Represents a webhook name.
+       * @default
        * @example Stripe
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents a list of trigger sources.
+       * @default null
        * @example [
        *       "54a687e29ae1f428e7ebe909",
        *       "87p187e29ae1f428e7ebej56"
@@ -6545,6 +18368,7 @@ export interface components {
       triggerSource: string[];
       /**
        * @description Represents a webhook event trigger source type.
+       * @default
        * @example PROJECT_ID
        * @enum {string}
        */
@@ -6554,17 +18378,18 @@ export interface components {
         | 'TAG_ID'
         | 'TASK_ID'
         | 'WORKSPACE_ID'
-        | 'USER_GROUP_ID'
-        | 'INVOICE_ID'
         | 'ASSIGNMENT_ID'
         | 'EXPENSE_ID';
       /**
-       * @description Represents workspace identifier across the system.
+       * @description Represents a workspace identifier across the system.
+       * @default
        * @example https://example-clockify.com/stripeEndpoint
        */
       url: string;
       /**
-       * @description Represents webhook event type.
+       * @description Represents a webhook event type.
+       * @default
+       * @example NEW_PROJECT
        * @enum {string}
        */
       webhookEvent:
@@ -6575,7 +18400,9 @@ export interface components {
         | 'TIMER_STOPPED'
         | 'TIME_ENTRY_UPDATED'
         | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
         | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
         | 'NEW_TAG'
         | 'USER_DELETED_FROM_WORKSPACE'
         | 'USER_JOINED_WORKSPACE'
@@ -6588,91 +18415,139 @@ export interface components {
         | 'NEW_APPROVAL_REQUEST'
         | 'APPROVAL_REQUEST_STATUS_UPDATED'
         | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
         | 'TIME_OFF_REQUEST_APPROVED'
         | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
         | 'TIME_OFF_REQUEST_WITHDRAWN'
-        | 'BALANCE_UPDATED';
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
     };
     UploadFileResponseV1: {
       /**
        * @description File name of the uploaded image
+       * @default
        * @example image-01234567.jpg
        */
-      name?: string;
+      name: string;
       /**
        * @description The URL of the uploaded image in the server
+       * @default
        * @example https://clockify.com/image-01234567.jpg
        */
-      url?: string;
+      url: string;
     };
-    /** @description Represents a list of upsert user custom field objects. */
+    /**
+     * @description Represents a list of upsert user custom field request.
+     * @default null
+     */
     UpsertUserCustomFieldRequest: {
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
       customFieldId: string;
       /**
        * @description Represents custom field value.
+       * @default null
        * @example 20231211-12345
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
     UpsertUserCustomFieldRequestV1: {
       /**
        * @description Represents custom field value.
+       * @default null
        * @example 20231211-12345
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
+    /**
+     * @description Represents a list of value objects for user’s custom fields.
+     * @default null
+     */
     UserCustomFieldValueDtoV1: {
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
-      customFieldId?: string;
+      customFieldId: string;
       /**
        * @description Represents custom field name.
+       * @default
        * @example TIN
        */
-      customFieldName?: string;
+      customFieldName: string;
       customFieldType?: components['schemas']['CustomFieldType'];
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents custom field value.
+       * @default null
        * @example 20231211-12345
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
-    /** @description Represents a list of value objects for user’s custom fields. */
+    /**
+     * @description Represents a list of value objects for user’s custom fields.
+     * @default null
+     */
     UserCustomFieldValueFullDtoV1: {
       customField?: components['schemas']['CustomFieldDtoV1'];
       /**
        * @description Represents custom field identifier across the system.
+       * @default
        * @example 5e4117fe8c625f38930d57b7
        */
-      customFieldId?: string;
+      customFieldId: string;
       /**
        * @description Represents user custom field name.
+       * @default
        * @example race
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents user custom field source type.
+       * @default
        * @example WORKSPACE
        * @enum {string}
        */
-      sourceType?: 'WORKSPACE' | 'USER';
+      sourceType: 'WORKSPACE' | 'USER';
       /**
        * @description Represents custom field type.
+       * @default
        * @example DROPDOWN_MULTIPLE
        * @enum {string}
        */
-      type?:
+      type:
         | 'TXT'
         | 'NUMBER'
         | 'DROPDOWN_SINGLE'
@@ -6681,85 +18556,118 @@ export interface components {
         | 'LINK';
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       /**
        * @description Represents user custom field value.
+       * @default null
        * @example Asian
        */
-      value?: Record<string, never>;
+      value: Record<string, never>;
     };
     UserDtoV1: {
       /**
        * @description Represents user's active workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      activeWorkspace?: string;
-      /** @description Represents a list of value objects for user’s custom fields. */
-      customFields?: components['schemas']['UserCustomFieldValueDtoV1'][];
+      activeWorkspace: string;
+      /**
+       * @description Represents a list of value objects for user’s custom fields.
+       * @default null
+       */
+      customFields: components['schemas']['UserCustomFieldValueDtoV1'][];
       /**
        * @description Represents user default workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      defaultWorkspace?: string;
+      defaultWorkspace: string;
       /**
        * @description Represents email address of the user.
+       * @default
        * @example johndoe@example.com
        */
-      email?: string;
+      email: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      id?: string;
-      /** @description Represents a list of membership objects. */
-      memberships?: components['schemas']['MembershipDtoV1'][];
+      id: string;
+      /**
+       * @description Represents a list of membership objects.
+       * @default null
+       */
+      memberships: components['schemas']['MembershipDtoV1'][];
       /**
        * @description Represents name of the user.
+       * @default
        * @example John Doe
        */
-      name?: string;
+      name: string;
       /**
        * @description Represents profile image path of the user.
+       * @default
        * @example https://www.url.com/profile-picture1234567890.png
        */
-      profilePicture?: string;
+      profilePicture: string;
       settings?: components['schemas']['UserSettingsDtoV1'];
       status?: components['schemas']['AccountStatus'];
     };
     UserGroupDtoV1: {
       /**
-       * @description Represents user group identifier across the system.
+       * @description Represents a user group identifier across the system.
+       * @default
        * @example 76a687e29ae1f428e7ebe101
        */
-      id?: string;
+      id: string;
       /**
-       * @description Represents user group name.
+       * @description Represents a user group name.
+       * @default
        * @example development_team
        */
-      name?: string;
+      name: string;
+      /**
+       * @description Represents a list of assigned team managers for this user group.
+       * @default null
+       * @example [
+       *       {
+       *         "id": "672323eb0024343a1585e8a7",
+       *         "name": "Jane Doe"
+       *       }
+       *     ]
+       */
+      teamManagers: components['schemas']['UserRedactedDtoV1'][];
       /**
        * @description Represents a list of users' identifiers across the system.
+       * @default null
        * @example [
        *       "5a0ab5acb07987125438b60f",
        *       "98j4b5acb07987125437y32"
        *     ]
        */
-      userIds?: string[];
+      userIds: string[];
       /**
-       * @description Represents workspace identifier across the system.
+       * @description Represents a workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
     };
-    /** @description Provide list with user group ids and corresponding status. */
+    /**
+     * @description Provide list with user group ids and corresponding status.
+     * @default null
+     */
     UserGroupIdsSchema: {
       /**
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN';
       /**
        * @description Represents ids upon which filtering is performed.
        * @example [
@@ -6770,41 +18678,54 @@ export interface components {
       ids?: string[];
       /**
        * @description Represents user status.
+       * @default
        * @example ALL
        * @enum {string}
        */
-      status?: 'ALL' | 'ACTIVE' | 'INACTIVE';
+      status: 'ALL' | 'ACTIVE' | 'INACTIVE';
     };
     UserGroupRequest: {
       /**
-       * @description Represents user group name.
+       * @description Represents a user group name.
+       * @default
        * @example development_team
        */
       name: string;
     };
+    /** @default null */
     UserGroupUserRequest: {
       /**
-       * @description Represents user identifier across the system.
+       * @description Represents a user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
       userId: string;
     };
-    /** @description Represents a list of users with id and hourly rate request objects. */
-    UserIdWithHourlyRateRequest: {
+    /**
+     * @description Represents a list of users with id and rates request objects.
+     * @default null
+     */
+    UserIdWithRatesRequest: {
+      costRate?: components['schemas']['CostRateRequestV1'];
       hourlyRate?: components['schemas']['HourlyRateRequestV1'];
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 12t687e29ae1f428e7ebe202
        */
       userId: string;
     };
-    /** @description Provide list with user ids and corresponding status. */
+    /**
+     * @description Provide list with user ids and corresponding status.
+     * @default null
+     */
     UserIdsSchema: {
       /**
+       * @default
        * @example CONTAINS
        * @enum {string}
        */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN';
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN';
       /**
        * @description Represents ids upon which filtering is performed.
        * @example [
@@ -6815,176 +18736,426 @@ export interface components {
       ids?: string[];
       /**
        * @description Represents user status.
+       * @default
        * @example ALL
        * @enum {string}
        */
-      status?: 'ALL' | 'ACTIVE' | 'INACTIVE';
+      status: 'ALL' | 'ACTIVE' | 'INACTIVE';
     };
-    /** @description Represents user settings object. */
+    /**
+     * @description Represents a list of assigned team managers for this user group.
+     * @default null
+     * @example [
+     *       {
+     *         "id": "672323eb0024343a1585e8a7",
+     *         "name": "Jane Doe"
+     *       }
+     *     ]
+     */
+    UserRedactedDtoV1: {
+      id?: string;
+      name?: string;
+    };
+    /**
+     * @description Represents user settings object.
+     * @default null
+     */
     UserSettingsDtoV1: {
-      /** @example true */
-      alerts?: boolean;
-      /** @example false */
-      approval?: boolean;
-      /** @example true */
-      collapseAllProjectLists?: boolean;
-      /** @example true */
-      dashboardPinToTop?: boolean;
       /**
+       * @default false
+       * @example true
+       */
+      alerts: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      approval: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      collapseAllProjectLists: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      dashboardPinToTop: boolean;
+      /**
+       * @default
        * @example ME
        * @enum {string}
        */
-      dashboardSelection?: 'ME' | 'TEAM';
+      dashboardSelection: 'ME' | 'TEAM';
       /**
+       * @default
        * @example BILLABILITY
        * @enum {string}
        */
-      dashboardViewType?: 'PROJECT' | 'BILLABILITY';
+      dashboardViewType: 'PROJECT' | 'BILLABILITY';
       /**
        * @description Represents a date format.
+       * @default
        * @example MM/DD/YYYY
        */
       dateFormat: string;
-      /** @example true */
-      groupSimilarEntriesDisabled?: boolean;
-      /** @example false */
-      isCompactViewOn?: boolean;
-      /** @example en */
-      lang?: string;
-      /** @example true */
-      longRunning?: boolean;
-      /** @example true */
-      multiFactorEnabled?: boolean;
-      /** @example 09:00 */
-      myStartOfDay?: string;
-      /** @example false */
-      onboarding?: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      groupSimilarEntriesDisabled: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      invoiceReminders: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      isCompactViewOn: boolean;
+      /**
+       * @default
+       * @example en
+       */
+      lang: string;
+      /**
+       * @default false
+       * @example true
+       */
+      longRunning: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      multiFactorEnabled: boolean;
+      /**
+       * @default
+       * @example 09:00
+       */
+      myStartOfDay: string;
+      /**
+       * @default false
+       * @example false
+       */
+      onboarding: boolean;
       /**
        * Format: int32
        * @example 15
        */
       projectListCollapse?: number;
-      /** @example false */
-      projectPickerTaskFilter?: boolean;
-      /** @example true */
-      pto?: boolean;
-      /** @example false */
-      reminders?: boolean;
-      /** @example true */
-      scheduledReports?: boolean;
-      /** @example false */
-      scheduling?: boolean;
-      /** @example false */
-      sendNewsletter?: boolean;
-      /** @example false */
-      showOnlyWorkingDays?: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      projectPickerTaskFilter: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      pto: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      reminders: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      scheduledReports: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      scheduling: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      sendNewsletter: boolean;
+      /**
+       * @default false
+       * @example false
+       */
+      showOnlyWorkingDays: boolean;
       summaryReportSettings?: components['schemas']['SummaryReportSettingsDtoV1'];
       /**
+       * @default
        * @example DARK
        * @enum {string}
        */
-      theme?: 'DARK' | 'DEFAULT';
+      theme: 'DARK' | 'DEFAULT';
       /**
        * @description Represents a time format enum.
+       * @default
        * @example HOUR24
        * @enum {string}
        */
       timeFormat: 'HOUR12' | 'HOUR24';
-      /** @example true */
-      timeTrackingManual?: boolean;
+      /**
+       * @default false
+       * @example true
+       */
+      timeTrackingManual: boolean;
       /**
        * @description Represents a valid timezone ID
+       * @default
        * @example Asia/Aden
        */
       timeZone: string;
       /**
        * @description Represents a day of the week.
+       * @default
        * @example MONDAY
+       * @enum {string}
        */
-      weekStart?: {
-        /** Format: int32 */
-        value?: number;
-      } & (
+      weekStart:
         | 'MONDAY'
         | 'TUESDAY'
         | 'WEDNESDAY'
         | 'THURSDAY'
         | 'FRIDAY'
         | 'SATURDAY'
-        | 'SUNDAY'
-      );
-      /** @example false */
-      weeklyUpdates?: boolean;
+        | 'SUNDAY';
+      /**
+       * @default false
+       * @example false
+       */
+      weeklyUpdates: boolean;
     };
     /**
      * @description Represents a list of zero value invoice fields that will be visible.
+     * @default null
      * @example [
      *       "TAX",
      *       "TAX_2",
      *       "DISCOUNT"
      *     ]
      */
-    VisibleZeroFieldsInvoice: 'TAX' | 'TAX_2' | 'DISCOUNT';
+    VisibleZeroFieldsInvoice: {
+      /** @enum {string} */
+      DISCOUNT?: 'TAX' | 'TAX_2' | 'DISCOUNT';
+      /** @enum {string} */
+      TAX?: 'TAX' | 'TAX_2' | 'DISCOUNT';
+      /** @enum {string} */
+      TAX_2?: 'TAX' | 'TAX_2' | 'DISCOUNT';
+    } & ('TAX' | 'TAX_2' | 'DISCOUNT');
     WebhookDtoV1: {
       /**
        * @description Represents an authentication token.
+       * @default
        * @example eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI2NGI3YmU3YmUwODM1Yjc2ZDYzOTY5YTciLCJtdWx0aUZhY3RvciI6dHJ1ZSwiaXNzIjoiY2xvY2tpZnkiLCJuYW1lIjoiTWFydGluIExsb3lkIiwiZXhwIjoxNjkzMzY5MzEwLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNjkzMzI2MTEwLCJqdGkiOiJZVGcxT0Raak9XTXRPRGRsWVMwME5qZ3hMVGxpTlRndE5UQmlOVEprTmpOaE
        */
-      authToken?: string;
-      /** @description Indicates whether webhook is enabled or not. */
-      enabled?: boolean;
+      authToken: string;
+      /**
+       * @deprecated
+       * @description Indicates whether webhook delivery is enabled or not. It can be disabled if delivery failed for too many times. Deprecated: use disabledReasons.
+       * @default false
+       */
+      deliveryEnabled: boolean;
+      /**
+       * @description A list of reasons why the webhook is disabled. If empty, the webhook is fully enabled.
+       * @default null
+       */
+      disabledReasons: (
+        'DELIVERY_FAILURES' | 'PLAN_DOWNGRADE' | 'PERMISSIONS_LOST'
+      )[];
+      /**
+       * @deprecated
+       * @description Indicates whether webhook is enabled or not. Deprecated: use disabledReasons.
+       * @default false
+       */
+      enabled: boolean;
       /**
        * @description Represents webhook identifier across the system.
+       * @default
        * @example 76a687e29ae1f428e7ebe101
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents webhook name.
+       * @default
        * @example stripe
        */
-      name?: string;
+      name: string;
+      /**
+       * @deprecated
+       * @description Indicates whether webhook is supported by current plan. It can be disabled if number of webhooks exceeds plan limit or if the feature is not supported on current plan. Deprecated: use disabledReasons.
+       * @default false
+       */
+      planEnabled: boolean;
       /**
        * @description Represents a list of trigger sources.
+       * @default null
        * @example [
        *       "54a687e29ae1f428e7ebe909",
        *       "87p187e29ae1f428e7ebej56"
        *     ]
        */
-      triggerSource?: string[];
+      triggerSource: string[];
       triggerSourceType?: components['schemas']['WebhookEventTriggerSourceType'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example https://example-clockify.com/stripeEndpoint
        */
-      url?: string;
+      url: string;
       /**
        * @description Represents user identifier across the system.
+       * @default
        * @example 5a0ab5acb07987125438b60f
        */
-      userId?: string;
+      userId: string;
       webhookEvent?: components['schemas']['WebhookEventType'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      workspaceId?: string;
+      workspaceId: string;
+    };
+    WebhookEventStatusWithLatestLogDtoV1: {
+      /**
+       * @description Represents log identifier across the system.
+       * @default
+       * @example 69807d47b209426e67302a42
+       */
+      id: string;
+      /**
+       * @description Represents request body.
+       * @default
+       * @example {"id":"65df50f5d2dd8f23a685374e","name":"Webhook"}
+       */
+      requestBody: string;
+      /**
+       * @description Represents date and time of response.
+       * @default
+       * @example 2025-02-02T12:02:28.125+00:00
+       */
+      respondedAt: string;
+      /**
+       * @description Represents response body.
+       * @default
+       * @example {"id":"h73210f5d2dd8f23685374e","response":"Webhook response"}
+       */
+      responseBody: string;
+      /**
+       * Format: int32
+       * @description Represents how many times we tried to deliver the webhook event.
+       * @example 2
+       */
+      retryCount?: number;
+      /**
+       * @description Represents delivery status of the webhook event.
+       * @default
+       * @example FAILED
+       */
+      status: string;
+      /**
+       * Format: int32
+       * @description Represents response status code.
+       * @example 400
+       */
+      statusCode?: number;
+      /**
+       * @description Represents log identifier across the system.
+       * @default
+       * @example 6973710805e44c5a46763239
+       */
+      webhookId: string;
+      /**
+       * @description Represents log identifier across the system.
+       * @default
+       * @example 69807e04b209426e67302a57
+       */
+      webhookLogId: string;
     };
     /**
      * @description Represents a webhook event trigger source type.
+     * @default null
      * @example PROJECT_ID
      */
     WebhookEventTriggerSourceType: {
+      /** @enum {string} */
+      ASSIGNMENT_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      EXPENSE_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      PROJECT_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      TAG_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      TASK_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      USER_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
+      /** @enum {string} */
+      WORKSPACE_ID?:
+        | 'PROJECT_ID'
+        | 'USER_ID'
+        | 'TAG_ID'
+        | 'TASK_ID'
+        | 'WORKSPACE_ID'
+        | 'ASSIGNMENT_ID'
+        | 'EXPENSE_ID';
       /** @enum {string} */
       entityType?:
         | 'AUTH'
         | 'ALERT'
         | 'APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_HISTORY'
         | 'ASSIGNMENT'
         | 'CLIENT'
+        | 'DOMAIN'
         | 'EXPENSE'
         | 'EXPENSE_CATEGORY'
         | 'EXPORT_SETTINGS'
         | 'INVOICE'
+        | 'INVOICE_RECURRING_SETTINGS'
+        | 'INVOICE_REMINDERS'
+        | 'INVOICE_REMINDERS_INTERVALS'
         | 'INVOICE_ITEM_TYPE'
         | 'PASSWORD_RESET_TOKEN'
         | 'PROJECT'
@@ -6994,10 +19165,12 @@ export interface components {
         | 'ORGANIZATION'
         | 'TEMPLATE'
         | 'TIMEENTRY'
+        | 'TIMEENTRY_RATE'
         | 'TAG'
         | 'TASK'
         | 'TASK_FAVORITES'
         | 'USER'
+        | 'WORKSPACE_USER'
         | 'USER_GROUP'
         | 'WEBHOOK'
         | 'WORKSPACE'
@@ -7012,39 +19185,2845 @@ export interface components {
         | 'KIOSK_SESSION'
         | 'MARKETPLACE_ADDON'
         | 'INVOICE_PAYMENT'
+        | 'DELETION_DOCUMENT'
         | 'FAVORITE_TIMEENTRY'
         | 'HOLIDAY'
+        | 'POLICY'
+        | 'POLICY_ASSIGNMENT'
         | 'EMAIL_KEY_REQUEST'
         | 'EMAIL_SESSION_REQUEST'
         | 'FEATURE_SUBSCRIPTION'
-        | 'TIME_OFF_REQUEST';
+        | 'TIME_OFF_REQUEST'
+        | 'TOIL_REQUEST'
+        | 'TOIL_POLICY'
+        | 'LOG_BIN'
+        | 'BALANCE_ASSIGNMENT'
+        | 'CUSTOM_COLOR'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'CUSTOM_COLORS_INDEX'
+        | 'SAMPLE_DATA'
+        | 'WEBHOOK_EVENT_STATUS';
     } & (
       | 'PROJECT_ID'
       | 'USER_ID'
       | 'TAG_ID'
       | 'TASK_ID'
       | 'WORKSPACE_ID'
-      | 'USER_GROUP_ID'
-      | 'INVOICE_ID'
       | 'ASSIGNMENT_ID'
       | 'EXPENSE_ID'
     );
     /**
      * @description Represents webhook event type.
+     * @default null
      * @example NEW_PROJECT
      */
     WebhookEventType: {
       /** @enum {string} */
+      APPROVAL_REQUEST_STATUS_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      ASSIGNMENT_CREATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      ASSIGNMENT_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      ASSIGNMENT_PUBLISHED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      ASSIGNMENT_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      BALANCE_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      BILLABLE_RATE_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      CLIENT_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      CLIENT_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      COST_RATE_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      EXPENSE_CREATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      EXPENSE_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      EXPENSE_RESTORED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      EXPENSE_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      INVOICE_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      LIMITED_USERS_ADDED_TO_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_APPROVAL_REQUEST?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_CLIENT?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_INVOICE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_PROJECT?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_TAG?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_TASK?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_TIMER_STARTED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      NEW_TIME_ENTRY?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      PROJECT_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      PROJECT_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TAG_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TAG_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TASK_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TASK_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIMER_STOPPED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_ENTRY_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_ENTRY_RESTORED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_ENTRY_SPLIT?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_ENTRY_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUESTED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUEST_APPROVED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUEST_REJECTED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUEST_STARTED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUEST_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      TIME_OFF_REQUEST_WITHDRAWN?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USERS_INVITED_TO_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_ACTIVATED_ON_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_DEACTIVATED_ON_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_DELETED_FROM_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_EMAIL_CHANGED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_GROUP_CREATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_GROUP_DELETED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_GROUP_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_JOINED_WORKSPACE?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      /** @enum {string} */
+      USER_UPDATED?:
+        | 'NEW_PROJECT'
+        | 'NEW_TASK'
+        | 'NEW_CLIENT'
+        | 'NEW_TIMER_STARTED'
+        | 'TIMER_STOPPED'
+        | 'TIME_ENTRY_UPDATED'
+        | 'TIME_ENTRY_DELETED'
+        | 'TIME_ENTRY_SPLIT'
+        | 'NEW_TIME_ENTRY'
+        | 'TIME_ENTRY_RESTORED'
+        | 'NEW_TAG'
+        | 'USER_DELETED_FROM_WORKSPACE'
+        | 'USER_JOINED_WORKSPACE'
+        | 'USER_DEACTIVATED_ON_WORKSPACE'
+        | 'USER_ACTIVATED_ON_WORKSPACE'
+        | 'USER_EMAIL_CHANGED'
+        | 'USER_UPDATED'
+        | 'NEW_INVOICE'
+        | 'INVOICE_UPDATED'
+        | 'NEW_APPROVAL_REQUEST'
+        | 'APPROVAL_REQUEST_STATUS_UPDATED'
+        | 'TIME_OFF_REQUESTED'
+        | 'TIME_OFF_REQUEST_UPDATED'
+        | 'TIME_OFF_REQUEST_APPROVED'
+        | 'TIME_OFF_REQUEST_REJECTED'
+        | 'TIME_OFF_REQUEST_STARTED'
+        | 'TIME_OFF_REQUEST_WITHDRAWN'
+        | 'BALANCE_UPDATED'
+        | 'TAG_UPDATED'
+        | 'TAG_DELETED'
+        | 'TASK_UPDATED'
+        | 'CLIENT_UPDATED'
+        | 'TASK_DELETED'
+        | 'CLIENT_DELETED'
+        | 'EXPENSE_RESTORED'
+        | 'ASSIGNMENT_CREATED'
+        | 'ASSIGNMENT_DELETED'
+        | 'ASSIGNMENT_PUBLISHED'
+        | 'ASSIGNMENT_UPDATED'
+        | 'EXPENSE_CREATED'
+        | 'EXPENSE_DELETED'
+        | 'EXPENSE_UPDATED'
+        | 'PROJECT_UPDATED'
+        | 'PROJECT_DELETED'
+        | 'USER_GROUP_CREATED'
+        | 'USER_GROUP_UPDATED'
+        | 'USER_GROUP_DELETED'
+        | 'USERS_INVITED_TO_WORKSPACE'
+        | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+        | 'COST_RATE_UPDATED'
+        | 'BILLABLE_RATE_UPDATED';
+      delayedDelete?: boolean;
+      /** @enum {string} */
+      feature?:
+        | 'ACTIVITY_MONITORING'
+        | 'ADD_TIME_FOR_OTHERS'
+        | 'ADMIN_PANEL'
+        | 'ALERTS'
+        | 'APPROVAL'
+        | 'AUDIT_LOG'
+        | 'AUTOMATIC_LOCK'
+        | 'BRANDED_REPORTS'
+        | 'BULK_EDIT'
+        | 'CUSTOM_FIELDS'
+        | 'CUSTOM_REPORTING'
+        | 'CUSTOM_SUBDOMAIN'
+        | 'CREATION_PERMISSIONS'
+        | 'DECIMAL_FORMAT'
+        | 'DISABLE_MANUAL_MODE'
+        | 'EDIT_MEMBER_PROFILE'
+        | 'EXCLUDE_NON_BILLABLE_FROM_ESTIMATE'
+        | 'EXPENSES'
+        | 'FILE_IMPORT'
+        | 'TIMESHEET_IMPORT'
+        | 'USER_IMPORT'
+        | 'HIDE_PAGES'
+        | 'HISTORIC_RATES'
+        | 'INVOICING'
+        | 'INVOICE_EMAILS'
+        | 'INVOICE_REMINDERS'
+        | 'LABOR_COST'
+        | 'LOCATIONS'
+        | 'MANAGER_ROLE'
+        | 'MULTI_FACTOR_AUTHENTICATION'
+        | 'PROJECT_BUDGET'
+        | 'PROJECT_TEMPLATES'
+        | 'GRANT_PROJECT_MANAGER_ROLE'
+        | 'PRIVATE_PROJECT_ACCESS'
+        | 'DEFAULT_BILLABLE_PROJECT'
+        | 'QUICKBOOKS_INTEGRATION'
+        | 'RECURRING_ESTIMATES'
+        | 'RECURRING_INVOICES'
+        | 'REQUIRED_FIELDS'
+        | 'SCHEDULED_REPORTS'
+        | 'SCHEDULING'
+        | 'SCHEDULING_BILLABLE_AND_COST_AMOUNT'
+        | 'SCREENSHOTS'
+        | 'SSO'
+        | 'SUMMARY_ESTIMATE'
+        | 'TARGETS_AND_REMINDERS'
+        | 'TASK_RATES'
+        | 'TASK_COST_RATES'
+        | 'TASK_HOURLY_RATES'
+        | 'TIME_OFF'
+        | 'TOIL'
+        | 'UNLIMITED_REPORTS'
+        | 'USER_CUSTOM_FIELDS'
+        | 'WHO_CAN_CHANGE_TIMEENTRY_BILLABILITY'
+        | 'BREAKS'
+        | 'KIOSK_SESSION_DURATION'
+        | 'KIOSK_PIN_REQUIRED'
+        | 'WHO_CAN_SEE_ALL_TIME_ENTRIES'
+        | 'WHO_CAN_SEE_PROJECT_STATUS'
+        | 'WHO_CAN_SEE_PUBLIC_PROJECTS_ENTRIES'
+        | 'WHO_CAN_SEE_TEAMS_DASHBOARD'
+        | 'WORKSPACE_LOCK_TIMEENTRIES'
+        | 'WORKSPACE_TIME_AUDIT'
+        | 'WORKSPACE_TIME_ROUNDING'
+        | 'KIOSK'
+        | 'KIOSK_SIX_DIGIT_PIN'
+        | 'KIOSK_QR_CODE'
+        | 'KIOSK_PHOTO_CAPTURE'
+        | 'LIMITED_USERS'
+        | 'FORECASTING'
+        | 'TIME_TRACKING'
+        | 'ATTENDANCE_REPORT'
+        | 'WEEKLY_OVERTIME_CALCULATION_PERIOD'
+        | 'MONTHLY_OVERTIME_CALCULATION_PERIOD'
+        | 'WORKSPACE_TRANSFER'
+        | 'FAVORITE_ENTRIES'
+        | 'SPLIT_TIME_ENTRY'
+        | 'CLIENT_CURRENCY'
+        | 'SCHEDULING_FORECASTING'
+        | 'SCIM'
+        | 'UNLIMITED_USER_SEATS'
+        | 'BILLABLE_HOURS'
+        | 'PROJECT_ESTIMATE'
+        | 'CSV_EXPORT'
+        | 'XLSX_EXPORT'
+        | 'ONE_MONTH_RANGE_REPORTS'
+        | 'ONE_YEAR_RANGE_REPORTS'
+        | 'SHARED_REPORTS'
+        | 'TIME_ENTRY_ROUNDING';
+      /** @enum {string} */
       payloadType?:
         | 'PROJECT'
         | 'TIME_ENTRY'
+        | 'TIME_ENTRY_PLAKY_INTEGRATION'
         | 'CLIENT'
         | 'TAG'
         | 'TASK'
         | 'WEBHOOK'
         | 'WEBHOOK_LOG'
         | 'NO_PAYLOAD'
-        | 'WORKSPACE_PAYMENT_DETAILS'
         | 'DOMAIN_DETAILS'
         | 'WORKSPACE_DELETED_DETAILS'
         | 'USER'
@@ -7057,17 +22036,28 @@ export interface components {
         | 'ASSIGNMENT_WEBHOOK'
         | 'ASSIGNMENT'
         | 'TIME_ENTRY_WITH_CUSTOM_FIELD'
+        | 'TIME_ENTRY_BATCH_DELETED_IDS'
         | 'ADDITIONAL_WORKSPACE'
         | 'EXPENSE'
-        | 'WORKSPACE_TRANSFER_DETAILS';
+        | 'WORKSPACE_TRANSFER_DETAILS'
+        | 'PROJECT_STATUS_FAILED'
+        | 'INVITED_USERS'
+        | 'ADDED_LIMITED_USERS'
+        | 'RATE_UPDATED'
+        | 'JIRA_INSTALLED_PAYLOAD_WITH_JWT'
+        | 'JIRA_UNINSTALLED_PAYLOAD_WITH_JWT'
+        | 'JIRA_WORKLOG_PAYLOAD_WITH_JWT'
+        | 'JIRA_DATA_CENTER_INSTALLED_PAYLOAD_WITH_JWT'
+        | 'JIRA_DATA_CENTER_UNINSTALLED_PAYLOAD_WITH_JWT'
+        | 'JIRA_PLUGIN_CONFIG_SAVE_PAYLOAD_WITH_JWT'
+        | 'REMINDER_TO_START_TIMER'
+        | 'REMINDER_TO_STOP_TIMER';
       validSourceTypes?: (
         | 'PROJECT_ID'
         | 'USER_ID'
         | 'TAG_ID'
         | 'TASK_ID'
         | 'WORKSPACE_ID'
-        | 'USER_GROUP_ID'
-        | 'INVOICE_ID'
         | 'ASSIGNMENT_ID'
         | 'EXPENSE_ID'
       )[];
@@ -7081,6 +22071,7 @@ export interface components {
       | 'TIME_ENTRY_DELETED'
       | 'TIME_ENTRY_SPLIT'
       | 'NEW_TIME_ENTRY'
+      | 'TIME_ENTRY_RESTORED'
       | 'NEW_TAG'
       | 'USER_DELETED_FROM_WORKSPACE'
       | 'USER_JOINED_WORKSPACE'
@@ -7088,15 +22079,15 @@ export interface components {
       | 'USER_ACTIVATED_ON_WORKSPACE'
       | 'USER_EMAIL_CHANGED'
       | 'USER_UPDATED'
-      | 'TEST'
-      | 'RESEND'
       | 'NEW_INVOICE'
       | 'INVOICE_UPDATED'
       | 'NEW_APPROVAL_REQUEST'
       | 'APPROVAL_REQUEST_STATUS_UPDATED'
       | 'TIME_OFF_REQUESTED'
+      | 'TIME_OFF_REQUEST_UPDATED'
       | 'TIME_OFF_REQUEST_APPROVED'
       | 'TIME_OFF_REQUEST_REJECTED'
+      | 'TIME_OFF_REQUEST_STARTED'
       | 'TIME_OFF_REQUEST_WITHDRAWN'
       | 'BALANCE_UPDATED'
       | 'TAG_UPDATED'
@@ -7105,6 +22096,7 @@ export interface components {
       | 'CLIENT_UPDATED'
       | 'TASK_DELETED'
       | 'CLIENT_DELETED'
+      | 'EXPENSE_RESTORED'
       | 'ASSIGNMENT_CREATED'
       | 'ASSIGNMENT_DELETED'
       | 'ASSIGNMENT_PUBLISHED'
@@ -7112,28 +22104,41 @@ export interface components {
       | 'EXPENSE_CREATED'
       | 'EXPENSE_DELETED'
       | 'EXPENSE_UPDATED'
+      | 'PROJECT_UPDATED'
+      | 'PROJECT_DELETED'
+      | 'USER_GROUP_CREATED'
+      | 'USER_GROUP_UPDATED'
+      | 'USER_GROUP_DELETED'
+      | 'USERS_INVITED_TO_WORKSPACE'
+      | 'LIMITED_USERS_ADDED_TO_WORKSPACE'
+      | 'COST_RATE_UPDATED'
+      | 'BILLABLE_RATE_UPDATED'
     );
     WebhookLogDtoV1: {
       /**
        * @description Represents log identifier across the system.
+       * @default
        * @example 65e5b854fe0dfa24f1528ef0
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents request body.
+       * @default
        * @example {"id":"65df50f5d2dd8f23a685374e","name":"Webhook"}
        */
-      requestBody?: string;
+      requestBody: string;
       /**
        * @description Represents date and time of response.
+       * @default
        * @example 2024-03-04T12:02:28.125+00:00
        */
-      respondedAt?: string;
+      respondedAt: string;
       /**
        * @description Represents response body.
+       * @default
        * @example {"id":"h73210f5d2dd8f23685374e","response":"Webhook response"}
        */
-      responseBody?: string;
+      responseBody: string;
       /**
        * Format: int32
        * @description Represents response status code.
@@ -7141,10 +22146,17 @@ export interface components {
        */
       statusCode?: number;
       /**
+       * @description Represents webhook event status identifier across the system.
+       * @default
+       * @example 6818c52b391aca499bf8dafc
+       */
+      webhookEventStatusId: string;
+      /**
        * @description Represents webhook identifier across the system.
+       * @default
        * @example 65df5508d2dd8f23a68537af
        */
-      webhookId?: string;
+      webhookId: string;
     };
     WebhookLogSearchRequestV1: {
       /**
@@ -7153,13 +22165,17 @@ export interface components {
        * @example 2023-02-01T13:00:46Z
        */
       from?: string;
-      /** @description If set to true, logs will be sorted with most recent first. */
-      sortByNewest?: boolean;
+      /**
+       * @description If set to true, logs will be sorted with most recent first.
+       * @default false
+       */
+      sortByNewest: boolean | null;
       /**
        * @description Filters logs by status.
+       * @default
        * @enum {string}
        */
-      status?: 'ALL' | 'SUCCEEDED' | 'FAILED';
+      status: 'ALL' | 'SUCCEEDED' | 'FAILED';
       /**
        * Format: date-time
        * @description Represents date and time in yyyy-MM-ddThh:mm:ssZ format. If provided, results will include logs which occurred before this value.
@@ -7168,8 +22184,11 @@ export interface components {
       to?: string;
     };
     WebhooksDtoV1: {
-      /** @description Represents a list of webhook objects for the workspace. */
-      webhooks?: components['schemas']['WebhookDtoV1'][];
+      /**
+       * @description Represents a list of webhook objects for the workspace.
+       * @default null
+       */
+      webhooks: components['schemas']['WebhookDtoV1'][];
       /**
        * Format: int32
        * @description Represents number of webhooks for the workspace.
@@ -7178,40 +22197,49 @@ export interface components {
       workspaceWebhookCount?: number;
     };
     WorkspaceDtoV1: {
+      /**
+       * @description Represents the Cake organization identifier across the system.
+       * @default
+       * @example 67d471fb56aa9668b7bfa295
+       */
+      cakeOrganizationId: string;
       costRate?: components['schemas']['RateDtoV1'];
-      /** @description Represents currency with default info object. */
-      currencies?: components['schemas']['CurrencyWithDefaultInfoDtoV1'][];
-      featureSubscriptionType?: components['schemas']['FeatureSubscriptionType'];
+      /**
+       * @description Represents currency with default info object.
+       * @default null
+       */
+      currencies: components['schemas']['CurrencyWithDefaultInfoDtoV1'][];
+      featureSubscriptionType?: components['schemas']['FeaturePlan'];
       features?: components['schemas']['Feature'];
       hourlyRate?: components['schemas']['HourlyRateDtoV1'];
       /**
        * @description Represents workspace identifier across the system.
+       * @default
        * @example 64a687e29ae1f428e7ebe303
        */
-      id?: string;
+      id: string;
       /**
        * @description Represents an image url.
+       * @default
        * @example https://www.url.com/imageurl-1234567890.jpg
        */
-      imageUrl?: string;
-      /** @description Represents a list of membership objects. */
-      memberships?: components['schemas']['MembershipDtoV1'][];
+      imageUrl: string;
+      /**
+       * @description Represents a list of membership objects.
+       * @default null
+       */
+      memberships: components['schemas']['MembershipDtoV1'][];
       /**
        * @description Represents workspace name.
-       * @example Cool Company
-       */
-      name?: string;
-      subdomain?: components['schemas']['WorkspaceSubdomainDtoV1'];
-      workspaceSettings?: components['schemas']['WorkspaceSettingsDtoV1'];
-    };
-    WorkspaceRequest: {
-      /**
-       * @description Represents a workspace name.
+       * @default
        * @example Cool Company
        */
       name: string;
+      subdomain?: components['schemas']['WorkspaceSubdomainDtoV1'];
+      workspaceSettings?: components['schemas']['WorkspaceSettingsDtoV1'];
     };
-    /** @description Workspace settings also include Time Duration Format settings.
+    /**
+     * @description Workspace settings also include Time Duration Format settings.
      *
      *     Setting Time Duration Format by changing the boolean fields
      *     decimalFormat and trackTimeDownToSecond is now deprecated.
@@ -7225,889 +22253,368 @@ export interface components {
      *         2. Compact (h:mm) -> decimalFormat = false, trackTimeDownToSecond = false,
      *
      *         3. Decimal (h:hh) -> decimalFormat = true, trackTimeDownToSecond = true
-     *
-     *      */
+     * @default null
+     */
     WorkspaceSettingsDtoV1: {
       /**
+       * @description Indicates whether billable hours is active.
+       * @default false
+       */
+      activeBillableHours: boolean;
+      /**
        * @description Represents a unique list of protected page enums.
+       * @default
        * @example ["PROJECT","TEAM","REPORTS"]
        * @enum {string}
        */
-      adminOnlyPages?: 'PROJECT' | 'TEAM' | 'REPORTS';
+      adminOnlyPages: 'PROJECT' | 'TEAM' | 'REPORTS';
+      approvalSettings?: components['schemas']['TimeApprovalSettingsDtoV1'];
+      auditLogSettings?: components['schemas']['AuditLogSettingsDtoV1'];
       automaticLock?: components['schemas']['AutomaticLockDtoV1'];
-      /** @description Indicates whether timesheets are visible or not. */
-      canSeeTimeSheet?: boolean;
-      /** @description Indicates whether time trackers are visible or not. */
-      canSeeTracker?: boolean;
+      breakSettings?: components['schemas']['BreakSettingsDtoV1'];
+      /**
+       * @description Indicates whether manager can edit user's time.
+       * @default false
+       */
+      canManagerEditUsersTime: boolean;
+      /**
+       * @description Indicates whether manager can launch kiosk.
+       * @default false
+       */
+      canManagerLaunchKiosk: boolean;
+      /**
+       * @description Indicates whether timesheets are visible or not.
+       * @default false
+       */
+      canSeeTimeSheet: boolean;
+      /**
+       * @description Indicates whether time trackers are visible or not.
+       * @default false
+       */
+      canSeeTracker: boolean;
+      /**
+       * @description Represents the company address.
+       * @default
+       */
+      companyAddress: string;
       /**
        * @description Represents a clockify currency format enum.
+       * @default
        * @example CURRENCY_SPACE_VALUE
        * @enum {string}
        */
-      currencyFormat?:
+      currencyFormat:
         | 'CURRENCY_SPACE_VALUE'
         | 'VALUE_SPACE_CURRENCY'
         | 'CURRENCY_VALUE'
         | 'VALUE_CURRENCY';
-      /** @description Indicates whether projects are billable by default. */
-      defaultBillableProjects?: boolean;
+      customLabels?: components['schemas']['CustomLabelsDtoV1'];
+      /**
+       * @deprecated
+       * @description Set decimalFormat alongside trackTimeDownToSecond to manage Time Duration Format as explained in class description
+       * @default false
+       */
+      decimalFormat: boolean;
+      /**
+       * @description Indicates whether projects are billable by default.
+       * @default false
+       */
+      defaultBillableProjects: boolean;
       /**
        * @description Represents a clockify duration format enum. Used to set Duration format instead of setting decimalFormat and trackTimeDownToSecond.
+       * @default
        * @example FULL
        * @enum {string}
        */
-      durationFormat?: 'FULL' | 'COMPACT' | 'DECIMAL';
-      /** @description Indicates whether description are forced or not. */
-      forceDescription?: boolean;
-      /** @description Indicates whether projects are forced or not. */
-      forceProjects?: boolean;
-      /** @description Indicates whether tags are forced or not. */
-      forceTags?: boolean;
-      /** @description Indicates whether tasks are forced or not. */
-      forceTasks?: boolean;
+      durationFormat: 'FULL' | 'COMPACT' | 'DECIMAL';
+      entityCreationPermissions?: components['schemas']['EntityCreationPermissionsDtoV1'];
+      expenseApprovalSettings?: components['schemas']['ExpenseApprovalSettingsDtoV1'];
+      /**
+       * @description Indicates whether expenses is enabled.
+       * @default false
+       */
+      expensesEnabled: boolean;
+      /**
+       * @description Indicates whether favorite entries is enabled.
+       * @default false
+       */
+      favoriteEntriesEnabled: boolean;
+      /**
+       * @description Indicates whether description are forced or not.
+       * @default false
+       */
+      forceDescription: boolean;
+      /**
+       * @description Indicates whether projects are forced or not.
+       * @default false
+       */
+      forceProjects: boolean;
+      /**
+       * @description Indicates whether tags are forced or not.
+       * @default false
+       */
+      forceTags: boolean;
+      /**
+       * @description Indicates whether tasks are forced or not.
+       * @default false
+       */
+      forceTasks: boolean;
+      /**
+       * @description Indicates whether high resolution screenshots is enabled.
+       * @default false
+       */
+      highResolutionScreenshots: boolean;
+      /**
+       * @description Indicates whether invoicing is enabled.
+       * @default false
+       */
+      invoicingEnabled: boolean;
+      /**
+       * @description Indicates whether cost rate is active.
+       * @default false
+       */
+      isCostRateActive: boolean;
       isProjectPublicByDefault?: boolean;
-      /** @example 2024-02-25T23:00:00Z */
-      lockTimeEntries?: string;
-      /** @example Europe/Belgrade */
-      lockTimeZone?: string;
-      /** @description Indicates whether two-factor authentication is enabled or not. */
-      multiFactorEnabled?: boolean;
+      /**
+       * @description Represents a kiosk authentication type enum.
+       * @default
+       * @enum {string}
+       */
+      kioskAuthType: 'PIN_4_DIGITS' | 'PIN_6_DIGITS' | 'QR_CODE';
+      /**
+       * @description Indicates whether auto login in kiosk is enabled.
+       * @default false
+       */
+      kioskAutologinEnabled: boolean;
+      /**
+       * @description Indicates whether kiosk is enabled.
+       * @default false
+       */
+      kioskEnabled: boolean;
+      /**
+       * @description Indicates whether photo capture in kiosk is enabled.
+       * @default false
+       */
+      kioskPhotoCaptureEnabled: boolean;
+      /**
+       * @description Indicates whether projects and tasks in kiosk is enabled.
+       * @default false
+       */
+      kioskProjectsAndTasksEnabled: boolean;
+      /**
+       * @description Indicates whether locations is enabled.
+       * @default false
+       */
+      locationsEnabled: boolean;
+      /**
+       * @default
+       * @example 2024-02-25T23:00:00Z
+       */
+      lockTimeEntries: string;
+      /**
+       * @default
+       * @example Europe/Belgrade
+       */
+      lockTimeZone: string;
+      /**
+       * @description Indicates whether two-factor authentication is enabled or not.
+       * @default false
+       */
+      multiFactorEnabled: boolean;
       /**
        * @description Represents a clockify number format enum.
+       * @default
        * @example COMMA_PERIOD
        * @enum {string}
        */
-      numberFormat?:
+      numberFormat:
         | 'COMMA_PERIOD'
         | 'PERIOD_COMMA'
         | 'QUOTATION_MARK_PERIOD'
         | 'SPACE_COMMA';
-      /** @description Indicates whether only admins can create projects. */
-      onlyAdminsCreateProject?: boolean;
-      /** @description Indicates whether only admins can create tags. */
-      onlyAdminsCreateTag?: boolean;
-      /** @description Indicates whether only admins can create task. */
-      onlyAdminsCreateTask?: boolean;
-      /** @description Indicates whether only admins can see all time entries. */
-      onlyAdminsSeeAllTimeEntries?: boolean;
-      /** @description Indicates whether only admins can see billable rates. */
-      onlyAdminsSeeBillableRates?: boolean;
-      /** @description Indicates whether only admins can see dashboard. */
-      onlyAdminsSeeDashboard?: boolean;
-      /** @description Indicates whether only admins can see public project entries. */
-      onlyAdminsSeePublicProjectsEntries?: boolean;
-      /** @description Indicates whether project favorites are allowed. */
-      projectFavorites?: boolean;
+      /**
+       * @description Indicates whether only admins can change billable status.
+       * @default false
+       */
+      onlyAdminsCanChangeBillableStatus: boolean;
+      /**
+       * @description Indicates whether only admins can create projects.
+       * @default false
+       */
+      onlyAdminsCreateProject: boolean;
+      /**
+       * @description Indicates whether only admins can create tags.
+       * @default false
+       */
+      onlyAdminsCreateTag: boolean;
+      /**
+       * @description Indicates whether only admins can create task.
+       * @default false
+       */
+      onlyAdminsCreateTask: boolean;
+      /**
+       * @description Indicates whether only admins can see all time entries.
+       * @default false
+       */
+      onlyAdminsSeeAllTimeEntries: boolean;
+      /**
+       * @description Indicates whether only admins can see billable rates.
+       * @default false
+       */
+      onlyAdminsSeeBillableRates: boolean;
+      /**
+       * @description Indicates whether only admins can see dashboard.
+       * @default false
+       */
+      onlyAdminsSeeDashboard: boolean;
+      /**
+       * @description Indicates whether only admins can see project status.
+       * @default false
+       */
+      onlyAdminsSeeProjectStatus: boolean;
+      /**
+       * @description Indicates whether only admins can see public project entries.
+       * @default false
+       */
+      onlyAdminsSeePublicProjectsEntries: boolean;
+      /**
+       * @description Represents the overtime calculation period.
+       * @default
+       * @enum {string}
+       */
+      overtimeCalculationPeriod: 'DAILY' | 'WEEKLY' | 'MONTHLY';
+      /**
+       * @description Indicates whether project favorites are allowed.
+       * @default false
+       */
+      projectFavorites: boolean;
       /**
        * @description Represents a project grouping label.
+       * @default
        * @example Project Label
        */
-      projectGroupingLabel?: string;
-      /** @description Indicates whether project picker special filter is enabled. */
-      projectPickerSpecialFilter?: boolean;
+      projectGroupingLabel: string;
+      /**
+       * @description Represents a project label.
+       * @default
+       */
+      projectLabel: string;
+      /**
+       * @description Indicates whether project picker special filter is enabled.
+       * @default false
+       */
+      projectPickerSpecialFilter: boolean;
       round?: components['schemas']['RoundDto'];
-      /** @description Indicates whether time rounding is enabled in reports. */
-      timeRoundingInReports?: boolean;
+      /**
+       * @description Indicates whether scheduling is enabled.
+       * @default false
+       */
+      schedulingEnabled: boolean;
+      schedulingSettings?: components['schemas']['SchedulingSettingsDtoV1'];
+      /**
+       * @description Indicates whether screenshots is enabled.
+       * @default false
+       */
+      screenshotsEnabled: boolean;
+      /**
+       * @description Indicates whether task billable is enabled.
+       * @default false
+       */
+      taskBillableEnabled: boolean;
+      /**
+       * @description Represents a task label.
+       * @default
+       */
+      taskLabel: string;
+      /**
+       * @description Indicates whether task rate is enabled.
+       * @default false
+       */
+      taskRateEnabled: boolean;
+      /**
+       * @deprecated
+       * @description Indicates whether time approval is enabled.
+       * @default false
+       */
+      timeApprovalEnabled: boolean;
+      timeOff?: components['schemas']['TimeOffDtoV1'];
+      /**
+       * @description Indicates whether time rounding is enabled in reports.
+       * @default false
+       */
+      timeRoundingInReports: boolean;
       /**
        * @description Represents a time tracking mode enum.
+       * @default
        * @example DEFAULT
        * @enum {string}
        */
-      timeTrackingMode?: 'DEFAULT' | 'STOPWATCH_ONLY';
+      timeTrackingMode: 'DEFAULT' | 'STOPWATCH_ONLY';
+      /**
+       * @description Represents the time view mode.
+       * @default
+       * @enum {string}
+       */
+      timeViewMode: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
       /**
        * @deprecated
        * @description Indicates whether time tracking is seconds-accurate. This is now deprecated and durationFormat can now be used to manage Time Duration Format.
+       * @default false
        */
-      trackTimeDownToSecond?: boolean;
+      trackTimeDownToSecond: boolean;
+      /**
+       * @description Represents a day of the week.
+       * @default
+       * @enum {string}
+       */
+      weekStart:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      /**
+       * @description Indicates whether whitelisted for aggregate view.
+       * @default false
+       */
+      whitelistedForAggregateView: boolean;
+      /**
+       * @description ISO 8601 duration format
+       * @default
+       */
+      workCapacity: string;
+      /**
+       * @description Represents a list of working days.
+       * @default null
+       */
+      workingDays: (
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY'
+      )[];
     };
-    /** @description Represents the workspace subdomain */
+    /**
+     * @description Represents the workspace subdomain
+     * @default null
+     */
     WorkspaceSubdomainDtoV1: {
-      /** @description Indicates whether subdomain is enabled on workspace */
-      enabled?: boolean;
+      /**
+       * @description Indicates whether subdomain is enabled on workspace
+       * @default false
+       */
+      enabled: boolean;
       /**
        * @description Represents subdomain name
+       * @default
        * @example coolcompany
        */
-      name?: string;
-    };
-    /** @description Provide approval settings. */
-    Approve: {
-      /**
-       * @description Indicates whether it requires approval
-       * @example true
-       */
-      requiresApproval?: boolean;
-      /**
-       * @description Indicates whether it requires specific members
-       * @example false
-       */
-      specificMembers?: boolean;
-      /**
-       * @description Indicates whether it requires team manager's approval
-       * @example false
-       */
-      teamManagers?: boolean;
-      /**
-       * @description Represents set of user's identifier across the system
-       * @example [
-       *       "6579d126c2fe3b25f20ea001",
-       *       "6579d126c2fe3b25f20ea002"
-       *     ]
-       */
-      userIds?: string[];
-    };
-    /** @description Represents automatic approval settings. */
-    AutomaticAccrual: {
-      /**
-       * Format: double
-       * @description Represents automatic accrual's amount
-       * @example 20
-       */
-      amount?: number;
-      /**
-       * @description Represents automatic accrual's period
-       * @example YEAR
-       * @enum {string}
-       */
-      period?: 'MONTH' | 'YEAR';
-      /**
-       * @description Represents automatic accrual's time unit
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-    };
-    /** @description Provide automatic accrual settings. */
-    AutomaticAccrualRequest: {
-      /**
-       * Format: double
-       * @description Represents amount of automatic accrual.
-       * @example 2
-       */
-      amount: number;
-      /**
-       * @description Represents automatic accrual period.
-       * @example MONTH
-       * @enum {string}
-       */
-      period?: 'MONTH' | 'YEAR';
-      /**
-       * @description Represents automatic accrual time unit.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-    };
-    /** @description Represents automatic time entry creation settings. */
-    AutomaticTimeEntryCreation: {
-      defaultEntities?: components['schemas']['DefaultEntities'];
-      enabled?: boolean;
-    };
-    /** @description Represent the list of balances. */
-    BalanceDtoV1: {
-      /**
-       * Format: double
-       * @description Represents the balance amount of the time unit
-       * @example 20
-       */
-      balance?: number;
-      /**
-       * @description Represent balance identifier across the system.
-       * @example 5b715448b079875110792222
-       */
-      id?: string;
-      /**
-       * Format: double
-       * @description Represent negative balance amount.
-       * @example 2
-       */
-      negativeBalanceAmount?: number;
-      /**
-       * @description Indicates whether the negative balance limit is allowed.
-       * @example true
-       */
-      negativeBalanceLimit?: boolean;
-      /**
-       * @description Indicates whether the policy is archived.
-       * @example false
-       */
-      policyArchived?: boolean;
-      /**
-       * @description Represent policy identifier across the system.
-       * @example 5b715448b079875110793333
-       */
-      policyId?: string;
-      /**
-       * @description Represent policy name.
-       * @example Days
-       */
-      policyName?: string;
-      /**
-       * @description Represent policy time unit.
-       * @example DAYS
-       * @enum {string}
-       */
-      policyTimeUnit?: 'DAYS' | 'HOURS';
-      /**
-       * Format: double
-       * @description Represents the total amount
-       * @example 18
-       */
-      total?: number;
-      /**
-       * Format: double
-       * @description Represents the balance used amount
-       * @example 2
-       */
-      used?: number;
-      /**
-       * @description Represent user identifier across the system.
-       * @example 5b715448b079875110791234
-       */
-      userId?: string;
-      /**
-       * @description Represent user's username.
-       * @example nicholas
-       */
-      userName?: string;
-      /**
-       * @description Represent workspace identifier across the system.
-       * @example 5b715448b079875110791111
-       */
-      workspaceId?: string;
-    };
-    BalancesWithCountDtoV1: {
-      balances?: components['schemas']['BalanceDtoV1'][];
-      /**
-       * Format: int32
-       * @description Represents the count of balances.
-       * @example 2
-       */
-      count?: number;
-    };
-    ChangeBalanceRequestV1: {
-      /**
-       * @description Represents note attached to updating balance.
-       * @example Bonus days added.
-       */
-      note?: string;
-      /**
-       * @description Represents list of users' identifiers whose balance is to be updated.
-       * @example [
-       *       "5b715448b079875110792222",
-       *       "5b715448b079875110791111"
-       *     ]
-       */
-      userIds: string[];
-      /**
-       * Format: double
-       * @description Represents new balance value.
-       * @example 22
-       */
-      value: number;
-    };
-    ChangePolicyStatusRequest: {
-      /**
-       * @description Provide the status you would like to use for changing the policy.
-       * @example ACTIVE
-       * @enum {string}
-       */
-      status: 'ACTIVE' | 'ARCHIVED' | 'ALL';
-    };
-    CreatePolicyRequestV1: {
-      /**
-       * @description Indicates whether policy allows half days.
-       * @example false
-       */
-      allowHalfDay?: boolean;
-      /**
-       * @description Indicates whether policy allows negative balances.
-       * @example true
-       */
-      allowNegativeBalance?: boolean;
-      approve: components['schemas']['Approve'];
-      /**
-       * @description Indicates whether policy is archived.
-       * @example true
-       */
-      archived?: boolean;
-      automaticAccrual?: components['schemas']['AutomaticAccrualRequest'];
-      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
-      /**
-       * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
-       * @example #8BC34A
-       */
-      color?: string;
-      /**
-       * @description Indicates whether the policy is to be applied to future new users.
-       * @example false
-       */
-      everyoneIncludingNew?: boolean;
-      /**
-       * @description Represents name of new policy.
-       * @example Mental health days
-       */
       name: string;
-      negativeBalance?: components['schemas']['NegativeBalanceRequest'];
-      /**
-       * @description Indicates time unit of the policy.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-      userGroups?: components['schemas']['PTOUserGroupIdsSchema'];
-      users?: components['schemas']['PTOUserIdsSchema'];
-    };
-    CreateTimeOffRequestV1Request: {
-      /**
-       * @description Provide the note you would like to use for creating the time off request.
-       * @example Create Time Off Note
-       */
-      note?: string;
-      timeOffPeriod: components['schemas']['TimeOffRequestPeriodV1Request'];
-    };
-    DefaultEntities: {
-      projectId?: string;
-      taskId?: string;
-    };
-    GetTimeOffRequestsV1Request: {
-      /**
-       * Format: date-time
-       * @description Return time off requests created before the specified time in requester's time zone. Provide end in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T23:55:06.281873Z
-       */
-      end?: string;
-      /**
-       * Format: int32
-       * @description Page number.
-       * @default 1
-       * @example 1
-       */
-      page: number;
-      /**
-       * Format: int32
-       * @description Page size.
-       * @default 50
-       * @example 50
-       */
-      pageSize: number;
-      /**
-       * Format: date-time
-       * @description Return time off requests created after the specified time in requester's time zone. Provide start in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T08:00:06.281873Z
-       */
-      start?: string;
-      /**
-       * @description Filters time off requests by status.
-       * @example ["APPROVED","PENDING"]
-       * @enum {string}
-       */
-      statuses?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'ALL';
-      /**
-       * @description Provide the user group ids of time off requests.
-       * @example [
-       *       "5b715612b079875110791342",
-       *       "5b715612b079875110791324",
-       *       "5b715612b079875110793142"
-       *     ]
-       */
-      userGroups?: string[];
-      /**
-       * @description Provide the user ids of time off requests.If empty will return time off requests of all users (with a maximum of 5000 users).
-       * @example [
-       *       "5b715612b079875110791432",
-       *       "b715612b079875110791234"
-       *     ]
-       */
-      users?: string[];
-    };
-    /** @description Represents the data about negative balance including amount, time unit and period. */
-    NegativeBalance: {
-      /** Format: double */
-      amount?: number;
-      /** @enum {string} */
-      period?: 'MONTH' | 'YEAR';
-      /** @enum {string} */
-      timeUnit?: 'DAYS' | 'HOURS';
-    };
-    /** @description Provide the negative balance data you would like to use for updating the policy. */
-    NegativeBalanceRequest: {
-      /**
-       * Format: double
-       * @description Represents negative balance amount.
-       * @example 2
-       */
-      amount: number;
-      amountValidForTimeUnit?: boolean;
-      /**
-       * @description Represents negative balance period.
-       * @example MONTH
-       * @enum {string}
-       */
-      period?: 'MONTH' | 'YEAR';
-      /**
-       * @description Represents negative balance time unit.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-    };
-    /** @description Provide list with user group ids and corresponding status. */
-    PTOUserGroupIdsSchema: {
-      /**
-       * @example CONTAINS
-       * @enum {string}
-       */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN';
-      /**
-       * @description Represents ids upon which filtering is performed.
-       * @example [
-       *       "5b715612b079875110791111",
-       *       "5b715612b079875110791222"
-       *     ]
-       */
-      ids?: string[];
-      membershipStatuses?: number[];
-      /**
-       * @description Represents user status.
-       * @example ALL
-       * @enum {string}
-       */
-      status?: 'ALL' | 'ACTIVE' | 'INACTIVE';
-    };
-    /** @description Provide list with user ids and corresponding status. */
-    PTOUserIdsSchema: {
-      /**
-       * @example CONTAINS
-       * @enum {string}
-       */
-      contains?: 'CONTAINS' | 'DOES_NOT_CONTAIN';
-      /**
-       * @description Represents ids upon which filtering is performed.
-       * @example [
-       *       "5b715612b079875110791111",
-       *       "5b715612b079875110791222"
-       *     ]
-       */
-      ids?: string[];
-      membershipStatuses?: number[];
-      /**
-       * @description Represents user status.
-       * @example ALL
-       * @enum {string}
-       */
-      status?: 'ALL' | 'ACTIVE' | 'INACTIVE';
-    };
-    /** @description Indicates half day hours period of time off. */
-    Period: {
-      /**
-       * Format: date-time
-       * @description Provide end in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T21:59:59.999Z
-       */
-      end?: string;
-      /**
-       * Format: date-time
-       * @description Provide start in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-25T22:00:00Z
-       */
-      start?: string;
-    };
-    /** @description Represents period of time off request including start and end date. */
-    PeriodV1Request: {
-      /**
-       * Format: int32
-       * @description Provide number of days.
-       * @example 3
-       */
-      days?: number;
-      /**
-       * @description Provide end date in YYYY-MM-DD format.
-       * @example 2021-12-25
-       */
-      end?: string;
-      /**
-       * @description Provide start date in YYYY-MM-DD format.
-       * @example 2021-12-23
-       */
-      start?: string;
-    };
-    PolicyDtoV1: {
-      /**
-       * @description Indicates whether the half day is allowed.
-       * @example false
-       */
-      allowHalfDay?: boolean;
-      /**
-       * @description Indicates whether the negative balance is allowed.
-       * @example true
-       */
-      allowNegativeBalance?: boolean;
-      approve?: components['schemas']['Approve'];
-      /**
-       * @description Indicates whether the policy is archived.
-       * @example true
-       */
-      archived?: boolean;
-      automaticAccrual?: components['schemas']['AutomaticAccrual'];
-      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreation'];
-      /**
-       * @description Indicates whether the policy is applied to future new users.
-       * @example false
-       */
-      everyoneIncludingNew?: boolean;
-      /**
-       * @description Represents policy identifier across the system.
-       * @example 5b715612b079875110791111
-       */
-      id?: string;
-      /**
-       * @description Represents the name of the policy.
-       * @example Days
-       */
-      name?: string;
-      negativeBalance?: components['schemas']['NegativeBalance'];
-      /** @description Represents project identifier across the system. */
-      projectId?: string;
-      /**
-       * @description Represents the time unit of the policy.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-      /**
-       * @description Represents user groups' identifiers across the system. Indicates which user groups are included in the policy.
-       * @example [
-       *       "5b715612b079875110791342",
-       *       "5b715612b079875110791324",
-       *       "5b715612b079875110793142"
-       *     ]
-       */
-      userGroupIds?: string[];
-      /**
-       * @description Represents users' identifiers across the system. Indicates which users are included in the policy.
-       * @example [
-       *       "5b715612b079875110791432",
-       *       "5b715612b079875110791234"
-       *     ]
-       */
-      userIds?: string[];
-      /**
-       * @description Represents workspace identifier across the system.
-       * @example 5b715612b079875110792222
-       */
-      workspaceId?: string;
-    };
-    StatusTimeOffRequestRequestV1: {
-      /**
-       * @description Provide the note you would like to use for changing the time off request.
-       * @example Time Off Request Note
-       */
-      note?: string;
-      /**
-       * @description Provide the status you would like to use for changing the time off request.
-       * @example APPROVED
-       * @enum {string}
-       */
-      status?: 'APPROVED' | 'REJECTED';
-    };
-    TimeOffRequestDtoV1: {
-      /**
-       * Format: double
-       * @description Represents the balance difference
-       * @example 1
-       */
-      balanceDiff?: number;
-      /**
-       * Format: date-time
-       * @description Represents the date when time off request is created. Date is in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T08:32:01.640708Z
-       */
-      createdAt?: string;
-      /**
-       * @description Represents time off requester identifier across the system.
-       * @example 5b715612b079875110791111
-       */
-      id?: string;
-      /**
-       * @description Represents the note of the time off request.
-       * @example Time Off Request Note
-       */
-      note?: string;
-      /**
-       * @description Represents policy identifier across the system.
-       * @example 5b715612b079875110792333
-       */
-      policyId?: string;
-      status?: components['schemas']['TimeOffRequestStatus'];
-      timeOffPeriod?: components['schemas']['TimeOffRequestPeriod'];
-      /**
-       * @description Represents user identifier across the system.
-       * @example 5b715612b079875110794444
-       */
-      userId?: string;
-      /**
-       * @description Represents workspace identifier across the system.
-       * @example 5b715612b079875110792222
-       */
-      workspaceId?: string;
-    };
-    TimeOffRequestFullDtoNewV1: {
-      /**
-       * Format: double
-       * @description Represents the time off balance.
-       * @example 1
-       */
-      balance?: number;
-      /**
-       * Format: double
-       * @description Represents the balance difference
-       * @example 1
-       */
-      balanceDiff?: number;
-      /**
-       * Format: date-time
-       * @description Represents the date when time off request is created. It is in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T08:32:01.640708Z
-       */
-      createdAt?: string;
-      /**
-       * @description Represents time off requester identifier across the system.
-       * @example 5b715612b079875110791111
-       */
-      id?: string;
-      /**
-       * @description Represents the note of the time off request.
-       * @example Time Off Request Note
-       */
-      note?: string;
-      /**
-       * @description Represents policy identifier across the system.
-       * @example 5b715612b079875110792333
-       */
-      policyId?: string;
-      /**
-       * @description Represents the policy name of the time off request.
-       * @example Days
-       */
-      policyName?: string;
-      /**
-       * @description Represents requester user's id.
-       * @example 5b715612b0798751107925555
-       */
-      requesterUserId?: string;
-      /**
-       * @description Represents requester user's username.
-       * @example John
-       */
-      requesterUserName?: string;
-      status?: components['schemas']['TimeOffRequestStatus'];
-      timeOffPeriod?: components['schemas']['TimeOffRequestPeriod'];
-      /**
-       * @description Represents the policy name of the time off request.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-      /**
-       * @description Represents user identifier across the system.
-       * @example 5b715612b079875110794444
-       */
-      userId?: string;
-      /**
-       * @description Represents user's username.
-       * @example Nicholas
-       */
-      userName?: string;
-      /**
-       * @description Represents workspace identifier across the system.
-       * @example 5b715612b079875110792222
-       */
-      workspaceId?: string;
-    };
-    /** @description Represents the array of time off requests. */
-    TimeOffRequestFullDtoV1: {
-      /**
-       * Format: double
-       * @description Represents the time off balance.
-       * @example 10
-       */
-      balance?: number;
-      /**
-       * Format: double
-       * @description Represents the balance difference.
-       * @example 1
-       */
-      balanceDiff?: number;
-      /**
-       * Format: date-time
-       * @description Represents the date when time off request is created. It is in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T08:32:01.640708Z
-       */
-      createdAt?: string;
-      /**
-       * @description Represents time off requester identifier across the system.
-       * @example 5b715612b079875110791111
-       */
-      id?: string;
-      /**
-       * @description Represents the note of the time off request.
-       * @example Time Off Request Note
-       */
-      note?: string;
-      /**
-       * @description Represents policy identifier across the system.
-       * @example 5b715612b079875110792333
-       */
-      policyId?: string;
-      /**
-       * @description Represents the policy name of the time off request.
-       * @example Days
-       */
-      policyName?: string;
-      /**
-       * @description Represents requester user's id.
-       * @example 5b715612b0798751107925555
-       */
-      requesterUserId?: string;
-      /**
-       * @description Represents requester user's username.
-       * @example John
-       */
-      requesterUserName?: string;
-      status?: components['schemas']['TimeOffRequestStatus'];
-      timeOffPeriod?: components['schemas']['TimeOffRequestPeriod'];
-      /**
-       * @description Represents the time unit of the time off request.
-       * @example DAYS
-       * @enum {string}
-       */
-      timeUnit?: 'DAYS' | 'HOURS';
-      /**
-       * @description Represents user's email
-       * @example nicholas@clockify.com
-       */
-      userEmail?: string;
-      /**
-       * @description Represents user identifier across the system.
-       * @example 5b715612b079875110794444
-       */
-      userId?: string;
-      /**
-       * @description Represents user's username.
-       * @example Nicholas
-       */
-      userName?: string;
-      /**
-       * @description Represents user's time zone
-       * @example Europe/Budapest
-       */
-      userTimeZone?: string;
-      /**
-       * @description Represents workspace identifier across the system.
-       * @example 5b715612b079875110792222
-       */
-      workspaceId?: string;
-    };
-    /** @description Represents the period the time off request. */
-    TimeOffRequestPeriod: {
-      halfDay?: boolean;
-      halfDayHours?: components['schemas']['Period'];
-      /** @description Indicates half day period of time off. */
-      halfDayPeriod?: string;
-      period?: components['schemas']['Period'];
-    };
-    /** @description Provide the period you would like to use for creating the time off request. */
-    TimeOffRequestPeriodV1Request: {
-      /**
-       * @description Represents the half day period.
-       * @example NOT_DEFINED
-       * @enum {string}
-       */
-      halfDayPeriod?: 'FIRST_HALF' | 'SECOND_HALF' | 'NOT_DEFINED';
-      /**
-       * @description Indicates whether time off is half day.
-       * @example false
-       */
-      isHalfDay?: boolean;
-      period: components['schemas']['PeriodV1Request'];
-    };
-    /** @description Represents the status the time off request. */
-    TimeOffRequestStatus: {
-      /**
-       * Format: date-time
-       * @description Provide in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2022-08-26T08:32:06.281873Z
-       */
-      changedAt?: string;
-      /**
-       * @description Represents user identifier across the system.
-       * @example 5b715612b079875110799999
-       */
-      changedByUserId?: string;
-      /**
-       * @description Represents username of user who changed time off request status.
-       * @example Sara
-       */
-      changedByUserName?: string;
-      /**
-       * @description Represents time off request status note.
-       * @example Time Off Request Status Note
-       */
-      note?: string;
-      /**
-       * @description Represents time off request status type.
-       * @example APPROVED
-       * @enum {string}
-       */
-      statusType?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'ALL';
-    };
-    TimeOffRequestsWithCountDtoV1: {
-      /**
-       * Format: int32
-       * @description Represents the count of time off requests.
-       * @example 1
-       */
-      count?: number;
-      requests?: components['schemas']['TimeOffRequestFullDtoV1'][];
-    };
-    UpdatePolicyRequestV1: {
-      /**
-       * @description Indicates whether policy allows half day.
-       * @example true
-       */
-      allowHalfDay: boolean;
-      /**
-       * @description Indicates whether policy allows negative balance.
-       * @example false
-       */
-      allowNegativeBalance: boolean;
-      approve: components['schemas']['Approve'];
-      /**
-       * @description Indicates whether policy is archived.
-       * @example false
-       */
-      archived: boolean;
-      automaticAccrual?: components['schemas']['AutomaticAccrualRequest'];
-      automaticTimeEntryCreation?: components['schemas']['AutomaticTimeEntryCreationRequest'];
-      /**
-       * @description Provide color in format ^#(?:[0-9a-fA-F]{6}){1}$. Explanation: A valid color code should start with '#' and consist of six hexadecimal characters, representing a color in hexadecimal format. Color value is in standard RGB hexadecimal format.
-       * @example #8BC34A
-       */
-      color?: string;
-      /**
-       * @description Indicates whether the policy is shown to new users.
-       * @example false
-       */
-      everyoneIncludingNew: boolean;
-      /**
-       * @description Provide the name you would like to use for updating the policy.
-       * @example Days
-       */
-      name: string;
-      negativeBalance?: components['schemas']['NegativeBalanceRequest'];
-      userGroups: components['schemas']['PTOUserGroupIdsSchema'];
-      users: components['schemas']['PTOUserIdsSchema'];
     };
     /** @description List of amounts */
     AmountDto: {
@@ -8123,11 +22630,35 @@ export interface components {
        */
       value?: number;
     };
-    /** @description Represents attendance report filter. */
+    /** @description List of entities */
+    AttendanceDto: {
+      /** Format: int64 */
+      break?: number;
+      /** Format: int32 */
+      capacity?: number;
+      date?: string;
+      endTime?: string;
+      hasRunningEntry?: boolean;
+      imageUrl?: string;
+      /** Format: int64 */
+      overtime?: number;
+      /** Format: int64 */
+      remainingCapacity?: number;
+      startTime?: string;
+      /** Format: int64 */
+      timeOff?: number;
+      /** Format: int64 */
+      totalDuration?: number;
+      userId?: string;
+      userName?: string;
+    };
+    /** @description Represents an attendance report filter. */
     AttendanceFilterV1: {
+      balanceFilters?: components['schemas']['CompareBalanceFilter'][];
       breakFilters?: components['schemas']['CompareBreakFilter'][];
       capacityFilters?: components['schemas']['CompareCapacityFilter'][];
       endFilters?: components['schemas']['CompareEndFilter'][];
+      groups?: string[];
       /**
        * @description If set to true, report will include time off hours.
        * @example true
@@ -8145,38 +22676,163 @@ export interface components {
        * @description Specifies page size.
        */
       pageSize?: number;
-      /**
-       * @default NAME
-       * @enum {string}
-       */
-      sortColumn: 'NAME';
+      /** @enum {string} */
+      sortColumn?:
+        | 'GROUP'
+        | 'USER'
+        | 'DATE'
+        | 'START'
+        | 'END'
+        | 'BREAK'
+        | 'WORK'
+        | 'CAPACITY'
+        | 'OVERTIME'
+        | 'UNDERTIME'
+        | 'BALANCE'
+        | 'TIME_OFF';
       startFilters?: components['schemas']['CompareStartFilter'][];
+      undertimeFilters?: components['schemas']['CompareUndertimeFilter'][];
       workFilters?: components['schemas']['CompareWorkFilter'][];
     };
     /** @description report */
     AttendanceReportDtoV1: {
       /** @description List of entities */
-      entities?: {
-        /** Format: int64 */
-        break?: number;
-        /** Format: int32 */
-        capacity?: number;
-        date?: string;
-        endTime?: string;
-        hasRunningEntry?: boolean;
-        imageUrl?: string;
-        /** Format: int64 */
-        overtime?: number;
-        /** Format: int64 */
-        remainingCapacity?: number;
-        startTime?: string;
-        /** Format: int64 */
-        timeOff?: number;
-        /** Format: int64 */
-        totalDuration?: number;
-        userId?: string;
-        userName?: string;
-      };
+      entities?: components['schemas']['AttendanceDto'][];
+    };
+    AttendanceReportFilterV1: {
+      /**
+       * @description If provided, you'll get filtered result including reports with provided amount shown.
+       * @example COST
+       * @enum {string}
+       */
+      amountShown?: 'EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT';
+      amounts?: ('EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT')[];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided approval state.
+       * @example APPROVED
+       * @enum {string}
+       */
+      approvalState?: 'APPROVED' | 'UNAPPROVED' | 'ALL';
+      /**
+       * @description Indicates whether the report is archived
+       * @example false
+       */
+      archived?: boolean;
+      attendanceFilter: components['schemas']['AttendanceFilterV1'];
+      /**
+       * @description Indicates whether the report is billable
+       * @example true
+       */
+      billable?: boolean;
+      clients?: components['schemas']['ContainsArchivedFilterV1'];
+      currency?: components['schemas']['ContainsArchivedFilterV1'];
+      customFields?: components['schemas']['CustomFieldFilterV1'][];
+      /**
+       * @description Provide date in format YYYY-MM-DD
+       * @example 2018-11-01
+       */
+      dateFormat?: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-30T23:59:59.999
+       */
+      dateRangeEnd: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-01T00:00:00
+       */
+      dateRangeStart: string;
+      /**
+       * @description Provide the date range type
+       * @example LAST_MONTH
+       * @enum {string}
+       */
+      dateRangeType?:
+        | 'ABSOLUTE'
+        | 'TODAY'
+        | 'YESTERDAY'
+        | 'THIS_WEEK'
+        | 'LAST_WEEK'
+        | 'PAST_TWO_WEEKS'
+        | 'THIS_MONTH'
+        | 'LAST_MONTH'
+        | 'THIS_YEAR'
+        | 'LAST_YEAR';
+      /**
+       * @description Represents search term for filtering report entries by description
+       * @example some description keyword
+       */
+      description?: string;
+      detailedFilter?: components['schemas']['DetailedFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided export type.
+       * @example JSON
+       * @enum {string}
+       */
+      exportType?: 'JSON' | 'JSON_V1' | 'PDF' | 'CSV' | 'XLSX' | 'ZIP';
+      /**
+       * @description If provided, you'll get filtered result including reports with provided invoicing state.
+       * @example INVOICED
+       * @enum {string}
+       */
+      invoicingState?: 'INVOICED' | 'UNINVOICED' | 'ALL';
+      projects?: components['schemas']['ContainsArchivedFilterV1'];
+      /**
+       * @description Indicates whether the report filter is rounding
+       * @example false
+       */
+      rounding?: boolean;
+      /**
+       * @description If provided, you'll get sorted result by provided sort order.
+       * @example ASCENDING
+       * @enum {string}
+       */
+      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      summaryFilter?: components['schemas']['SummaryFilterV1'];
+      tags?: components['schemas']['ContainsTagFilterV1'];
+      tasks?: components['schemas']['ContainsTaskFilterV1'];
+      /**
+       * @description Provide time in format THH:MM:SS.ssssss
+       * @example T00:00:00
+       */
+      timeFormat?: string;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided time zone.
+       * @example Europe/Belgrade
+       */
+      timeZone?: string;
+      userGroups?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided user locale.
+       * @example en
+       */
+      userLocale?: string;
+      users?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided week start.
+       * @example MONDAY
+       * @enum {string}
+       */
+      weekStart?:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      weeklyFilter?: components['schemas']['WeeklyFilterV1'];
+      /**
+       * @description If set to 'true', report will only include entries with empty description
+       * @example false
+       */
+      withoutDescription?: boolean;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided zoom level.
+       * @example WEEK
+       * @enum {string}
+       */
+      zoomLevel?: 'WEEK' | 'MONTH' | 'YEAR';
     };
     AuditFilterV1: {
       /**
@@ -8200,6 +22856,15 @@ export interface components {
        * @example true
        */
       withoutTask?: boolean;
+    };
+    CompareBalanceFilter: {
+      /** @enum {string} */
+      filtrationType?: 'EXACTLY' | 'LARGER_THAN' | 'SMALLER_THAN';
+      /**
+       * @description Represents balance of work (difference between overtime and undertime) in hours, multiplied by 100. For example, if desired value is 1.5h, input should be 150.
+       * @example 150
+       */
+      value?: string;
     };
     CompareBreakFilter: {
       /** @enum {string} */
@@ -8232,7 +22897,7 @@ export interface components {
       /** @enum {string} */
       filtrationType?: 'EXACTLY' | 'LARGER_THAN' | 'SMALLER_THAN';
       /**
-       * @description Represents duration of overtime work (difference between work and capacity) in hours, multiplied by 100. For example, if desired value is 1.5h, input should be 150.
+       * @description Represents duration of overtime work (difference between work and capacity - if positive) in hours, multiplied by 100. For example, if desired value is 1.5h, input should be 150.
        * @example 150
        */
       value?: string;
@@ -8243,6 +22908,15 @@ export interface components {
       /**
        * @description Represents start time in 24-hour notation.
        * @example 15:00
+       */
+      value?: string;
+    };
+    CompareUndertimeFilter: {
+      /** @enum {string} */
+      filtrationType?: 'EXACTLY' | 'LARGER_THAN' | 'SMALLER_THAN';
+      /**
+       * @description Represents duration of undertime work (difference between work and capacity - if negative) in hours, multiplied by 100. For example, if desired value is 1.5h, input should be 150.
+       * @example 150
        */
       value?: string;
     };
@@ -8257,7 +22931,7 @@ export interface components {
     };
     ContainsArchivedFilterV1: {
       /**
-       * @description Represents contains type.
+       * @description Represents a contains type.
        * @example CONTAINS
        * @enum {string}
        */
@@ -8277,7 +22951,7 @@ export interface components {
        */
       status?: 'ACTIVE' | 'ARCHIVED' | 'ALL';
     };
-    /** @description Represents object for filtering entries by tags. */
+    /** @description Represents an object for filtering entries by tags. */
     ContainsTagFilterV1: {
       /**
        * @description If provided, you'll get result filtered by value of contained in time entry.
@@ -8286,7 +22960,7 @@ export interface components {
        */
       containedInTimeentry?: 'CONTAINS' | 'DOES_NOT_CONTAIN' | 'CONTAINS_ONLY';
       /**
-       * @description Represents contains type.
+       * @description Represents a contains type.
        * @example CONTAINS
        * @enum {string}
        */
@@ -8309,7 +22983,7 @@ export interface components {
     /** @description Represents filter criteria for expenses associated with tasks. */
     ContainsTaskFilterV1: {
       /**
-       * @description Represents contains type.
+       * @description Represents a contains type.
        * @example CONTAINS
        * @enum {string}
        */
@@ -8331,7 +23005,7 @@ export interface components {
     };
     ContainsUsersFilterV1: {
       /**
-       * @description Represents contains type.
+       * @description Represents a contains type.
        * @example CONTAINS
        * @enum {string}
        */
@@ -8349,12 +23023,13 @@ export interface components {
        * @example ACTIVE
        * @enum {string}
        */
-      status?: 'ACTIVE' | 'ARCHIVED' | 'ALL';
+      status?:
+        'ALL' | 'ACTIVE_WITH_PENDING' | 'ACTIVE' | 'PENDING' | 'INACTIVE';
     };
-    /** @description Represents list of custom field filter objects. */
+    /** @description Represents list of time entry custom field filter objects. */
     CustomFieldFilterV1: {
       /**
-       * @description Represents custom field identifier across the system.
+       * @description Represents a custom field identifier across the system.
        * @example 5b71544ab0798751107918b3
        */
       id?: string;
@@ -8364,13 +23039,13 @@ export interface components {
        */
       isEmpty?: boolean;
       /**
-       * @description Represents custom field number condition.
+       * @description Represents a custom field number condition.
        * @example EQUAL
        * @enum {string}
        */
       numberCondition?: 'EQUAL' | 'GREATER_THAN' | 'LESS_THAN';
       /**
-       * @description Represents type of custom field.
+       * @description Represents a type of custom field.
        * @example NUMBER
        * @enum {string}
        */
@@ -8382,7 +23057,7 @@ export interface components {
         | 'CHECKBOX'
         | 'LINK';
       /**
-       * @description Represents custom field value.
+       * @description Represents a custom field value.
        * @example 2000
        */
       value?: Record<string, never>;
@@ -8393,7 +23068,7 @@ export interface components {
       date?: string;
       duration?: number;
     };
-    /** @description Represents detailed report filter. */
+    /** @description Represents a detailed report filter. */
     DetailedFilterV1: {
       auditFilter?: components['schemas']['AuditFilterV1'];
       options?: components['schemas']['DetailedOptionsV1'];
@@ -8418,6 +23093,7 @@ export interface components {
         | 'USER'
         | 'DURATION'
         | 'DATE'
+        | 'ZONED_DATE'
         | 'NATURAL'
         | 'USER_DATE';
     };
@@ -8427,6 +23103,142 @@ export interface components {
        * @enum {string}
        */
       totals?: 'CALCULATE' | 'EXCLUDE';
+    };
+    DetailedReportFilterV1: {
+      /**
+       * @description If provided, you'll get filtered result including reports with provided amount shown.
+       * @example COST
+       * @enum {string}
+       */
+      amountShown?: 'EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT';
+      amounts?: ('EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT')[];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided approval state.
+       * @example APPROVED
+       * @enum {string}
+       */
+      approvalState?: 'APPROVED' | 'UNAPPROVED' | 'ALL';
+      /**
+       * @description Indicates whether the report is archived
+       * @example false
+       */
+      archived?: boolean;
+      attendanceFilter?: components['schemas']['AttendanceFilterV1'];
+      /**
+       * @description Indicates whether the report is billable
+       * @example true
+       */
+      billable?: boolean;
+      clients?: components['schemas']['ContainsArchivedFilterV1'];
+      currency?: components['schemas']['ContainsArchivedFilterV1'];
+      customFields?: components['schemas']['CustomFieldFilterV1'][];
+      /**
+       * @description Provide date in format YYYY-MM-DD
+       * @example 2018-11-01
+       */
+      dateFormat?: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-30T23:59:59.999
+       */
+      dateRangeEnd: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-01T00:00:00
+       */
+      dateRangeStart: string;
+      /**
+       * @description Provide the date range type
+       * @example LAST_MONTH
+       * @enum {string}
+       */
+      dateRangeType?:
+        | 'ABSOLUTE'
+        | 'TODAY'
+        | 'YESTERDAY'
+        | 'THIS_WEEK'
+        | 'LAST_WEEK'
+        | 'PAST_TWO_WEEKS'
+        | 'THIS_MONTH'
+        | 'LAST_MONTH'
+        | 'THIS_YEAR'
+        | 'LAST_YEAR';
+      /**
+       * @description Represents search term for filtering report entries by description
+       * @example some description keyword
+       */
+      description?: string;
+      detailedFilter: components['schemas']['DetailedFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided export type.
+       * @example JSON
+       * @enum {string}
+       */
+      exportType?: 'JSON' | 'JSON_V1' | 'PDF' | 'CSV' | 'XLSX' | 'ZIP';
+      /**
+       * @description If provided, you'll get filtered result including reports with provided invoicing state.
+       * @example INVOICED
+       * @enum {string}
+       */
+      invoicingState?: 'INVOICED' | 'UNINVOICED' | 'ALL';
+      projects?: components['schemas']['ContainsArchivedFilterV1'];
+      /**
+       * @description Indicates whether the report filter is rounding
+       * @example false
+       */
+      rounding?: boolean;
+      /**
+       * @description If provided, you'll get sorted result by provided sort order.
+       * @example ASCENDING
+       * @enum {string}
+       */
+      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      summaryFilter?: components['schemas']['SummaryFilterV1'];
+      tags?: components['schemas']['ContainsTagFilterV1'];
+      tasks?: components['schemas']['ContainsTaskFilterV1'];
+      /**
+       * @description Provide time in format THH:MM:SS.ssssss
+       * @example T00:00:00
+       */
+      timeFormat?: string;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided time zone.
+       * @example Europe/Belgrade
+       */
+      timeZone?: string;
+      userCustomFields?: components['schemas']['CustomFieldFilterV1'][];
+      userGroups?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided user locale.
+       * @example en
+       */
+      userLocale?: string;
+      users?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided week start.
+       * @example MONDAY
+       * @enum {string}
+       */
+      weekStart?:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      weeklyFilter?: components['schemas']['WeeklyFilterV1'];
+      /**
+       * @description If set to 'true', report will only include entries with empty description
+       * @example false
+       */
+      withoutDescription?: boolean;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided zoom level.
+       * @example WEEK
+       * @enum {string}
+       */
+      zoomLevel?: 'WEEK' | 'MONTH' | 'YEAR';
     };
     EntityName: {
       id?: string;
@@ -8492,6 +23304,10 @@ export interface components {
         | 'BILLABLE_RATE'
         | 'COST_RATE'
         | 'APPROVAL'
+        | 'APPROVAL_SUBMISSION_DATE'
+        | 'APPROVAL_SUBMISSION_TIME'
+        | 'APPROVAL_DATE'
+        | 'APPROVAL_TIME'
         | 'BAR_CHART'
         | 'PIE_CHART_1'
         | 'PIE_CHART_2'
@@ -8510,6 +23326,7 @@ export interface components {
         | 'CATEGORY_NO_OF_UNITS'
         | 'CATEGORY_UNIT'
         | 'KIOSK'
+        | 'KIOSK_QR_CODE'
         | 'TYPE'
         | 'BREAK'
         | 'NOTES'
@@ -8524,6 +23341,7 @@ export interface components {
         | 'STATUS'
         | 'WEEK_START'
         | 'WORKING_DAYS'
+        | 'TEAM_MANAGERS'
         | 'TEAM_MEMBERS'
         | 'DAILY_WORK_CAPACITY'
         | 'VISIBILITY'
@@ -8549,6 +23367,7 @@ export interface components {
         | 'ISSUE_DATE'
         | 'DUE_ON'
         | 'BALANCE'
+        | 'FOUR_DECIMALS'
       )[];
       /**
        * @description Represents file identifier across the system.
@@ -8608,7 +23427,7 @@ export interface components {
     };
     ExpenseReportFilterV1: {
       /**
-       * @description Represents approval state
+       * @description Represents an approval state
        * @example APPROVED
        * @enum {string}
        */
@@ -8622,13 +23441,13 @@ export interface components {
       clients?: components['schemas']['ContainsArchivedFilterV1'];
       currency?: components['schemas']['ContainsArchivedFilterV1'];
       /**
-       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2021-10-27T23:59:59.999Z
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2021-10-27T23:59:59.999
        */
       dateRangeEnd: string;
       /**
-       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2021-10-27T00:00:00Z
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2021-10-27T00:00:00
        */
       dateRangeStart: string;
       /**
@@ -8648,19 +23467,19 @@ export interface components {
         | 'THIS_YEAR'
         | 'LAST_YEAR';
       /**
-       * @description Represents export type
+       * @description Represents an export type
        * @example JSON
        * @enum {string}
        */
       exportType?: 'JSON' | 'JSON_V1' | 'PDF' | 'CSV' | 'XLSX' | 'ZIP';
       /**
-       * @description Represents invoicing state
+       * @description Represents an invoicing state
        * @example INVOICED
        * @enum {string}
        */
       invoicingState?: 'INVOICED' | 'UNINVOICED' | 'ALL';
       /**
-       * @description Represents search term for filtering report entries by note
+       * @description Represents a search term for filtering report entries by note
        * @example some note keyword
        */
       note?: string;
@@ -8684,20 +23503,20 @@ export interface components {
        */
       sortColumn?: 'ID' | 'PROJECT' | 'USER' | 'CATEGORY' | 'DATE' | 'AMOUNT';
       /**
-       * @description Represents sort order
+       * @description Represents a sort order
        * @example ASCENDING
        * @enum {string}
        */
       sortOrder?: 'ASCENDING' | 'DESCENDING';
       tasks?: components['schemas']['ContainsTaskFilterV1'];
       /**
-       * @description Represents time zone
+       * @description Represents a time zone
        * @example Europe/Budapest
        */
       timeZone?: string;
       userGroups?: components['schemas']['ContainsUsersFilterV1'];
       /**
-       * @description Represents user locale
+       * @description Represents a user locale
        * @example en
        */
       userLocale?: string;
@@ -8721,7 +23540,7 @@ export interface components {
        */
       withoutNote?: boolean;
       /**
-       * @description Represents zoom level
+       * @description Represents a zoom level
        * @example WEEK
        * @enum {string}
        */
@@ -8819,17 +23638,17 @@ export interface components {
        */
       dateFormat?: string;
       /**
-       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2018-11-30T23:59:59.999Z
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-30T23:59:59.999
        */
       dateRangeEnd: string;
       /**
-       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssssZ
-       * @example 2018-11-01T00:00:00Z
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-01T00:00:00
        */
       dateRangeStart: string;
       /**
-       * @description Provide date range type
+       * @description Provide the date range type
        * @example LAST_MONTH
        * @enum {string}
        */
@@ -8887,6 +23706,7 @@ export interface components {
        * @example Europe/Belgrade
        */
       timeZone?: string;
+      userCustomFields?: components['schemas']['CustomFieldFilterV1'][];
       userGroups?: components['schemas']['ContainsUsersFilterV1'];
       /**
        * @description If provided, you'll get filtered result including reports with provided user locale.
@@ -8956,7 +23776,7 @@ export interface components {
       /** @description Indicates whether the shared report has a fixed date range */
       fixedDate?: boolean;
       /**
-       * @description Represents shared report identifier across the system.
+       * @description Represents a shared report identifier across the system.
        * @example 60f91b3ffdaf031696ecxx11
        */
       id?: string;
@@ -8989,14 +23809,19 @@ export interface components {
         | 'EXPENSE_DETAILED'
         | 'EXPENSE_RECEIPT'
         | 'PTO_REQUESTS'
+        | 'TOIL_REQUESTS'
         | 'PTO_BALANCE'
         | 'ATTENDANCE'
         | 'INVOICE_EXPENSE'
+        | 'INVOICE_TIME'
         | 'PROJECT'
         | 'TEAM_FULL'
         | 'TEAM_LIMITED'
         | 'TEAM_GROUPS'
-        | 'INVOICES';
+        | 'INVOICES'
+        | 'KIOSK_PIN_LIST'
+        | 'KIOSK_ASSIGNEES'
+        | 'USER_DATA_EXPORT';
       visibleToUserGroups?: components['schemas']['EntityName'][];
       /**
        * @description Represents ids of user to whom are visible shared report.
@@ -9014,7 +23839,7 @@ export interface components {
        */
       isPublic?: boolean;
       /**
-       * @description Represents shared report's name
+       * @description Represents a shared report's name
        * @example Weekly 1
        */
       name?: string;
@@ -9031,14 +23856,19 @@ export interface components {
         | 'EXPENSE_DETAILED'
         | 'EXPENSE_RECEIPT'
         | 'PTO_REQUESTS'
+        | 'TOIL_REQUESTS'
         | 'PTO_BALANCE'
         | 'ATTENDANCE'
         | 'INVOICE_EXPENSE'
+        | 'INVOICE_TIME'
         | 'PROJECT'
         | 'TEAM_FULL'
         | 'TEAM_LIMITED'
         | 'TEAM_GROUPS'
-        | 'INVOICES';
+        | 'INVOICES'
+        | 'KIOSK_PIN_LIST'
+        | 'KIOSK_ASSIGNEES'
+        | 'USER_DATA_EXPORT';
       /**
        * @description Represents user group ids.
        * @example "[5b715448b079875110792222", "5b715448b079875110791111"]
@@ -9059,7 +23889,7 @@ export interface components {
       /** @description Indicates whether the shared report has a fixed date range */
       fixedDate?: boolean;
       /**
-       * @description Represents shared report identifier across the system.
+       * @description Represents a shared report identifier across the system.
        * @example 5b715612b079875110791111
        */
       id?: string;
@@ -9085,14 +23915,19 @@ export interface components {
         | 'EXPENSE_DETAILED'
         | 'EXPENSE_RECEIPT'
         | 'PTO_REQUESTS'
+        | 'TOIL_REQUESTS'
         | 'PTO_BALANCE'
         | 'ATTENDANCE'
         | 'INVOICE_EXPENSE'
+        | 'INVOICE_TIME'
         | 'PROJECT'
         | 'TEAM_FULL'
         | 'TEAM_LIMITED'
         | 'TEAM_GROUPS'
-        | 'INVOICES';
+        | 'INVOICES'
+        | 'KIOSK_PIN_LIST'
+        | 'KIOSK_ASSIGNEES'
+        | 'USER_DATA_EXPORT';
       /**
        * @description Represents user identifier across the system.
        * @example 5b715612b079875110791113
@@ -9130,7 +23965,7 @@ export interface components {
       count?: number;
       reports?: components['schemas']['SharedReportDtoV1'][];
     };
-    /** @description Represents summary report filter. */
+    /** @description Represents a summary report filter. */
     SummaryFilterV1: {
       /**
        * @description Represents group ids
@@ -9179,268 +24014,151 @@ export interface components {
        */
       totalTime?: number;
     };
+    SummaryReportFilterV1: {
+      /**
+       * @description If provided, you'll get filtered result including reports with provided amount shown.
+       * @example COST
+       * @enum {string}
+       */
+      amountShown?: 'EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT';
+      amounts?: ('EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT')[];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided approval state.
+       * @example APPROVED
+       * @enum {string}
+       */
+      approvalState?: 'APPROVED' | 'UNAPPROVED' | 'ALL';
+      /**
+       * @description Indicates whether the report is archived
+       * @example false
+       */
+      archived?: boolean;
+      attendanceFilter?: components['schemas']['AttendanceFilterV1'];
+      /**
+       * @description Indicates whether the report is billable
+       * @example true
+       */
+      billable?: boolean;
+      clients?: components['schemas']['ContainsArchivedFilterV1'];
+      currency?: components['schemas']['ContainsArchivedFilterV1'];
+      customFields?: components['schemas']['CustomFieldFilterV1'][];
+      /**
+       * @description Provide date in format YYYY-MM-DD
+       * @example 2018-11-01
+       */
+      dateFormat?: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-30T23:59:59.999
+       */
+      dateRangeEnd: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-01T00:00:00
+       */
+      dateRangeStart: string;
+      /**
+       * @description Provide the date range type
+       * @example LAST_MONTH
+       * @enum {string}
+       */
+      dateRangeType?:
+        | 'ABSOLUTE'
+        | 'TODAY'
+        | 'YESTERDAY'
+        | 'THIS_WEEK'
+        | 'LAST_WEEK'
+        | 'PAST_TWO_WEEKS'
+        | 'THIS_MONTH'
+        | 'LAST_MONTH'
+        | 'THIS_YEAR'
+        | 'LAST_YEAR';
+      /**
+       * @description Represents search term for filtering report entries by description
+       * @example some description keyword
+       */
+      description?: string;
+      detailedFilter?: components['schemas']['DetailedFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided export type.
+       * @example JSON
+       * @enum {string}
+       */
+      exportType?: 'JSON' | 'JSON_V1' | 'PDF' | 'CSV' | 'XLSX' | 'ZIP';
+      /**
+       * @description If provided, you'll get filtered result including reports with provided invoicing state.
+       * @example INVOICED
+       * @enum {string}
+       */
+      invoicingState?: 'INVOICED' | 'UNINVOICED' | 'ALL';
+      projects?: components['schemas']['ContainsArchivedFilterV1'];
+      /**
+       * @description Indicates whether the report filter is rounding
+       * @example false
+       */
+      rounding?: boolean;
+      /**
+       * @description If provided, you'll get sorted result by provided sort order.
+       * @example ASCENDING
+       * @enum {string}
+       */
+      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      summaryFilter: components['schemas']['SummaryFilterV1'];
+      tags?: components['schemas']['ContainsTagFilterV1'];
+      tasks?: components['schemas']['ContainsTaskFilterV1'];
+      /**
+       * @description Provide time in format THH:MM:SS.ssssss
+       * @example T00:00:00
+       */
+      timeFormat?: string;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided time zone.
+       * @example Europe/Belgrade
+       */
+      timeZone?: string;
+      userCustomFields?: components['schemas']['CustomFieldFilterV1'][];
+      userGroups?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided user locale.
+       * @example en
+       */
+      userLocale?: string;
+      users?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided week start.
+       * @example MONDAY
+       * @enum {string}
+       */
+      weekStart?:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      weeklyFilter?: components['schemas']['WeeklyFilterV1'];
+      /**
+       * @description If set to 'true', report will only include entries with empty description
+       * @example false
+       */
+      withoutDescription?: boolean;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided zoom level.
+       * @example WEEK
+       * @enum {string}
+       */
+      zoomLevel?: 'WEEK' | 'MONTH' | 'YEAR';
+    };
     /** @description report */
     TimeEntryDetailedReportDto: {
-      /** @description time entry */
-      timeEntries?: {
-        /**
-         * @description Represents approval request identifier across the system.
-         * @example 5b715612b079875110791222
-         */
-        approvalRequestId?: string;
-        /**
-         * @description Indicates whether the time entry is billable
-         * @example true
-         */
-        billable?: boolean;
-        /**
-         * @description Represents client identifier across the system.
-         * @example 5b715612b079875110791112
-         */
-        clientId?: string;
-        /**
-         * @description Represents client name
-         * @example Cake.com
-         */
-        clientName?: string;
-        /**
-         * @description Represents time entry description
-         * @example Time Entry Description
-         */
-        description?: string;
-        /**
-         * @description Represents time entry identifier across the system.
-         * @example 5b715612b079875110791111
-         */
-        get_id?: string;
-        locked?: boolean;
-        /** @description Represents project color */
-        projectColor?: string;
-        /**
-         * @description Represents project identifier across the system.
-         * @example 5b715612b079875110791133
-         */
-        projectId?: string;
-        /**
-         * @description Represents project name.
-         * @example Clockify
-         */
-        projectName?: string;
-        /** @description List of tags */
-        tags?: components['schemas']['ReportTagDto'][];
-        /**
-         * @description Represents task identifier across the system.
-         * @example 5b715612b079875110791134
-         */
-        taskId?: string;
-        /**
-         * @description Represents task name.
-         * @example Task name
-         */
-        taskName?: string;
-        timeInterval?: components['schemas']['ReportTimeIntervalDto'];
-        /**
-         * @description Represents user email.
-         * @example user@cake.com
-         */
-        userEmail?: string;
-        /**
-         * @description Represents user identifier across the system.
-         * @example 5b715612b079875110791135
-         */
-        userId?: string;
-        /**
-         * @description Represents user's name
-         * @example john
-         */
-        userName?: string;
-      };
+      /** @description List of entries */
+      timeEntries?: components['schemas']['TimeEntryDto'][];
       /** @description List of totals */
-      totals?: {
-        /** @description List of amounts */
-        amounts?: components['schemas']['AmountDto'][];
-        /**
-         * Format: int32
-         * @description Represents entries count
-         * @example 1
-         */
-        entriesCount?: number;
-        /**
-         * @description Represents time entry report identifier across the system.
-         * @example 5b715612b079875110791122
-         */
-        id?: string;
-        /**
-         * @description Represents total billable time
-         * @example 1000
-         */
-        totalBillableTime?: number;
-        /**
-         * @description Represents total time
-         * @example 1200
-         */
-        totalTime?: number;
-      };
-    };
-    /** @description report */
-    TimeEntrySummaryReportDto: {
-      /** @description List of summary report charts */
-      chart?: components['schemas']['SummaryReportChartDto'][];
-      /** @description List of groups */
-      groupOne?: components['schemas']['GroupOneDto'][];
-      /** @description List of totals */
-      totals?: {
-        /** @description List of amounts */
-        amounts?: components['schemas']['AmountDto'][];
-        /**
-         * Format: int32
-         * @description Represents entries count
-         * @example 1
-         */
-        entriesCount?: number;
-        /**
-         * @description Represents time entry report identifier across the system.
-         * @example 5b715612b079875110791122
-         */
-        id?: string;
-        /**
-         * @description Represents total billable time
-         * @example 1000
-         */
-        totalBillableTime?: number;
-        /**
-         * @description Represents total time
-         * @example 1200
-         */
-        totalTime?: number;
-      };
-    };
-    /** @description report */
-    TimeEntryWeeklyReportDto: {
-      /**
-       * @description Indicates whether time entry report is in decimal format.
-       * @example false
-       */
-      decimalFormat?: boolean;
-      /** @description List of groups */
-      groupOne?: components['schemas']['GroupOneDto'][];
-      /**
-       * @description Indicates whether time entry report includes users without time.
-       * @example false
-       */
-      includeUsersWithoutTime?: boolean;
-      /** @description List of totals */
-      totals?: {
-        /** @description List of amounts */
-        amounts?: components['schemas']['AmountDto'][];
-        /**
-         * Format: int32
-         * @description Represents entries count
-         * @example 1
-         */
-        entriesCount?: number;
-        /**
-         * @description Represents time entry report identifier across the system.
-         * @example 5b715612b079875110791122
-         */
-        id?: string;
-        /**
-         * @description Represents total billable time
-         * @example 1000
-         */
-        totalBillableTime?: number;
-        /**
-         * @description Represents total time
-         * @example 1200
-         */
-        totalTime?: number;
-      };
-      totalsByDay?: components['schemas']['DailyTotalDto'][];
-      trackTimeDownToSeconds?: boolean;
-      usersWithoutTime?: components['schemas']['UserDto'][];
-    };
-    UpdateSharedReportRequestV1: {
-      /**
-       * @description Indicates whether the shared report has a fixed date range.
-       * @example false
-       */
-      fixedDate?: boolean;
-      /**
-       * @description Indicates whether the shared report is public.
-       * @example false
-       */
-      isPublic?: boolean;
-      /**
-       * @description Represents shared reports name.
-       * @example Weekly Updated Report
-       */
-      name: string;
-      /**
-       * @description Provide user groups ids to which the shared report is visible.
-       * @example "[5b715448b079875110792222", "5b715448b079875110791111"]
-       */
-      visibleToUserGroups?: string[];
-      /**
-       * @description Provide user ids to which the shared report is visible.
-       * @example [
-       *       "5b715448b079875110791234",
-       *       "5b715448b079875110791432",
-       *       "5b715448b079875110791324"
-       *     ]
-       */
-      visibleToUsers?: string[];
-    };
-    UserDto: {
-      dateFormat?: string;
-      email?: string;
-      id?: string;
-      name?: string;
-      timeFormat?: string;
-      timeZone?: string;
-      weekStart?: string;
-    };
-    /** @description Represents weekly report filter. */
-    WeeklyFilterV1: {
-      /**
-       * @description Weekly filter will include group identifier.
-       * @example 5b715448b079875110791111
-       */
-      group?: string;
-      /**
-       * @description Weekly filter will include subgroup identifier.
-       * @example 5b715448b079875110792222
-       */
-      subgroup?: string;
-    };
-    /** @description List of entities */
-    entities: {
-      /** Format: int64 */
-      break?: number;
-      /** Format: int32 */
-      capacity?: number;
-      date?: string;
-      endTime?: string;
-      hasRunningEntry?: boolean;
-      imageUrl?: string;
-      /** Format: int64 */
-      overtime?: number;
-      /** Format: int64 */
-      remainingCapacity?: number;
-      startTime?: string;
-      /** Format: int64 */
-      timeOff?: number;
-      /** Format: int64 */
-      totalDuration?: number;
-      userId?: string;
-      userName?: string;
-    };
-    /** @description Expense's invoicing info. */
-    invoicingInfo: {
-      invoiceId?: string;
-      manuallyInvoiced?: boolean;
+      totals?: components['schemas']['TimeEntryReportTotals'][];
     };
     /** @description time entry */
-    timeEntries: {
+    TimeEntryDto: {
       /**
        * @description Represents approval request identifier across the system.
        * @example 5b715612b079875110791222
@@ -9514,7 +24232,7 @@ export interface components {
       userName?: string;
     };
     /** @description List of totals */
-    totals: {
+    TimeEntryReportTotals: {
       /** @description List of amounts */
       amounts?: components['schemas']['AmountDto'][];
       /**
@@ -9538,6 +24256,419 @@ export interface components {
        * @example 1200
        */
       totalTime?: number;
+    };
+    /** @description report */
+    TimeEntrySummaryReportDto: {
+      /** @description List of summary report charts */
+      chart?: components['schemas']['SummaryReportChartDto'][];
+      /** @description List of groups */
+      groupOne?: components['schemas']['GroupOneDto'][];
+      /** @description List of totals */
+      totals?: components['schemas']['TimeEntryReportTotals'][];
+    };
+    /** @description report */
+    TimeEntryWeeklyReportDto: {
+      /**
+       * @description Indicates whether time entry report is in decimal format.
+       * @example false
+       */
+      decimalFormat?: boolean;
+      /** @description List of groups */
+      groupOne?: components['schemas']['GroupOneDto'][];
+      /**
+       * @description Indicates whether time entry report includes users without time.
+       * @example false
+       */
+      includeUsersWithoutTime?: boolean;
+      /** @description List of totals */
+      totals?: components['schemas']['TimeEntryReportTotals'][];
+      totalsByDay?: components['schemas']['DailyTotalDto'][];
+      trackTimeDownToSeconds?: boolean;
+      usersWithoutTime?: components['schemas']['UserDto'][];
+    };
+    UpdateSharedReportRequestV1: {
+      /**
+       * @description Indicates whether the shared report has a fixed date range.
+       * @example false
+       */
+      fixedDate?: boolean;
+      /**
+       * @description Indicates whether the shared report is public.
+       * @example false
+       */
+      isPublic?: boolean;
+      /**
+       * @description Represents a shared reports name.
+       * @example Weekly Updated Report
+       */
+      name: string;
+      /**
+       * @description Provide user groups ids to which the shared report is visible.
+       * @example "[5b715448b079875110792222", "5b715448b079875110791111"]
+       */
+      visibleToUserGroups?: string[];
+      /**
+       * @description Provide user ids to which the shared report is visible.
+       * @example [
+       *       "5b715448b079875110791234",
+       *       "5b715448b079875110791432",
+       *       "5b715448b079875110791324"
+       *     ]
+       */
+      visibleToUsers?: string[];
+    };
+    UserDto: {
+      dateFormat?: string;
+      email?: string;
+      id?: string;
+      name?: string;
+      timeFormat?: string;
+      timeZone?: string;
+      weekStart?: string;
+    };
+    /** @description Represents a weekly report filter. */
+    WeeklyFilterV1: {
+      /**
+       * @description Weekly filter will include group identifier.
+       * @example 5b715448b079875110791111
+       */
+      group?: string;
+      /**
+       * @description Weekly filter will include subgroup identifier.
+       * @example 5b715448b079875110792222
+       */
+      subgroup?: string;
+    };
+    WeeklyReportFilterV1: {
+      /**
+       * @description If provided, you'll get filtered result including reports with provided amount shown.
+       * @example COST
+       * @enum {string}
+       */
+      amountShown?: 'EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT';
+      amounts?: ('EARNED' | 'COST' | 'PROFIT' | 'HIDE_AMOUNT' | 'EXPORT')[];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided approval state.
+       * @example APPROVED
+       * @enum {string}
+       */
+      approvalState?: 'APPROVED' | 'UNAPPROVED' | 'ALL';
+      /**
+       * @description Indicates whether the report is archived
+       * @example false
+       */
+      archived?: boolean;
+      attendanceFilter?: components['schemas']['AttendanceFilterV1'];
+      /**
+       * @description Indicates whether the report is billable
+       * @example true
+       */
+      billable?: boolean;
+      clients?: components['schemas']['ContainsArchivedFilterV1'];
+      currency?: components['schemas']['ContainsArchivedFilterV1'];
+      customFields?: components['schemas']['CustomFieldFilterV1'][];
+      /**
+       * @description Provide date in format YYYY-MM-DD
+       * @example 2018-11-01
+       */
+      dateFormat?: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-30T23:59:59.999
+       */
+      dateRangeEnd: string;
+      /**
+       * @description Provide date in format YYYY-MM-DDTHH:MM:SS.ssssss. The system interprets this value based on the user's timezone (provided in the timeZone request parameter or the timezone configured in the user profile)
+       * @example 2018-11-01T00:00:00
+       */
+      dateRangeStart: string;
+      /**
+       * @description Provide the date range type
+       * @example LAST_MONTH
+       * @enum {string}
+       */
+      dateRangeType?:
+        | 'ABSOLUTE'
+        | 'TODAY'
+        | 'YESTERDAY'
+        | 'THIS_WEEK'
+        | 'LAST_WEEK'
+        | 'PAST_TWO_WEEKS'
+        | 'THIS_MONTH'
+        | 'LAST_MONTH'
+        | 'THIS_YEAR'
+        | 'LAST_YEAR';
+      /**
+       * @description Represents search term for filtering report entries by description
+       * @example some description keyword
+       */
+      description?: string;
+      detailedFilter?: components['schemas']['DetailedFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided export type.
+       * @example JSON
+       * @enum {string}
+       */
+      exportType?: 'JSON' | 'JSON_V1' | 'PDF' | 'CSV' | 'XLSX' | 'ZIP';
+      /**
+       * @description If provided, you'll get filtered result including reports with provided invoicing state.
+       * @example INVOICED
+       * @enum {string}
+       */
+      invoicingState?: 'INVOICED' | 'UNINVOICED' | 'ALL';
+      projects?: components['schemas']['ContainsArchivedFilterV1'];
+      /**
+       * @description Indicates whether the report filter is rounding
+       * @example false
+       */
+      rounding?: boolean;
+      /**
+       * @description If provided, you'll get sorted result by provided sort order.
+       * @example ASCENDING
+       * @enum {string}
+       */
+      sortOrder?: 'ASCENDING' | 'DESCENDING';
+      summaryFilter?: components['schemas']['SummaryFilterV1'];
+      tags?: components['schemas']['ContainsTagFilterV1'];
+      tasks?: components['schemas']['ContainsTaskFilterV1'];
+      /**
+       * @description Provide time in format THH:MM:SS.ssssss
+       * @example T00:00:00
+       */
+      timeFormat?: string;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided time zone.
+       * @example Europe/Belgrade
+       */
+      timeZone?: string;
+      userCustomFields?: components['schemas']['CustomFieldFilterV1'][];
+      userGroups?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided user locale.
+       * @example en
+       */
+      userLocale?: string;
+      users?: components['schemas']['ContainsUsersFilterV1'];
+      /**
+       * @description If provided, you'll get filtered result including reports with provided week start.
+       * @example MONDAY
+       * @enum {string}
+       */
+      weekStart?:
+        | 'MONDAY'
+        | 'TUESDAY'
+        | 'WEDNESDAY'
+        | 'THURSDAY'
+        | 'FRIDAY'
+        | 'SATURDAY'
+        | 'SUNDAY';
+      weeklyFilter: components['schemas']['WeeklyFilterV1'];
+      /**
+       * @description If set to 'true', report will only include entries with empty description
+       * @example false
+       */
+      withoutDescription?: boolean;
+      /**
+       * @description If provided, you'll get filtered result including reports with provided zoom level.
+       * @example WEEK
+       * @enum {string}
+       */
+      zoomLevel?: 'WEEK' | 'MONTH' | 'YEAR';
+    };
+    /** @description Expense's invoicing info. */
+    invoicingInfo: {
+      invoiceId?: string;
+      manuallyInvoiced?: boolean;
+    };
+    AuditLogDtoV1: {
+      /**
+       * @description Represents an audit log action type.
+       * @default
+       * @example CREATE_PROJECT
+       * @enum {string}
+       */
+      action:
+        | 'CREATE_TIME_PERSONAL_TIMER'
+        | 'CREATE_TIME_PERSONAL_MANUAL'
+        | 'CREATE_TIME_IMPORT'
+        | 'CREATE_TIME_KIOSK'
+        | 'CREATE_TIME_FOR_OTHER'
+        | 'RESTORE_TIME'
+        | 'RESTORE_TIME_FOR_OTHER'
+        | 'UPDATE_TIME_PERSONAL'
+        | 'UPDATE_TIME_FOR_OTHER'
+        | 'DELETE_TIME_PERSONAL'
+        | 'DELETE_TIME_FOR_OTHER'
+        | 'CREATE_PROJECT'
+        | 'CREATE_PROJECT_IMPORT'
+        | 'CREATE_PROJECT_QUICKBOOKS'
+        | 'UPDATE_PROJECT'
+        | 'DELETE_PROJECT'
+        | 'CREATE_TASK'
+        | 'CREATE_TASK_IMPORT'
+        | 'UPDATE_TASK'
+        | 'DELETE_TASK'
+        | 'CREATE_CLIENT'
+        | 'CREATE_CLIENT_IMPORT'
+        | 'CREATE_CLIENT_QUICKBOOKS'
+        | 'UPDATE_CLIENT'
+        | 'DELETE_CLIENT'
+        | 'CREATE_TAG'
+        | 'CREATE_TAG_IMPORT'
+        | 'UPDATE_TAG'
+        | 'DELETE_TAG'
+        | 'CREATE_EXPENSE'
+        | 'CREATE_EXPENSE_FOR_OTHER'
+        | 'RESTORE_EXPENSE'
+        | 'RESTORE_EXPENSE_FOR_OTHER'
+        | 'UPDATE_EXPENSE'
+        | 'UPDATE_EXPENSE_FOR_OTHER'
+        | 'DELETE_EXPENSE'
+        | 'DELETE_EXPENSE_FOR_OTHER';
+      /**
+       * @description Represents the current value of the modified entity
+       * @default
+       * @example {"projectName":"New Project","client":"","archived":false,"visibility":true,"members":["John Doe"],"billableByDefault":true,"note":"","billableRate":0,"costRate":null,"currency":"USD","activeEstimate":"NONE","estimateType":null,"estimate":null,"recurringEstimate":false,"interval":null,"month":null,"dayOfWeek":null,"dayOfMonth":null,"hour":null}
+       */
+      content: string;
+      /**
+       * @description Represents the previous value of the modified entity.
+       * @default
+       * @example null
+       */
+      previousContent: string;
+      /**
+       * @description Represents a timestamp of when the audit log entry was created.
+       * @default
+       * @example 2025-05-01T11:15:00Z
+       */
+      timestamp: string;
+      /**
+       * @description Represents the email address of the user.
+       * @default
+       * @example johndoe@example.com
+       */
+      userEmail: string;
+      /**
+       * @description Represents a user identifier across the system.
+       * @default
+       * @example 45b687e29ae1f428e7ebe123
+       */
+      userId: string;
+      /**
+       * @description Represents the name of the user.
+       * @default
+       * @example John Doe
+       */
+      userName: string;
+      /**
+       * @description Represents a workspace identifier across the system.
+       * @default
+       * @example 64a687e29ae1f428e7ebe303
+       */
+      workspaceId: string;
+    };
+    AuditLogGetRequestV1: {
+      /**
+       * @description Represents a set of audit log actions.
+       * @default null
+       * @example [
+       *       "CREATE_TIME_PERSONAL_MANUAL",
+       *       "CREATE_TIME_PERSONAL_TIMER",
+       *       "CREATE_PROJECT"
+       *     ]
+       */
+      actions: (
+        | 'CREATE_TIME_PERSONAL_TIMER'
+        | 'CREATE_TIME_PERSONAL_MANUAL'
+        | 'CREATE_TIME_IMPORT'
+        | 'CREATE_TIME_KIOSK'
+        | 'CREATE_TIME_FOR_OTHER'
+        | 'RESTORE_TIME'
+        | 'RESTORE_TIME_FOR_OTHER'
+        | 'UPDATE_TIME_PERSONAL'
+        | 'UPDATE_TIME_FOR_OTHER'
+        | 'DELETE_TIME_PERSONAL'
+        | 'DELETE_TIME_FOR_OTHER'
+        | 'CREATE_PROJECT'
+        | 'CREATE_PROJECT_IMPORT'
+        | 'CREATE_PROJECT_QUICKBOOKS'
+        | 'UPDATE_PROJECT'
+        | 'DELETE_PROJECT'
+        | 'CREATE_TASK'
+        | 'CREATE_TASK_IMPORT'
+        | 'UPDATE_TASK'
+        | 'DELETE_TASK'
+        | 'CREATE_CLIENT'
+        | 'CREATE_CLIENT_IMPORT'
+        | 'CREATE_CLIENT_QUICKBOOKS'
+        | 'UPDATE_CLIENT'
+        | 'DELETE_CLIENT'
+        | 'CREATE_TAG'
+        | 'CREATE_TAG_IMPORT'
+        | 'UPDATE_TAG'
+        | 'DELETE_TAG'
+        | 'CREATE_EXPENSE'
+        | 'CREATE_EXPENSE_FOR_OTHER'
+        | 'RESTORE_EXPENSE'
+        | 'RESTORE_EXPENSE_FOR_OTHER'
+        | 'UPDATE_EXPENSE'
+        | 'UPDATE_EXPENSE_FOR_OTHER'
+        | 'DELETE_EXPENSE'
+        | 'DELETE_EXPENSE_FOR_OTHER'
+      )[];
+      authors: components['schemas']['authors'];
+      /**
+       * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2025-05-01T23:59:59Z
+       */
+      end: string;
+      /**
+       * Format: int32
+       * @description Page number.
+       * @default 1
+       * @example 1
+       */
+      page: number;
+      /**
+       * Format: int32
+       * @description Page size.
+       * @default 20
+       * @example 20
+       */
+      'page-size': number;
+      /**
+       * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
+       * @default
+       * @example 2025-05-01T00:00:00Z
+       */
+      start: string;
+    };
+    PageableV1ListAuditLogDtoV1: {
+      response?: components['schemas']['AuditLogDtoV1'][];
+    };
+    /**
+     * @description Represents the audit log author filter.
+     * @default null
+     */
+    authors: {
+      /**
+       * @description Represents a set of author user ids. Include "SYSTEM" in this set to retrieve system related audit logs.
+       * @default null
+       * @example [
+       *       "45b687e29ae1f428e7ebe123",
+       *       "67s687e29ae1f428e7ebe678",
+       *       "SYSTEM"
+       *     ]
+       */
+      authorIds: string[];
+      /**
+       * @default
+       * @example CONTAINS
+       * @enum {string}
+       */
+      contains: 'CONTAINS' | 'DOES_NOT_CONTAIN';
     };
   };
   responses: never;
@@ -9585,7 +24716,7 @@ export interface operations {
          * @description If set to true, memberships will be included.
          * @example true
          */
-        'include-memberships'?: string;
+        'include-memberships'?: boolean;
       };
       header?: never;
       path?: never;
@@ -9643,7 +24774,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        'application/json': components['schemas']['WorkspaceRequest'];
+        'application/json': components['schemas']['CreateWorkspaceRequestV1'];
       };
     };
     responses: {
@@ -9664,7 +24795,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -9690,12 +24821,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents addon identifier across the system.
+         * @description Represents an addon identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         addonId: string;
@@ -9715,19 +24846,14 @@ export interface operations {
       };
     };
   };
-  getApprovalGroups: {
+  getApprovalRequests: {
     parameters: {
       query?: {
         /**
-         * @description Filters results based from the provided approval state.
+         * @description Filters results based on the provided approval state.
          * @example PENDING
          */
-        status?:
-          | 'PENDING'
-          | 'APPROVED'
-          | 'WITHDRAWN_SUBMISSION'
-          | 'WITHDRAWN_APPROVAL'
-          | 'REJECTED';
+        status?: 'PENDING' | 'APPROVED' | 'WITHDRAWN_APPROVAL';
         /**
          * @description Represents the column name to be used as sorting criteria.
          * @example START
@@ -9742,18 +24868,19 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
+        types?: ('TIMESHEET_AND_EXPENSE' | 'TIMESHEET' | 'EXPENSE')[];
       };
       header?: never;
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
       };
@@ -9774,12 +24901,18 @@ export interface operations {
   };
   createApprrovalRequest: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
       };
@@ -9804,12 +24937,18 @@ export interface operations {
   };
   resubmitApprovalRequest: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
       };
@@ -9832,19 +24971,25 @@ export interface operations {
       };
     };
   };
-  createApprovalForOther: {
+  createApprovalForOtherDeprecated: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
         /**
          * @description Represents user identifier across the system.
-         * @example 5a0ab5acb07987125438b60f
+         * @example ff9ef6ffff9ef6ffff9ef6ff
          */
         userId: string;
       };
@@ -9869,17 +25014,23 @@ export interface operations {
   };
   resubmitApprovalRequestForOther: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
         /**
          * @description Represents user identifier across the system.
-         * @example 5a0ab5acb07987125438b60f
+         * @example ff9ef6ffff9ef6ffff9ef6ff
          */
         userId: string;
       };
@@ -9902,6 +25053,52 @@ export interface operations {
       };
     };
   };
+  createApprovalForOtherWithType: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example dd087fe2dd087fe2dd087fe2
+         */
+        workspaceId: string;
+        /**
+         * @description Represents user identifier across the system.
+         * @example ff9ef6ffff9ef6ffff9ef6ff
+         */
+        userId: string;
+        /**
+         * @description Represents approval request type.
+         * @example timesheet
+         */
+        type: 'TIMESHEET_AND_EXPENSE' | 'TIMESHEET' | 'EXPENSE';
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateApprovalRequestNoType'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApprovalRequestDtoV1'];
+        };
+      };
+    };
+  };
   updateApprovalStatus: {
     parameters: {
       query?: never;
@@ -9909,11 +25106,11 @@ export interface operations {
       path: {
         /**
          * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
+         * @example dd087fe2dd087fe2dd087fe2
          */
         workspaceId: string;
         /**
-         * @description Represents approval request identifier across the system.
+         * @description Represents an approval request identifier across the system.
          * @example 940ab5acb07987125438b65y
          */
         approvalRequestId: string;
@@ -9928,6 +25125,47 @@ export interface operations {
     responses: {
       /** @description OK */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApprovalRequestDtoV1'];
+        };
+      };
+    };
+  };
+  createApprrovalRequest_1: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example dd087fe2dd087fe2dd087fe2
+         */
+        workspaceId: string;
+        /**
+         * @description Represents approval request type.
+         * @example timesheet
+         */
+        type: 'TIMESHEET' | 'EXPENSE';
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateApprovalRequestNoType'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
         headers: {
           [name: string]: unknown;
         };
@@ -9959,22 +25197,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description Filter whether to include archived clients or not.
          * @example false
          */
-        archived?: boolean;
+        archived?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10000,7 +25238,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10030,12 +25268,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents client identifier across the system.
+         * @description Represents a client identifier across the system.
          * @example 44a687e29ae1f428e7ebe305
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10064,12 +25302,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents client identifier across the system.
+         * @description Represents a client identifier across the system.
          * @example 44a687e29ae1f428e7ebe305
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10099,12 +25337,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents client identifier across the system.
+         * @description Represents a client identifier across the system.
          * @example 44a687e29ae1f428e7ebe305
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10130,7 +25368,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10159,7 +25397,7 @@ export interface operations {
       query?: {
         /**
          * @description If provided, you'll get a filtered list of custom fields that contain the provided string in their name.
-         * @example nationality
+         * @example location
          */
         name?: string;
         /**
@@ -10174,12 +25412,12 @@ export interface operations {
          *       "USER"
          *     ]
          */
-        entityType?: 'TIMEENTRY' | 'USER';
+        'entity-type'?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10204,6 +25442,10 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
         workspaceId: string;
       };
       cookie?: never;
@@ -10231,12 +25473,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents custom field identifier across the system.
+         * @description Represents a custom field identifier across the system.
          * @example 26a687e29ae1f428e7ebe101
          */
         customFieldId: string;
@@ -10265,7 +25507,15 @@ export interface operations {
       query?: never;
       header?: never;
       path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
         workspaceId: string;
+        /**
+         * @description Represents custom field identifier across the system.
+         * @example 26a687e29ae1f428e7ebe101
+         */
         customFieldId: string;
       };
       cookie?: never;
@@ -10281,6 +25531,138 @@ export interface operations {
       };
     };
   };
+  getCreatedEntityInfo: {
+    parameters: {
+      query: {
+        /**
+         * @description Specifies the type of document to be retrieved. Expected values are CLIENTS, PROJECTS, TAGS, TASKS, SCHEDULED_ASSIGNMENT, TIME_ENTRY, TIME_ENTRY_RATE, TIME_ENTRY_CUSTOM_FIELD_VALUE, CUSTOM_FIELDS, USER, USER_GROUPS, INVOICES, APPROVAL_REQUESTS, BALANCE, HOLIDAYS, PTO_POLICY, TIME_OFF_REQUEST.This parameter can accept multiple values, and at least one option must be provided. Based on the input, the application will return results corresponding to the selected document types.
+         * @example TIME_ENTRY
+         */
+        type: string[];
+        /**
+         * @description Represents the start date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no start date is provided, the application will set a default start date that matches the end date to create a date range of 30 days. If the end date is not specified either, the default behavior will apply from the current date.
+         * @example 2024-10-29T10:00:00Z
+         */
+        start?: string;
+        /**
+         * @description Represents the end date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no end date is provided, the application will set a default end date that matches the start date to create a date range of 30 days.
+         * @example 2024-11-28T10:00:00Z
+         */
+        end?: string;
+        page?: string;
+        limit?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': string;
+        };
+      };
+    };
+  };
+  getDeletedEntityInfo: {
+    parameters: {
+      query: {
+        /**
+         * @description Specifies the type of document to be retrieved. Expected values are CLIENTS, PROJECTS, TAGS, TASKS, SCHEDULED_ASSIGNMENT, TIME_ENTRY, TIME_ENTRY_RATE, TIME_ENTRY_CUSTOM_FIELD_VALUE, CUSTOM_FIELDS, USER, USER_GROUPS, INVOICES, APPROVAL_REQUESTS, BALANCE, HOLIDAYS, PTO_POLICY, TIME_OFF_REQUEST.This parameter can accept multiple values, and at least one option must be provided. Based on the input, the application will return results corresponding to the selected document types.
+         * @example TIME_ENTRY
+         */
+        type: string[];
+        /**
+         * @description Represents the start date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no start date is provided, the application will set a default start date that matches the end date to create a date range of 30 days. If the end date is not specified either, the default behavior will apply from the current date.
+         * @example 2024-10-29T10:00:00Z
+         */
+        start?: string;
+        /**
+         * @description Represents the end date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no end date is provided, the application will set a default end date that matches the start date to create a date range of 30 days.
+         * @example 2024-11-28T10:00:00Z
+         */
+        end?: string;
+        page?: string;
+        limit?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system (Experimental)
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PageableCollectionLogBinDocumentDto'];
+        };
+      };
+    };
+  };
+  getUpdatedEntityInfo: {
+    parameters: {
+      query: {
+        /**
+         * @description Specifies the type of document to be retrieved. Expected values are CLIENTS, PROJECTS, TAGS, TASKS, SCHEDULED_ASSIGNMENT, TIME_ENTRY, TIME_ENTRY_RATE, TIME_ENTRY_CUSTOM_FIELD_VALUE, CUSTOM_FIELDS, USER, USER_GROUPS, INVOICES, APPROVAL_REQUESTS, BALANCE, HOLIDAYS, PTO_POLICY, TIME_OFF_REQUEST.This parameter can accept multiple values, and at least one option must be provided. Based on the input, the application will return results corresponding to the selected document types.
+         * @example TIME_ENTRY
+         */
+        type: string[];
+        /**
+         * @description Represents the start date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no start date is provided, the application will set a default start date that matches the end date to create a date range of 30 days. If the end date is not specified either, the default behavior will apply from the current date.
+         * @example 2024-10-29T10:00:00Z
+         */
+        start?: string;
+        /**
+         * @description Represents the end date in yyyy-MM-ddThh:mm:ssZ format. This parameter is optional; if no end date is provided, the application will set a default end date that matches the start date to create a date range of 30 days.
+         * @example 2024-11-28T10:00:00Z
+         */
+        end?: string;
+        page?: string;
+        limit?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': string;
+        };
+      };
+    };
+  };
   getExpenses: {
     parameters: {
       query?: {
@@ -10288,22 +25670,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description If provided, you'll get a filtered list of expenses which match the provided string in the user ID linked to the expense.
          * @example 5a0ab5acb07987125438b60f
          */
-        userId?: string;
+        'user-id'?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10329,7 +25711,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10370,17 +25752,17 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description Flag to filter results based on whether category is archived or not.
          * @example true
          */
-        archived?: string;
+        archived?: boolean;
         /**
          * @description If provided, you'll get a filtered list of expense categories that matches the provided string in their name.
          * @example procurement
@@ -10390,7 +25772,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10416,7 +25798,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10446,12 +25828,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents category identifier across the system.
+         * @description Represents a category identifier across the system.
          * @example 89a687e29ae1f428e7ebe567
          */
         categoryId: string;
@@ -10481,12 +25863,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents category identifier across the system.
+         * @description Represents a category identifier across the system.
          * @example 89a687e29ae1f428e7ebe567
          */
         categoryId: string;
@@ -10510,12 +25892,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents category identifier across the system.
+         * @description Represents a category identifier across the system.
          * @example 89a687e29ae1f428e7ebe567
          */
         categoryId: string;
@@ -10545,12 +25927,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents expense identifier across the system.
+         * @description Represents an expense identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         expenseId: string;
@@ -10576,12 +25958,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents expense identifier across the system.
+         * @description Represents an expense identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         expenseId: string;
@@ -10611,12 +25993,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents expense identifier across the system.
+         * @description Represents an expense identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         expenseId: string;
@@ -10640,17 +26022,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents file identifier across the system.
+         * @description Represents a file identifier across the system.
          * @example 745687e29ae1f428e7ebe890
          */
         fileId: string;
         /**
-         * @description Represents expense identifier across the system.
+         * @description Represents an expense identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         expenseId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10665,7 +26047,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          '*/*': string[];
+          '*/*': string;
         };
       };
     };
@@ -10682,7 +26064,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 60f91b3ffdaf031696ec61a8
          */
         workspaceId: string;
@@ -10708,7 +26090,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 60f91b3ffdaf031696ec61a8
          */
         workspaceId: string;
@@ -10736,25 +26118,25 @@ export interface operations {
     parameters: {
       query: {
         /**
-         * @description If provided, you'll get a filtered list of holidays assigned to user.
+         * @description Filter list of holidays assigned to user.
          * @example 60f924bafdaf031696ec6218
          */
         'assigned-to': string;
         /**
-         * @description If provided, you'll get a filtered list of holidays starting from start date. Expected date format yyyy-mm-dd
-         * @example 2022-12-03
+         * @description Filter list of holidays starting from start date. Expected date format yyyy-MM-ddThh:mm:ssZ
+         * @example 2022-12-03T10:59:59.999Z
          */
         start: string;
         /**
-         * @description If provided, you'll get a filtered list of holidays ending by end date. Expected date format yyyy-mm-dd
-         * @example 2022-12-05
+         * @description Filter list of holidays ending by end date. Expected date format yyyy-MM-ddThh:mm:ssZ
+         * @example 2022-12-05T23:59:59.999Z
          */
         end: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 60f91b3ffdaf031696ec61a8
          */
         workspaceId: string;
@@ -10780,12 +26162,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 60f91b3ffdaf031696ec61a8
          */
         workspaceId: string;
         /**
-         * @description Represents holiday identifier across the system.
+         * @description Represents a holiday identifier across the system.
          * @example 60f927920658241e3cf35e02
          */
         holidayId: string;
@@ -10815,12 +26197,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 60f91b3ffdaf031696ec61a8
          */
         workspaceId: string;
         /**
-         * @description Represents holiday identifier across the system.
+         * @description Represents a holiday identifier across the system.
          * @example 60f927920658241e3cf35e02
          */
         holidayId: string;
@@ -10846,7 +26228,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10877,12 +26259,12 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description If provided, you'll get a filtered result of invoices that matches the provided string in the user ID linked to the expense.
          * @example [
@@ -10907,7 +26289,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10933,7 +26315,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10963,7 +26345,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -10993,7 +26375,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11019,7 +26401,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11047,12 +26429,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 83q687e29ae1f428e7ebe195
          */
         invoiceId: string;
@@ -11078,12 +26460,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
@@ -11113,12 +26495,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
@@ -11142,10 +26524,15 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
       };
       cookie?: never;
     };
@@ -11174,12 +26561,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11194,7 +26581,113 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          '*/*': string[];
+          '*/*': string;
+        };
+      };
+    };
+  };
+  addInvoiceItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents an invoice identifier across the system.
+         * @example 83q687e29ae1f428e7ebe195
+         */
+        invoiceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateInvoiceItemRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InvoiceOverviewDtoV1'];
+        };
+      };
+    };
+  };
+  importTimeEntriesAndExpenses: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents an invoice identifier across the system.
+         * @example 83q687e29ae1f428e7ebe195
+         */
+        invoiceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ImportTimeEntriesAndExpensesRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InvoiceOverviewDtoV1'];
+        };
+      };
+    };
+  };
+  removeInvoiceItem: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents an invoice identifier across the system.
+         * @example 83q687e29ae1f428e7ebe195
+         */
+        invoiceId: string;
+        /**
+         * @description Represents an invoice item order.
+         * @example 3
+         */
+        order: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InvoiceOverviewDtoV1'];
         };
       };
     };
@@ -11206,22 +26699,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
@@ -11247,12 +26740,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
@@ -11282,17 +26775,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents payment identifier across the system.
+         * @description Represents a payment identifier across the system.
          * @example 56p687e29ae1f428e7ebe456
          */
         paymentId: string;
@@ -11318,12 +26811,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents invoice identifier across the system.
+         * @description Represents an invoice identifier across the system.
          * @example 78a687e29ae1f428e7ebe303
          */
         invoiceId: string;
@@ -11345,18 +26838,48 @@ export interface operations {
       };
     };
   };
+  addLimitedUsers: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddLimitedUsersRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['WorkspaceDtoV1'];
+        };
+      };
+    };
+  };
   getMemberProfile: {
     parameters: {
       query?: never;
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -11382,12 +26905,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -11411,45 +26934,6 @@ export interface operations {
       };
     };
   };
-  changeUserMemberEmail: {
-    parameters: {
-      query?: never;
-      header?: {
-        /**
-         * @description Represents a subdomain name.
-         * @example coolestcompany
-         */
-        'Sub-Domain-Name'?: string;
-      };
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 64a687e29ae1f428e7ebe303
-         */
-        workspaceId: string;
-        /**
-         * @description Represents user identifier across the system.
-         * @example 5a0ab5acb07987125438b60f
-         */
-        userId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ChangeEmailRequest'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
   getProjects: {
     parameters: {
       query?: {
@@ -11459,11 +26943,11 @@ export interface operations {
          */
         name?: string;
         /** @description Flag to toggle on/off strict search mode. When set to true, search by name will only return projects whose name exactly matches the string value given for the 'name' parameter. When set to false, results will also include projects whose name contain the string value, but could be longer than the string value itself. For example, if there is a project with the name 'applications', and the search value is 'app', setting strict-name-search to true will not return that project in the results, whereas setting it to false will. */
-        'strict-name-search'?: string;
+        'strict-name-search'?: boolean;
         /** @description If provided and set to true, you'll only get archived projects. If omitted, you'll get both archived and non-archived projects. */
-        archived?: string;
+        archived?: boolean;
         /** @description If provided and set to true, you'll only get billable projects. If omitted, you'll get both billable and non-billable projects. */
-        billable?: string;
+        billable?: boolean;
         /**
          * @description If provided, you'll get a filtered list of projects that contain clients which match any of the provided ids.
          * @example [
@@ -11471,9 +26955,9 @@ export interface operations {
          *       "64c777ddd3fcab07cfbb210c"
          *     ]
          */
-        clients?: string;
+        clients?: string[];
         /** @description If set to true, you'll get a filtered list of projects that contain clients which match the provided id(s) in 'clients' field. If set to false, you'll get a filtered list of projects which do NOT contain clients that match the provided id(s) in 'clients' field. */
-        'contains-client'?: string;
+        'contains-client'?: boolean;
         /**
          * @description Filters projects based on client status provided.
          * @example ACTIVE
@@ -11486,16 +26970,16 @@ export interface operations {
          *       "64c777ddd3fcab07cfbb210c"
          *     ]
          */
-        users?: string;
+        users?: string[];
         /** @description If set to true, you'll get a filtered list of projects that contain users which match the provided id(s) in 'users' field. If set to false, you'll get a filtered list of projects which do NOT contain users which match the provided id(s) in 'users' field. */
-        'contains-user'?: string;
+        'contains-user'?: boolean;
         /**
          * @description Filters projects based on user status provided.
          * @example ALL
          */
         'user-status'?: 'PENDING' | 'ACTIVE' | 'DECLINED' | 'INACTIVE' | 'ALL';
         /** @description Filters projects based on whether they are used as a template or not. */
-        'is-template'?: string;
+        'is-template'?: boolean;
         /**
          * @description Sorts the results by the given column/field.
          * @example NAME
@@ -11508,37 +26992,47 @@ export interface operations {
          */
         'sort-order'?: 'ASCENDING' | 'DESCENDING';
         /** @description If set to true, results will contain additional information about the project. */
-        hydrated?: string;
+        hydrated?: boolean;
         /**
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description Valid set of string(s). If provided, you'll get a filtered list of projects that matches the provided access.
          * @example PUBLIC
          */
         access?: 'PUBLIC' | 'PRIVATE';
         /**
-         * @description Represents maximum number of expenses to fetch.
+         * @description Represents the maximum number of expenses to fetch.
          * @example 10
          */
-        'expense-limit'?: string;
+        'expense-limit'?: number;
         /**
          * @description If provided, you will get expenses dated before the provided value in yyyy-MM-dd format.
          * @example 2024-12-31
          */
         'expense-date'?: string;
+        /**
+         * @description If provided, you'll get a filtered list of projects that contain groups which match any of the provided ids.
+         * @example [
+         *       "5a0ab5acb07987125438b60f",
+         *       "64c777ddd3fcab07cfbb210c"
+         *     ]
+         */
+        userGroups?: string[];
+        /** @description If set to true, you'll get a filtered list of projects that contain groups which match the provided id(s) in 'userGroups' field. If set to false, you'll get a filtered list of projects which do NOT contain groups which match the provided id(s) in 'userGroups' field. */
+        'contains-group'?: boolean;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11564,7 +27058,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11588,21 +27082,51 @@ export interface operations {
       };
     };
   };
+  createProjectFromTemplate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateProjectFromTemplateV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProjectDtoImplV1'];
+        };
+      };
+    };
+  };
   getProject: {
     parameters: {
       query?: {
         /** @description If set to true, results will contain additional information about the project */
-        hydrated?: string;
+        hydrated?: boolean;
         /**
          * @description If provided, you'll get a filtered list of custom fields that matches the provided string with the custom field entity type.
          * @example TIMEENTRY
          */
-        customFieldEntityType?: 'TIMEENTRY' | 'USER';
+        'custom-field-entity-type'?: string;
         /**
-         * @description Represents maximum number of expenses to fetch.
+         * @description Represents the maximum number of expenses to fetch.
          * @example 10
          */
-        'expense-limit'?: string;
+        'expense-limit'?: number;
         /**
          * @description If provided, you will get expenses dated before the provided value in yyyy-MM-dd format.
          * @example 2024-12-31
@@ -11612,12 +27136,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11643,12 +27167,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11678,12 +27202,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11705,24 +27229,27 @@ export interface operations {
   };
   getCustomFieldsOfProject: {
     parameters: {
-      query: {
+      query?: {
         /**
          * @description If provided, you'll get a filtered list of custom fields that matches the provided string with the custom field status.
          * @example INACTIVE
          */
-        status: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
-        /** @example TIMEENTRY */
-        entityType?: 'TIMEENTRY' | 'USER';
+        status?: 'INACTIVE' | 'VISIBLE' | 'INVISIBLE';
+        /**
+         * @description If provided, you'll get a filtered list of custom fields that matches the provided string with the custom field entity type.
+         * @example TIMEENTRY
+         */
+        'entity-type'?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11748,17 +27275,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         projectId: string;
         /**
-         * @description Represents custom field identifier across the system.
+         * @description Represents a custom field identifier across the system.
          * @example 26a687e29ae1f428e7ebe101
          */
         customFieldId: string;
@@ -11784,17 +27311,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         projectId: string;
         /**
-         * @description Represents custom field identifier across the system.
+         * @description Represents a custom field identifier across the system.
          * @example 26a687e29ae1f428e7ebe101
          */
         customFieldId: string;
@@ -11824,12 +27351,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11859,12 +27386,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11894,12 +27421,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -11932,19 +27459,19 @@ export interface operations {
          */
         name?: string;
         /** @description Flag to toggle on/off strict search mode. When set to true, search by name only will return tasks whose name exactly matches the string value given for the 'name' parameter. When set to false, results will also include tasks whose name contain the string value, but could be longer than the string value itself. For example, if there is a task with the name 'applications', and the search value is 'app', setting strict-name-search to true will not return that task in the results, whereas setting it to false will. */
-        'strict-name-search'?: string;
+        'strict-name-search'?: boolean;
         /** @description Filters search results whether task is active or not. */
-        'is-active'?: string;
+        'is-active'?: boolean;
         /**
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
-         * @example 1
+         * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description Represents the column as criteria for sorting tasks.
          * @example ID
@@ -11959,12 +27486,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -11988,17 +27515,17 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Flag to set whether task will have assignee or none. */
-        'contains-assignee'?: string;
+        'contains-assignee'?: boolean;
       };
       header?: never;
       path: {
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12028,17 +27555,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents task identifier across the system.
+         * @description Represents a task identifier across the system.
          * @example 57a687e29ae1f428e7ebe107
          */
         id: string;
@@ -12068,17 +27595,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents task identifier across the system.
+         * @description Represents a task identifier across the system.
          * @example 57a687e29ae1f428e7ebe107
          */
         id: string;
@@ -12108,17 +27635,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents task identifier across the system.
+         * @description Represents a task identifier across the system.
          * @example 57a687e29ae1f428e7ebe107
          */
         taskId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12142,7 +27669,7 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Flag to set whether task will have assignee or none. */
-        'contains-assignee'?: string;
+        'contains-assignee'?: boolean;
         /**
          * @description Represents a membership status.
          * @example ACTIVE
@@ -12153,17 +27680,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents task identifier across the system.
+         * @description Represents a task identifier across the system.
          * @example 57a687e29ae1f428e7ebe107
          */
         taskId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
@@ -12193,17 +27720,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents task identifier across the system.
+         * @description Represents a task identifier across the system.
          * @example 57a687e29ae1f428e7ebe107
          */
         taskId: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 25b687e29ae1f428e7ebe123
          */
         projectId: string;
@@ -12229,12 +27756,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
@@ -12264,17 +27791,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 4a0ab5acb07987125438b60f
          */
         userId: string;
@@ -12304,17 +27831,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 5b641568b07987035750505e
          */
         projectId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 4a0ab5acb07987125438b60f
          */
         userId: string;
@@ -12347,12 +27874,12 @@ export interface operations {
          */
         name?: string;
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2020-01-01T00:00:00Z
          */
         start: string;
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2021-01-01T00:00:00Z
          */
         end: string;
@@ -12370,17 +27897,17 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12404,17 +27931,17 @@ export interface operations {
     parameters: {
       query: {
         /**
-         * @description Represents term for searching projects and clients by name.
+         * @description Represents a term for searching projects and clients by name.
          * @example Project name
          */
         search?: string;
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2020-01-01T00:00:00Z
          */
         start: string;
         /**
-         * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2021-01-01T00:00:00Z
          */
         end: string;
@@ -12422,17 +27949,17 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12452,16 +27979,46 @@ export interface operations {
       };
     };
   };
+  getFilteredProjectTotals: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProjectTotalsRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SchedulingProjectsTotalsDtoV1'][];
+        };
+      };
+    };
+  };
   getProjectTotalsForSingleProject: {
     parameters: {
       query: {
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2020-01-01T00:00:00Z
          */
         start: string;
         /**
-         * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2021-01-01T00:00:00Z
          */
         end: string;
@@ -12469,12 +28026,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents project identifier across the system.
+         * @description Represents a project identifier across the system.
          * @example 56b687e29ae1f428e7ebe504
          */
         projectId: string;
@@ -12500,7 +28057,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12528,7 +28085,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12564,12 +28121,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents assignment identifier across the system.
+         * @description Represents an assignment identifier across the system.
          * @example 5b641568b07987035750505e
          */
         assignmentId: string;
@@ -12595,12 +28152,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents assignment identifier across the system.
+         * @description Represents an assignment identifier across the system.
          * @example 5b641568b07987035750505e
          */
         assignmentId: string;
@@ -12630,12 +28187,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents assignment identifier across the system.
+         * @description Represents an assignment identifier across the system.
          * @example 5b641568b07987035750505e
          */
         assignmentId: string;
@@ -12665,7 +28222,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12696,19 +28253,19 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2020-01-01T00:00:00Z
          */
         start: string;
         /**
-         * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2021-01-01T00:00:00Z
          */
         end: string;
@@ -12716,12 +28273,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -12747,12 +28304,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents assignment identifier across the system.
+         * @description Represents an assignment identifier across the system.
          * @example 5b641568b07987035750505e
          */
         assignmentId: string;
@@ -12785,7 +28342,7 @@ export interface operations {
          */
         name?: string;
         /** @description Flag to toggle on/off strict search mode. When set to true, search by name will only return tags whose name exactly matches the string value given for the 'name' parameter. When set to false, results will also include tags whose name contain the string value, but could be longer than the string value itself. For example, if there is a tag with the name 'applications', and the search value is 'app', setting strict-name-search to true will not return that tag in the results, whereas setting it to false will. */
-        'strict-name-search'?: string;
+        'strict-name-search'?: boolean;
         /**
          * @description Represents a list of excluded ids
          * @example [
@@ -12793,14 +28350,14 @@ export interface operations {
          *       "3r8687e29ae1f428e7eg567y"
          *     ]
          */
-        excludedIds?: string;
+        'excluded-ids'?: string;
         /**
-         * @description Represents column to be used as sorting criteria.
+         * @description Represents a column to be used as sorting criteria.
          * @example NAME
          */
         'sort-column'?: 'ID' | 'NAME';
         /**
-         * @description Represents sorting mode.
+         * @description Represents a sorting mode.
          * @example ASCENDING
          */
         'sort-order'?: 'ASCENDING' | 'DESCENDING';
@@ -12808,22 +28365,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description Filters the result whether tags are archived or not.
          * @example false
          */
-        archived?: string;
+        archived?: boolean;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12849,7 +28406,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12879,12 +28436,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents tag identifier across the system.
+         * @description Represents a tag identifier across the system.
          * @example 21s687e29ae1f428e7ebe404
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12910,12 +28467,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents tag identifier across the system.
+         * @description Represents a tag identifier across the system.
          * @example 21s687e29ae1f428e7ebe404
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12945,12 +28502,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents tag identifier across the system.
+         * @description Represents a tag identifier across the system.
          * @example 21s687e29ae1f428e7ebe404
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -12970,13 +28527,180 @@ export interface operations {
       };
     };
   };
+  getTemplates: {
+    parameters: {
+      query?: {
+        /** @description If provided, you'll get a filtered list of templates that contain the provided string in their name. */
+        name?: string;
+        /** @description If set to true will filter out inactive template projects and tasks. */
+        cleansed?: boolean;
+        /** @description If set to true will return hydrated template projects and tasks. */
+        hydrated?: boolean;
+        page?: number;
+        'page-size'?: number;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplateDto'][];
+        };
+      };
+    };
+  };
+  createMany: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TemplateRequest'][];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplateDtoImpl'][];
+        };
+      };
+    };
+  };
+  getTemplate: {
+    parameters: {
+      query?: {
+        /** @description If set to true will filter out inactive template projects and tasks. */
+        cleansed?: boolean;
+        /** @description If set to true will return hydrated template projects and tasks. */
+        hydrated?: boolean;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a template identifier across the system.
+         * @example 5b6d45c4b0798751107762b8
+         */
+        templateId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplateDto'];
+        };
+      };
+    };
+  };
+  delete_1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a template identifier across the system.
+         * @example 5b6d45c4b0798751107762b8
+         */
+        templateId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplateDtoImpl'];
+        };
+      };
+    };
+  };
+  update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a template identifier across the system.
+         * @example 5b6d45c4b0798751107762b8
+         */
+        templateId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TemplatePatchRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TemplateDtoImpl'];
+        };
+      };
+    };
+  };
   createTimeEntry: {
     parameters: {
       query?: never;
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13000,13 +28724,43 @@ export interface operations {
       };
     };
   };
+  getMultipleTimeEntries: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GetTimeEntriesByIdsRequest'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeEntryWithRatesDtoV1'][];
+        };
+      };
+    };
+  };
   updateInvoicedStatus: {
     parameters: {
       query?: never;
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13057,17 +28811,17 @@ export interface operations {
     parameters: {
       query?: {
         /** @description Flag to set whether to include additional information of a time entry or not. */
-        hydrated?: string;
+        hydrated?: boolean;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents time entry identifier across the system.
+         * @description Represents a time entry identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         id: string;
@@ -13093,12 +28847,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents time entry identifier across the system.
+         * @description Represents a time entry identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         id: string;
@@ -13128,12 +28882,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents time entry identifier across the system.
+         * @description Represents a time entry identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         id: string;
@@ -13151,16 +28905,702 @@ export interface operations {
       };
     };
   };
+  createBalanceAssignment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateBalanceAssignmentV1Request'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  getBalanceAssignmentsForUserAndPolicy: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents user identifier across the system.
+         * @example 60f924bafdaf031696ec6218
+         */
+        userId: string;
+        /**
+         * @description Represents policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['BalanceAssignmentV1Dto'][];
+        };
+      };
+    };
+  };
+  updateBalanceAssignment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents user identifier across the system.
+         * @example 60f924bafdaf031696ec6218
+         */
+        userId: string;
+        /**
+         * @description Represents policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+        /**
+         * @description Represents balance assignment identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        balanceAssignmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateBalanceAssignmentV1Request'];
+      };
+    };
+    responses: {
+      /** @description No Content */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  deleteBalanceAssignment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents user identifier across the system.
+         * @example 60f924bafdaf031696ec6218
+         */
+        userId: string;
+        /**
+         * @description Represents policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+        /**
+         * @description Represents balance assignment identifier across the system.
+         * @example 63034cd0cb0fb876a57e01d7
+         */
+        balanceAssignmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DeleteBalanceAssignmentV1Request'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  getBalancesForPolicy: {
+    parameters: {
+      query?: {
+        /** @example 1 */
+        page?: number;
+        /** @example 50 */
+        'page-size'?: number;
+        /**
+         * @description If provided, you'll get result sorted by sort column.
+         * @example USER
+         */
+        sort?: 'USER' | 'POLICY' | 'USED' | 'BALANCE' | 'TOTAL';
+        /**
+         * @description Sort results in ascending or descending order.
+         * @example ASCENDING
+         */
+        'sort-order'?: 'ASCENDING' | 'DESCENDING';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['BalancesWithCountDtoV1'];
+        };
+      };
+    };
+  };
+  updateBalance: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateBalanceRequestV1'];
+      };
+    };
+    responses: {
+      /** @description No Content */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  getBalancesForUser: {
+    parameters: {
+      query?: {
+        /** @description Page number. */
+        page?: string;
+        /** @description Page size. */
+        'page-size'?: string;
+        /**
+         * @description Sort result based on given criteria
+         * @example POLICY
+         */
+        sort?: 'USER' | 'POLICY' | 'USED' | 'BALANCE' | 'TOTAL';
+        /**
+         * @description Sort result by providing sort order.
+         * @example ASCENDING
+         */
+        'sort-order'?: 'ASCENDING' | 'DESCENDING';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a user identifier across the system.
+         * @example 60f924bafdaf031696ec6218
+         */
+        userId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          '*/*': components['schemas']['BalancesWithCountDtoV1'];
+        };
+      };
+    };
+  };
+  findPoliciesForWorkspace: {
+    parameters: {
+      query?: {
+        /** @description Page number. */
+        page?: string;
+        /**
+         * @description Page size.
+         * @example 50
+         */
+        'page-size'?: number;
+        /**
+         * @description If provided, you'll get a filtered list of policies that contain the provided string in their name.
+         * @example Holidays
+         */
+        name?: string;
+        /**
+         * @description If provided, you'll get a filtered list of policies with the corresponding status.
+         * @example ACTIVE
+         */
+        status?: 'ACTIVE' | 'ARCHIVED' | 'ALL';
+        'sort-column'?: string;
+        'sort-order'?: string;
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyDtoV1'][];
+        };
+      };
+    };
+  };
+  createPolicy: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreatePolicyRequestV1'];
+      };
+    };
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyDtoV1'];
+        };
+      };
+    };
+  };
+  getPolicy: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyDtoV1'];
+        };
+      };
+    };
+  };
+  updatePolicy: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdatePolicyRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyDtoV1'];
+        };
+      };
+    };
+  };
+  deletePolicy: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  updatePolicyStatus: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChangePolicyStatusRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PolicyDtoV1'];
+        };
+      };
+    };
+  };
+  createTimeOffRequest: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display dates.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateTimeOffRequestV1Request'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeOffRequestFullV1Dto'];
+        };
+      };
+    };
+  };
+  deleteTimeOffRequest: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display dates.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+        /**
+         * @description Represents a time off request identifier across the system.
+         * @example 6308850156b7d75ea8fd3fbd
+         */
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeOffRequestV1Dto'];
+        };
+      };
+    };
+  };
+  changeTimeOffRequestStatus: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display dates.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+        /**
+         * @description Represents a time off request identifier across the system.
+         * @example 6308850156b7d75ea8fd3fbd
+         */
+        requestId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StatusTimeOffRequestV1Request'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeOffRequestV1Dto'];
+        };
+      };
+    };
+  };
+  createTimeOffRequestForOther: {
+    parameters: {
+      query?: {
+        /**
+         * @description Represents time view mode used to display dates.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a policy identifier across the system.
+         * @example 63034cd0cb0fb876a57e93ad
+         */
+        policyId: string;
+        /**
+         * @description Represents a user identifier across the system.
+         * @example 60f924bafdaf031696ec6218
+         */
+        userId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateTimeOffRequestV1Request'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeOffRequestFullV1Dto'];
+        };
+      };
+    };
+  };
+  getTimeOffRequest: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 60f91b3ffdaf031696ec61a8
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GetTimeOffRequestsV1Request'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TimeOffRequestsWithCountV1Dto'];
+        };
+      };
+    };
+  };
   getUserGroups: {
     parameters: {
       query?: {
         /**
-         * @description If provided, you'lll get a filtered list of groups that matches the string provided in their project id.
+         * @description If provided, you'll get a filtered list of groups that matches the string provided in their project id.
          * @example 5a0ab5acb07987125438b60f
          */
-        projectId?: string;
+        'project-id'?: string;
         /**
-         * @description If provided, you'lll get a filtered list of groups that matches the string provided in their name.
+         * @description If provided, you'll get a filtered list of groups that matches the string provided in their name.
          * @example development_team
          */
         name?: string;
@@ -13178,17 +29618,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
+        /**
+         * @description If provided, you'll get a list of team managers assigned to this user group.
+         * @example true
+         */
+        includeTeamManagers?: boolean;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13214,7 +29659,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13244,12 +29689,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents user group identifier across the system.
+         * @description Represents a user group identifier across the system.
          * @example 76a687e29ae1f428e7ebe101
          */
         id: string;
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13279,12 +29724,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user group identifier across the system.
+         * @description Represents a user group identifier across the system.
          * @example 76a687e29ae1f428e7ebe101
          */
         id: string;
@@ -13310,12 +29755,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user group identifier across the system.
+         * @description Represents a user group identifier across the system.
          * @example 76a687e29ae1f428e7ebe101
          */
         userGroupId: string;
@@ -13345,17 +29790,17 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user group identifier across the system.
+         * @description Represents a user group identifier across the system.
          * @example 76a687e29ae1f428e7ebe101
          */
         userGroupId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13379,17 +29824,17 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Represents term for searching time entries by description.
+         * @description Represents a term for searching time entries by description.
          * @example Description keywords
          */
         description?: string;
         /**
-         * @description Represents start date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents a start date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2020-01-01T00:00:00Z
          */
         start?: string;
         /**
-         * @description Represents end date in yyyy-MM-ddThh:mm:ssZ format.
+         * @description Represents an end date in the yyyy-MM-ddThh:mm:ssZ format.
          * @example 2021-01-01T00:00:00Z
          */
         end?: string;
@@ -13410,40 +29855,45 @@ export interface operations {
          *       "7e4117fe8c625f38930d57b8"
          *     ]
          */
-        tags?: string;
+        tags?: string[];
         /** @description Flag to set whether to only get time entries which have a project. */
-        'project-required'?: string;
+        'project-required'?: boolean;
         /** @description Flag to set whether to only get time entries which have tasks. */
-        'task-required'?: string;
+        'task-required'?: boolean;
         /** @description Flag to set whether to include additional information on time entries or not. */
-        hydrated?: string;
+        hydrated?: boolean;
         /**
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /** @description Flag to set whether to filter only in progress time entries. */
-        'in-progress'?: boolean;
+        'in-progress'?: string;
         /**
          * @description Valid yyyy-MM-ddThh:mm:ssZ format date. If provided, filters results within the week before the datetime provided and only those entries with assigned project or task.
          * @example 2020-01-01T00:00:00Z
          */
         'get-week-before'?: string;
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13467,17 +29917,22 @@ export interface operations {
     parameters: {
       query?: {
         /** @description If set to true, results will contain additional information about the time entry. */
-        hydrated?: string;
+        hydrated?: boolean;
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13505,20 +29960,21 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Represents time entry identifier across the system.
+         * @description Represents a time entry identifier across the system.
          * @example 64c777ddd3fcab07cfbb210c
          */
         'from-entry'?: string;
+        timeViewMode?: 'TIME_SENSITIVE_VIEW' | 'AGGREGATED_TIME_VIEW';
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13549,17 +30005,17 @@ export interface operations {
          * @description Represents a list of time entry ids to delete.
          * @example 5a0ab5acb07987125438b60f
          */
-        'time-entry-ids': string;
+        'time-entry-ids': string[];
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13585,12 +30041,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13616,21 +30072,27 @@ export interface operations {
   };
   duplicateTimeEntry: {
     parameters: {
-      query?: never;
+      query?: {
+        /**
+         * @description Represents time view mode used to display time entries.
+         * @example TIME_SENSITIVE_VIEW
+         */
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
         /**
-         * @description Represents time entry identifier across the system.
+         * @description Represents a time entry identifier across the system.
          * @example 8j39fn9307hh5125439g2ast
          */
         id: string;
@@ -13652,7 +30114,7 @@ export interface operations {
   };
   getUsersOfWorkspace: {
     parameters: {
-      query?: {
+      query: {
         /**
          * @description If provided, you'll get a filtered list of users that contain the provided string in their email address.
          * @example mail@example.com
@@ -13662,7 +30124,7 @@ export interface operations {
          * @description If provided, you'll get a list of users that have access to the project.
          * @example 21a687e29ae1f428e7ebe606
          */
-        projectId?: string;
+        'project-id'?: string;
         /**
          * @description If provided, you'll get a filtered list of users with the corresponding status.
          * @example ACTIVE
@@ -13672,7 +30134,7 @@ export interface operations {
          * @description If provided, you'll get a filtered list of users with the corresponding account status filter. If not, this will only filter ACTIVE, PENDING_EMAIL_VERIFICATION, and NOT_REGISTERED Users.
          * @example LIMITED
          */
-        accountStatuses?: string;
+        'account-statuses'?: string;
         /**
          * @description If provided, you'll get a filtered list of users that contain the provided string in their name
          * @example John
@@ -13696,27 +30158,27 @@ export interface operations {
          */
         'sort-order'?: 'ASCENDING' | 'DESCENDING';
         /**
-         * @description Specifies the current page.
+         * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
-         * @description Specifies the page size.
+         * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
         /**
          * @description If provided, you'll get all users along with workspaces, groups, or projects they have access to. Default value is NONE.
          * @example WORKSPACE
          */
         memberships?: 'ALL' | 'NONE' | 'WORKSPACE' | 'PROJECT' | 'USERGROUP';
-        /** @description If you pass along includeRoles=true, you'll get each user's detailed manager role (including projects and members for whome they're managers) */
-        includeRoles?: boolean;
+        /** @description If you pass along includeRoles=true, you'll get each user's detailed manager role (including projects and members which they manage) */
+        'include-roles': string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13738,14 +30200,14 @@ export interface operations {
   };
   addUsers: {
     parameters: {
-      query?: {
+      query: {
         /** @description Indicates whether to send an email when user is added to the workspace. */
-        sendEmail?: string;
+        'send-email': string;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13775,7 +30237,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -13805,12 +30267,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 89b687e29ae1f428e7ebe912
          */
         userId: string;
@@ -13840,12 +30302,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 89b687e29ae1f428e7ebe912
          */
         userId: string;
@@ -13871,12 +30333,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 89b687e29ae1f428e7ebe912
          */
         userId: string;
@@ -13906,12 +30368,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -13946,12 +30408,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 89b687e29ae1f428e7ebe912
          */
         userId: string;
@@ -13999,22 +30461,22 @@ export interface operations {
          * @description Page number.
          * @example 1
          */
-        page?: string;
+        page?: number;
         /**
          * @description Page size.
          * @example 50
          */
-        'page-size'?: string;
+        'page-size'?: number;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -14040,12 +30502,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -14075,12 +30537,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents user identifier across the system.
+         * @description Represents a user identifier across the system.
          * @example 5a0ab5acb07987125438b60f
          */
         userId: string;
@@ -14106,7 +30568,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Represents webhook type.
+         * @description Represents a webhook type.
          * @example USER_CREATED
          */
         type?: 'USER_CREATED' | 'SYSTEM' | 'ADDON';
@@ -14114,7 +30576,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -14140,7 +30602,7 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
@@ -14170,12 +30632,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents webhook identifier across the system.
+         * @description Represents a webhook identifier across the system.
          * @example 5b715448b0798751107918ab
          */
         webhookId: string;
@@ -14201,12 +30663,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents webhook identifier across the system.
+         * @description Represents a webhook identifier across the system.
          * @example 5b715448b0798751107918ab
          */
         webhookId: string;
@@ -14236,12 +30698,12 @@ export interface operations {
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents webhook identifier across the system.
+         * @description Represents a webhook identifier across the system.
          * @example 5b715448b0798751107918ab
          */
         webhookId: string;
@@ -14262,19 +30724,25 @@ export interface operations {
   getLogsForWebhook: {
     parameters: {
       query?: {
-        /** @description Page number. */
-        page?: string;
-        /** @description Page size. */
-        size?: string;
+        /**
+         * @description Page number.
+         * @example 1
+         */
+        page?: number;
+        /**
+         * @description Page size.
+         * @example 50
+         */
+        size?: number;
       };
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
-        /** @description Represents webhook identifier across the system. */
+        /** @description Represents a webhook identifier across the system. */
         webhookId: string;
       };
       cookie?: never;
@@ -14296,18 +30764,65 @@ export interface operations {
       };
     };
   };
+  getWebhookEventStatusesWithLatestLog: {
+    parameters: {
+      query?: {
+        /**
+         * @description Page number.
+         * @example 1
+         */
+        page?: number;
+        /**
+         * @description Page size.
+         * @example 50
+         */
+        size?: number;
+        /**
+         * @description Represents a filter for webhook event status.
+         * @example FAILED
+         */
+        statuses?: 'SUCCEEDED' | 'RETRYING' | 'FAILED';
+      };
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+        /**
+         * @description Represents a webhook identifier across the system.
+         * @example 6973710805e44c5a46763239
+         */
+        webhookId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['WebhookEventStatusWithLatestLogDtoV1'][];
+        };
+      };
+    };
+  };
   generateNewToken: {
     parameters: {
       query?: never;
       header?: never;
       path: {
         /**
-         * @description Represents workspace identifier across the system.
+         * @description Represents a workspace identifier across the system.
          * @example 64a687e29ae1f428e7ebe303
          */
         workspaceId: string;
         /**
-         * @description Represents webhook identifier across the system.
+         * @description Represents a webhook identifier across the system.
          * @example 5b715448b0798751107918ab
          */
         webhookId: string;
@@ -14327,516 +30842,6 @@ export interface operations {
       };
     };
   };
-  getBalancesForPolicy: {
-    parameters: {
-      query?: {
-        /** @example 1 */
-        page?: string;
-        /** @example 50 */
-        'page-size'?: string;
-        /**
-         * @description If provided, you'll get result sorted by sort column.
-         * @example USER
-         */
-        sort?: 'USER' | 'POLICY' | 'USED' | 'BALANCE' | 'TOTAL';
-        /**
-         * @description Sort results in ascending or descending order.
-         * @example ASCENDING
-         */
-        'sort-order'?: 'ASCENDING' | 'DESCENDING';
-      };
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BalancesWithCountDtoV1'];
-        };
-      };
-    };
-  };
-  updateBalancesForUsers: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ChangeBalanceRequestV1'];
-      };
-    };
-    responses: {
-      /** @description No Content */
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  getBalancesForUser: {
-    parameters: {
-      query?: {
-        /** @description Page number. */
-        page?: number;
-        /** @description Page size. */
-        'page-size'?: number;
-        /**
-         * @description Sort result based on given criteria
-         * @example POLICY
-         */
-        sort?: 'USER' | 'POLICY' | 'USED' | 'BALANCE' | 'TOTAL';
-        /**
-         * @description Sort result by providing sort order.
-         * @example ASCENDING
-         */
-        'sort-order'?: 'ASCENDING' | 'DESCENDING';
-      };
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents user identifier across the system.
-         * @example 60f924bafdaf031696ec6218
-         */
-        userId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['BalancesWithCountDtoV1'];
-        };
-      };
-    };
-  };
-  findPoliciesForWorkspace: {
-    parameters: {
-      query?: {
-        /** @description Page number. */
-        page?: number;
-        /**
-         * @description Page size.
-         * @example 50
-         */
-        'page-size'?: string;
-        /**
-         * @description If provided, you'll get a filtered list of policies that contain the provided string in their name.
-         * @example Holidays
-         */
-        name?: string;
-        /**
-         * @description If provided, you'll get a filtered list of policies with the corresponding status.
-         * @example ACTIVE
-         */
-        status?: 'ACTIVE' | 'ARCHIVED' | 'ALL';
-      };
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PolicyDtoV1'][];
-        };
-      };
-    };
-  };
-  createPolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreatePolicyRequestV1'];
-      };
-    };
-    responses: {
-      /** @description Created */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PolicyDtoV1'];
-        };
-      };
-    };
-  };
-  getPolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PolicyDtoV1'];
-        };
-      };
-    };
-  };
-  updatePolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['UpdatePolicyRequestV1'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PolicyDtoV1'];
-        };
-      };
-    };
-  };
-  deletePolicy: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  updatePolicyStatus: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['ChangePolicyStatusRequest'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PolicyDtoV1'];
-        };
-      };
-    };
-  };
-  createTimeOffRequest: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateTimeOffRequestV1Request'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TimeOffRequestFullDtoNewV1'];
-        };
-      };
-    };
-  };
-  deleteTimeOffRequest: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-        /**
-         * @description Represents time off request identifier across the system.
-         * @example 6308850156b7d75ea8fd3fbd
-         */
-        requestId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TimeOffRequestDtoV1'];
-        };
-      };
-    };
-  };
-  changeTimeOffRequestStatus: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-        /**
-         * @description Represents time off request identifier across the system.
-         * @example 6308850156b7d75ea8fd3fbd
-         */
-        requestId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['StatusTimeOffRequestRequestV1'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TimeOffRequestDtoV1'];
-        };
-      };
-    };
-  };
-  createTimeOffRequestForOther: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-        /**
-         * @description Represents policy identifier across the system.
-         * @example 63034cd0cb0fb876a57e93ad
-         */
-        policyId: string;
-        /**
-         * @description Represents user identifier across the system.
-         * @example 60f924bafdaf031696ec6218
-         */
-        userId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['CreateTimeOffRequestV1Request'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TimeOffRequestFullDtoNewV1'];
-        };
-      };
-    };
-  };
-  getTimeOffRequests: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        /**
-         * @description Represents workspace identifier across the system.
-         * @example 60f91b3ffdaf031696ec61a8
-         */
-        workspaceId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': components['schemas']['GetTimeOffRequestsV1Request'];
-      };
-    };
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['TimeOffRequestsWithCountDtoV1'];
-        };
-      };
-    };
-  };
   generateSharedReportV1: {
     parameters: {
       query?: {
@@ -14847,6 +30852,7 @@ export interface operations {
         exportType?: string;
         page?: number;
         pageSize?: number;
+        timeViewMode?: string;
       };
       header?: never;
       path: {
@@ -14869,7 +30875,9 @@ export interface operations {
   };
   generateAttendanceReport: {
     parameters: {
-      query?: never;
+      query?: {
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         workspaceId: string;
@@ -14878,7 +30886,7 @@ export interface operations {
     };
     requestBody?: {
       content: {
-        'application/json': components['schemas']['ReportFilterV1'];
+        'application/json': components['schemas']['AttendanceReportFilterV1'];
       };
     };
     responses: {
@@ -14895,7 +30903,9 @@ export interface operations {
   };
   generateDetailedReport: {
     parameters: {
-      query?: never;
+      query?: {
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         workspaceId: string;
@@ -14904,7 +30914,7 @@ export interface operations {
     };
     requestBody?: {
       content: {
-        'application/json': components['schemas']['ReportFilterV1'];
+        'application/json': components['schemas']['DetailedReportFilterV1'];
       };
     };
     responses: {
@@ -14947,7 +30957,9 @@ export interface operations {
   };
   generateSummaryReport: {
     parameters: {
-      query?: never;
+      query?: {
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         workspaceId: string;
@@ -14956,7 +30968,7 @@ export interface operations {
     };
     requestBody?: {
       content: {
-        'application/json': components['schemas']['ReportFilterV1'];
+        'application/json': components['schemas']['SummaryReportFilterV1'];
       };
     };
     responses: {
@@ -14973,7 +30985,9 @@ export interface operations {
   };
   generateWeeklyReport: {
     parameters: {
-      query?: never;
+      query?: {
+        timeViewMode?: string;
+      };
       header?: never;
       path: {
         workspaceId: string;
@@ -14982,7 +30996,7 @@ export interface operations {
     };
     requestBody?: {
       content: {
-        'application/json': components['schemas']['ReportFilterV1'];
+        'application/json': components['schemas']['WeeklyReportFilterV1'];
       };
     };
     responses: {
@@ -15002,7 +31016,8 @@ export interface operations {
       query?: {
         page?: number;
         pageSize?: number;
-        sharedReportsFilter?: 'ALL' | 'CREATED_BY_ME' | 'SHARED_WITH_ME';
+        sharedReportsFilter?:
+          'ALL' | 'ALL_ADMIN' | 'CREATED_BY_ME' | 'SHARED_WITH_ME';
       };
       header?: never;
       path: {
@@ -15094,6 +31109,36 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  getAuditLogs: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /**
+         * @description Represents a workspace identifier across the system.
+         * @example 64a687e29ae1f428e7ebe303
+         */
+        workspaceId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AuditLogGetRequestV1'];
+      };
+    };
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PageableV1ListAuditLogDtoV1'];
+        };
       };
     };
   };

@@ -27,27 +27,54 @@ export interface StaticData extends IDataObject {
 
 export enum WebhookEvent {
   APPROVAL_REQUEST_STATUS_UPDATED = 'APPROVAL_REQUEST_STATUS_UPDATED',
+  ASSIGNMENT_CREATED = 'ASSIGNMENT_CREATED',
+  ASSIGNMENT_DELETED = 'ASSIGNMENT_DELETED',
+  ASSIGNMENT_PUBLISHED = 'ASSIGNMENT_PUBLISHED',
+  ASSIGNMENT_UPDATED = 'ASSIGNMENT_UPDATED',
   BALANCE_UPDATED = 'BALANCE_UPDATED',
+  BILLABLE_RATE_UPDATED = 'BILLABLE_RATE_UPDATED',
+  CLIENT_DELETED = 'CLIENT_DELETED',
+  CLIENT_UPDATED = 'CLIENT_UPDATED',
+  COST_RATE_UPDATED = 'COST_RATE_UPDATED',
+  EXPENSE_CREATED = 'EXPENSE_CREATED',
+  EXPENSE_DELETED = 'EXPENSE_DELETED',
+  EXPENSE_RESTORED = 'EXPENSE_RESTORED',
+  EXPENSE_UPDATED = 'EXPENSE_UPDATED',
   INVOICE_UPDATED = 'INVOICE_UPDATED',
+  LIMITED_USERS_ADDED_TO_WORKSPACE = 'LIMITED_USERS_ADDED_TO_WORKSPACE',
   NEW_APPROVAL_REQUEST = 'NEW_APPROVAL_REQUEST',
   NEW_CLIENT = 'NEW_CLIENT',
   NEW_INVOICE = 'NEW_INVOICE',
   NEW_PROJECT = 'NEW_PROJECT',
   NEW_TAG = 'NEW_TAG',
   NEW_TASK = 'NEW_TASK',
-  NEW_TIME_ENTRY = 'NEW_TIME_ENTRY',
   NEW_TIMER_STARTED = 'NEW_TIMER_STARTED',
+  NEW_TIME_ENTRY = 'NEW_TIME_ENTRY',
+  PROJECT_DELETED = 'PROJECT_DELETED',
+  PROJECT_UPDATED = 'PROJECT_UPDATED',
+  TAG_DELETED = 'TAG_DELETED',
+  TAG_UPDATED = 'TAG_UPDATED',
+  TASK_DELETED = 'TASK_DELETED',
+  TASK_UPDATED = 'TASK_UPDATED',
+  TIMER_STOPPED = 'TIMER_STOPPED',
   TIME_ENTRY_DELETED = 'TIME_ENTRY_DELETED',
+  TIME_ENTRY_RESTORED = 'TIME_ENTRY_RESTORED',
+  TIME_ENTRY_SPLIT = 'TIME_ENTRY_SPLIT',
   TIME_ENTRY_UPDATED = 'TIME_ENTRY_UPDATED',
+  TIME_OFF_REQUESTED = 'TIME_OFF_REQUESTED',
   TIME_OFF_REQUEST_APPROVED = 'TIME_OFF_REQUEST_APPROVED',
   TIME_OFF_REQUEST_REJECTED = 'TIME_OFF_REQUEST_REJECTED',
+  TIME_OFF_REQUEST_STARTED = 'TIME_OFF_REQUEST_STARTED',
+  TIME_OFF_REQUEST_UPDATED = 'TIME_OFF_REQUEST_UPDATED',
   TIME_OFF_REQUEST_WITHDRAWN = 'TIME_OFF_REQUEST_WITHDRAWN',
-  TIME_OFF_REQUESTED = 'TIME_OFF_REQUESTED',
-  TIMER_STOPPED = 'TIMER_STOPPED',
+  USERS_INVITED_TO_WORKSPACE = 'USERS_INVITED_TO_WORKSPACE',
   USER_ACTIVATED_ON_WORKSPACE = 'USER_ACTIVATED_ON_WORKSPACE',
   USER_DEACTIVATED_ON_WORKSPACE = 'USER_DEACTIVATED_ON_WORKSPACE',
   USER_DELETED_FROM_WORKSPACE = 'USER_DELETED_FROM_WORKSPACE',
   USER_EMAIL_CHANGED = 'USER_EMAIL_CHANGED',
+  USER_GROUP_CREATED = 'USER_GROUP_CREATED',
+  USER_GROUP_DELETED = 'USER_GROUP_DELETED',
+  USER_GROUP_UPDATED = 'USER_GROUP_UPDATED',
   USER_JOINED_WORKSPACE = 'USER_JOINED_WORKSPACE',
   USER_UPDATED = 'USER_UPDATED',
 }
@@ -113,12 +140,60 @@ export class ClockifyEnhancedTrigger implements INodeType {
             value: WebhookEvent.APPROVAL_REQUEST_STATUS_UPDATED,
           },
           {
+            name: 'Assignment Created',
+            value: WebhookEvent.ASSIGNMENT_CREATED,
+          },
+          {
+            name: 'Assignment Deleted',
+            value: WebhookEvent.ASSIGNMENT_DELETED,
+          },
+          {
+            name: 'Assignment Published',
+            value: WebhookEvent.ASSIGNMENT_PUBLISHED,
+          },
+          {
+            name: 'Assignment Updated',
+            value: WebhookEvent.ASSIGNMENT_UPDATED,
+          },
+          {
             name: 'Balance Updated',
             value: WebhookEvent.BALANCE_UPDATED,
           },
           {
+            name: 'Billable Rate Updated',
+            value: WebhookEvent.BILLABLE_RATE_UPDATED,
+          },
+          {
             name: 'Client Created',
             value: WebhookEvent.NEW_CLIENT,
+          },
+          {
+            name: 'Client Deleted',
+            value: WebhookEvent.CLIENT_DELETED,
+          },
+          {
+            name: 'Client Updated',
+            value: WebhookEvent.CLIENT_UPDATED,
+          },
+          {
+            name: 'Cost Rate Updated',
+            value: WebhookEvent.COST_RATE_UPDATED,
+          },
+          {
+            name: 'Expense Created',
+            value: WebhookEvent.EXPENSE_CREATED,
+          },
+          {
+            name: 'Expense Deleted',
+            value: WebhookEvent.EXPENSE_DELETED,
+          },
+          {
+            name: 'Expense Restored',
+            value: WebhookEvent.EXPENSE_RESTORED,
+          },
+          {
+            name: 'Expense Updated',
+            value: WebhookEvent.EXPENSE_UPDATED,
           },
           {
             name: 'Invoice Created',
@@ -129,6 +204,10 @@ export class ClockifyEnhancedTrigger implements INodeType {
             value: WebhookEvent.INVOICE_UPDATED,
           },
           {
+            name: 'Limited Users Added to Workspace',
+            value: WebhookEvent.LIMITED_USERS_ADDED_TO_WORKSPACE,
+          },
+          {
             name: 'New Approval Request',
             value: WebhookEvent.NEW_APPROVAL_REQUEST,
           },
@@ -137,12 +216,36 @@ export class ClockifyEnhancedTrigger implements INodeType {
             value: WebhookEvent.NEW_PROJECT,
           },
           {
+            name: 'Project Deleted',
+            value: WebhookEvent.PROJECT_DELETED,
+          },
+          {
+            name: 'Project Updated',
+            value: WebhookEvent.PROJECT_UPDATED,
+          },
+          {
             name: 'Tag Created',
             value: WebhookEvent.NEW_TAG,
           },
           {
+            name: 'Tag Deleted',
+            value: WebhookEvent.TAG_DELETED,
+          },
+          {
+            name: 'Tag Updated',
+            value: WebhookEvent.TAG_UPDATED,
+          },
+          {
             name: 'Task Created',
             value: WebhookEvent.NEW_TASK,
+          },
+          {
+            name: 'Task Deleted',
+            value: WebhookEvent.TASK_DELETED,
+          },
+          {
+            name: 'Task Updated',
+            value: WebhookEvent.TASK_UPDATED,
           },
           {
             name: 'Time Entry Created',
@@ -151,6 +254,14 @@ export class ClockifyEnhancedTrigger implements INodeType {
           {
             name: 'Time Entry Deleted',
             value: WebhookEvent.TIME_ENTRY_DELETED,
+          },
+          {
+            name: 'Time Entry Restored',
+            value: WebhookEvent.TIME_ENTRY_RESTORED,
+          },
+          {
+            name: 'Time Entry Split',
+            value: WebhookEvent.TIME_ENTRY_SPLIT,
           },
           {
             name: 'Time Entry Updated',
@@ -163,6 +274,14 @@ export class ClockifyEnhancedTrigger implements INodeType {
           {
             name: 'Time Off Request Rejected',
             value: WebhookEvent.TIME_OFF_REQUEST_REJECTED,
+          },
+          {
+            name: 'Time Off Request Started',
+            value: WebhookEvent.TIME_OFF_REQUEST_STARTED,
+          },
+          {
+            name: 'Time Off Request Updated',
+            value: WebhookEvent.TIME_OFF_REQUEST_UPDATED,
           },
           {
             name: 'Time Off Request Withdrawn',
@@ -197,12 +316,28 @@ export class ClockifyEnhancedTrigger implements INodeType {
             value: WebhookEvent.USER_EMAIL_CHANGED,
           },
           {
+            name: 'User Group Created',
+            value: WebhookEvent.USER_GROUP_CREATED,
+          },
+          {
+            name: 'User Group Deleted',
+            value: WebhookEvent.USER_GROUP_DELETED,
+          },
+          {
+            name: 'User Group Updated',
+            value: WebhookEvent.USER_GROUP_UPDATED,
+          },
+          {
             name: 'User Joined Workspace',
             value: WebhookEvent.USER_JOINED_WORKSPACE,
           },
           {
             name: 'User Updated',
             value: WebhookEvent.USER_UPDATED,
+          },
+          {
+            name: 'Users Invited to Workspace',
+            value: WebhookEvent.USERS_INVITED_TO_WORKSPACE,
           },
         ],
         required: true,
