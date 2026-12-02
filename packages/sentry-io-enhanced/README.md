@@ -1,7 +1,7 @@
 # @skriptfabrik/n8n-nodes-sentry-io-enhanced
 
-[![NPM Version](https://img.shields.io/npm/v/@skriptfabrik/n8n-nodes-clockify-enhanced)](https://www.npmjs.com/package/@skriptfabrik/n8n-nodes-clockify-enhanced)
-[![NPM Downloads](https://img.shields.io/npm/dt/@skriptfabrik/n8n-nodes-clockify-enhanced)](https://www.npmjs.com/package/@skriptfabrik/n8n-nodes-clockify-enhanced)
+[![NPM Version](https://img.shields.io/npm/v/@skriptfabrik/n8n-nodes-sentry-io-enhanced)](https://www.npmjs.com/package/@skriptfabrik/n8n-nodes-sentry-io-enhanced)
+[![NPM Downloads](https://img.shields.io/npm/dt/@skriptfabrik/n8n-nodes-sentry-io-enhanced)](https://www.npmjs.com/package/@skriptfabrik/n8n-nodes-sentry-io-enhanced)
 
 > Enhanced [Sentry](https://sentry.io/) community nodes for your [n8n](https://n8n.io/) workflows
 
