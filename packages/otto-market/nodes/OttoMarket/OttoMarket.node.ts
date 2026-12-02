@@ -83,7 +83,7 @@ export class OttoMarket implements INodeType {
       try {
         if (resource === 'orders') {
           if (operation === 'getOne') {
-            const orderId = this.getNodeParameter('id', 0) as string;
+            const orderId = this.getNodeParameter('id', item) as string;
 
             const requestData: OttoMarketRequestData = {
               method: 'GET',
@@ -101,7 +101,7 @@ export class OttoMarket implements INodeType {
           }
         } else if (resource === 'returns') {
           if (operation == 'list') {
-            const status = this.getNodeParameter('status', 0) as string;
+            const status = this.getNodeParameter('status', item) as string;
 
             const query = `?limit=50&page=1&status=${status}`;
 
@@ -130,7 +130,7 @@ export class OttoMarket implements INodeType {
 
             const positionItems = this.getNodeParameter(
               'positionItems',
-              0,
+              item,
             ) as string;
 
             const requestData: OttoMarketRequestData = {
