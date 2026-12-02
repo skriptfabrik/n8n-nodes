@@ -116,7 +116,13 @@ function getPublishedPackageName(workspacePackage) {
     throw new Error(`Missing name in ${packageJsonPath}`);
   }
 
-  return packageJson.name;
+  if (!packageJson.version) {
+    throw new Error(`Missing version in ${packageJsonPath}`);
+  }
+
+  // Pin the version so the scanner doesn't check an older release while the
+  // "latest" dist-tag still points to it right after publishing
+  return `${packageJson.name}@${packageJson.version}`;
 }
 
 function sleep(ms) {
