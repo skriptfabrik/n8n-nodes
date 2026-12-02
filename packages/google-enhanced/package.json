@@ -16,7 +16,11 @@
     "name": "skriptfabrik",
     "email": "info@skriptfabrik.com"
   },
-  "repository": "skriptfabrik/n8n-nodes.git",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skriptfabrik/n8n-nodes.git",
+    "directory": "packages/google-enhanced"
+  },
   "scripts": {
     "build": "n8n-node build && node esbuild.config.mjs dist/nodes/GoogleCloudStorageEnhanced/GoogleCloudStorageEnhanced.node.js",
     "build:watch": "tsc --watch",
