@@ -152,7 +152,15 @@ export async function ottoMarketApiRequest<T extends OttoMarketResponse>(
       uri = page?.links?.find((link) => link.rel === 'next')?.href;
     }
   } catch (error) {
-    throw new NodeApiError(this.getNode(), error as never, { itemIndex });
+    const apiError = new NodeApiError(this.getNode(), error as JsonObject, {
+      itemIndex,
+    });
+
+    // Wrapping an error that is already a NodeApiError returns it unchanged,
+    // without the item index, so set it on the error itself.
+    apiError.context.itemIndex = itemIndex;
+
+    throw apiError;
   }
 
   return pages;
