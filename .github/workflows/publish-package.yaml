@@ -49,6 +49,10 @@ jobs:
         run: pnpm -s run build
         working-directory: packages/${{ github.event.inputs.node-package }}
 
+      - name: 🛡 Scan node package before publishing
+        run: pnpm -s run --if-present scan
+        working-directory: packages/${{ github.event.inputs.node-package }}
+
       - name: 🚀 Bump version, update changelog, publish package and create release
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -59,4 +63,13 @@ jobs:
           NPM_CONFIG_PROVENANCE: 'true'
           RELEASE_MODE: 'true'
         run: pnpm -s run release
+        working-directory: packages/${{ github.event.inputs.node-package }}
+
+      - name: 🛡 Scan published node package including provenance
+        run: |
+          if jq -e '.scripts.scan' package.json > /dev/null; then
+            node ../../tools/scripts/verify-cloud-readiness.mjs "${{ github.event.inputs.node-package }}"
+          else
+            echo "Skipping: package is not intended for n8n Cloud verification"
+          fi
         working-directory: packages/${{ github.event.inputs.node-package }}

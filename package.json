@@ -32,12 +32,14 @@
     "test": "turbo test",
     "n8n:owner:setup": "node tools/scripts/n8n-owner-setup.mjs",
     "n8n:start": "n8n start",
+    "scan": "turbo run scan",
     "verify": "node tools/scripts/verify-cloud-readiness.mjs --all --retries 1 --delay-ms 0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.0",
     "@n8n/node-cli": "^1.1.0",
+    "@n8n/scan-community-package": "^1.5.0",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.1.0",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
