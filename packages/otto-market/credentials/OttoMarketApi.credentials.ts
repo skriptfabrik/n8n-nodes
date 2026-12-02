@@ -34,6 +34,24 @@ export class OttoMarketApi implements ICredentialType {
 
   properties: INodeProperties[] = [
     {
+      displayName: 'Environment',
+      name: 'environment',
+      type: 'options',
+      options: [
+        {
+          name: 'Production',
+          value: 'production',
+        },
+        {
+          name: 'Sandbox',
+          value: 'sandbox',
+        },
+      ],
+      default: 'production',
+      description:
+        'The OTTO Market environment. The sandbox needs its own credentials.',
+    },
+    {
       displayName: 'Username',
       name: 'username',
       type: 'string',
@@ -69,7 +87,10 @@ export class OttoMarketApi implements ICredentialType {
   ) {
     const response = (await this.helpers.httpRequest({
       method: 'POST',
-      url: 'https://api.otto.market/v1/token',
+      url:
+        credentials['environment'] === 'sandbox'
+          ? 'https://sandbox.api.otto.market/v1/token'
+          : 'https://api.otto.market/v1/token',
       headers: {
         'content-type': 'application/x-www-form-urlencoded',
       },
@@ -97,8 +118,9 @@ export class OttoMarketApi implements ICredentialType {
 
   test: ICredentialTestRequest = {
     request: {
-      baseURL: 'https://api.otto.market',
-      url: '/v3/products',
+      baseURL:
+        '={{ $credentials.environment === "sandbox" ? "https://sandbox.api.otto.market" : "https://api.otto.market" }}',
+      url: '/v5/products',
       qs: {
         limit: 1,
       },
