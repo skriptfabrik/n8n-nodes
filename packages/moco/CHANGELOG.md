@@ -1,5 +1,11 @@
 # Changelog
 
+## [moco-0.8.1](https://github.com/skriptfabrik/n8n-nodes/compare/moco-0.8.0...moco-0.8.1) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+
 ## [moco-0.8.0](https://github.com/skriptfabrik/n8n-nodes/compare/moco-0.7.2...moco-0.8.0) (2026-12-01)
 
 ### ✨ New Features
