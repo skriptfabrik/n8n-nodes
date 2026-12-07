@@ -183,13 +183,13 @@ settings:
 
 overrides:
   '@langchain/core': ^1.1.44
-  n8n-workflow: 2.49.6
+  n8n-workflow: 2.50.6
   '@tiptap/vue-3>@tiptap/extension-bubble-menu': 3.30.5
   '@tiptap/vue-3>@tiptap/extension-floating-menu': 3.30.5
 
 patchedDependencies:
   '@conventional-changelog/template': 6d47a5e4ba0dc25dc595a83652e16ad035658fe258f5fd81a88df0bc0cce7611
-  n8n: 470ee80c3d73dfb3e129de32b989b910c563d74d0089d1b3d3b8a6c7abc27d41
+  n8n: b2a379f27bec2ed428f1e676ed933bb2159e6766cb329ca4e380f259f9ae2154
 
 importers:
 
@@ -203,10 +203,10 @@ importers:
         version: 21.3.0
       '@n8n/node-cli':
         specifier: ^1.1.0
-        version: 1.4.3(aed533353eb38ed59479f0ef435556da)
+        version: 1.4.3(099b65b3e13e341bbe3017ca09201b69)
       '@n8n/scan-community-package':
         specifier: ^1.5.0
-        version: 1.5.0(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)
+        version: 1.5.0(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@26.0.1(supports-color@8.1.1))
@@ -230,7 +230,7 @@ importers:
         version: 0.24.2(supports-color@8.1.1)
       n8n:
         specifier: ^2.47.2
-        version: 2.50.7(patch_hash=470ee80c3d73dfb3e129de32b989b910c563d74d0089d1b3d3b8a6c7abc27d41)(66049bd2abfafcabbe234c1b9457bbfc)
+        version: 2.50.7(patch_hash=b2a379f27bec2ed428f1e676ed933bb2159e6766cb329ca4e380f259f9ae2154)(66049bd2abfafcabbe234c1b9457bbfc)
       node:
         specifier: runtime:26.13.1
         version: runtime:26.13.1
@@ -253,8 +253,8 @@ importers:
   packages/barcode:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
     devDependencies:
       bwip-js:
         specifier: ^4.11.4
@@ -266,50 +266,50 @@ importers:
   packages/channable:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/clockify-enhanced:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/cronhooks:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/headwind-mdm:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/kaufland-marketplace:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/moco:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/otto-market:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
   packages/sentry-io-enhanced:
     dependencies:
       n8n-workflow:
-        specifier: 2.49.6
-        version: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+        specifier: 2.50.6
+        version: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
 
 packages:
 
@@ -2634,16 +2634,13 @@ packages:
     resolution: {integrity: sha512-i32HWyLBI7mxPVks6Hpx6Dilj0PMfI6RMH300+3YEoADj1bj4t6NtbLcT0TsoGzayTc/G/2DJcOKYbk+xtsn4w==}
     peerDependencies:
       eslint: 9.29.0
-      n8n-workflow: 2.49.6
+      n8n-workflow: 2.50.6
 
   '@n8n/eslint-plugin-community-nodes@1.5.0':
     resolution: {integrity: sha512-3HSn7NOpB4gfFb7ow2DB/oPqKw5lCHvYp/WEBQ6WfZXGmz2dcyTGGtbQlNVZl8SwKlfuKtz0DwUpoWNAecklTQ==}
     peerDependencies:
       eslint: 9.29.0
-      n8n-workflow: 2.49.6
-
-  '@n8n/expression-runtime@0.40.6':
-    resolution: {integrity: sha512-/gAn5Bi6kgOl4YiWHeIgKOuQaA81g8mUHGikd1PdraY8xXP/4XKbTGU0kje+cFeDcXJzUWJcDuChm7Ea7XGy4A==}
+      n8n-workflow: 2.50.6
 
   '@n8n/expression-runtime@0.41.5':
     resolution: {integrity: sha512-kSXOBINaaFophWwXiFay8xZOyeD0YUqtiPQzlY942QbxbVmAG9IQgCUa9WZ7b+nHPrkTT9V0vYA8/NGtbI+0pA==}
@@ -2727,9 +2724,6 @@ packages:
   '@n8n/telemetry@1.18.6':
     resolution: {integrity: sha512-deOkqtsAzb45deiXMUUJmoVqjl7CyxriMnn5CGS/sf1lCNDiCcUS6DHgZfLvY0i+CR4RjNVn4uLHFNbvduEjtQ==}
 
-  '@n8n/tournament@1.16.0':
-    resolution: {integrity: sha512-WE83QQNLG4mTFuML9j20pH1+qFINErNaBt+ejJNh017Yw5G9SdvYgMeZXWFTSpAYqamcGYdbR6FT+egl6FnVHg==}
-
   '@n8n/tournament@1.17.0':
     resolution: {integrity: sha512-s2rnh+LV+3gA/9ZJkMZy7VNZzFcImsgjuybpRnUwjqGYqLe7YfMiqhVst1FrfjVDJa97j3hPgx4QcQ8a3VJJaw==}
 
@@ -2779,9 +2773,6 @@ packages:
 
   '@n8n/typescript-config@2.3.0':
     resolution: {integrity: sha512-rWBMePntLOILTIH2Dr9owwPVGEZn5MoqTx2tgLU47DFjoCoEqSLcWuquLDU4zp/DFIZEtD68o/T2Jw7Dv2ZZ/g==}
-
-  '@n8n/utils@1.56.0':
-    resolution: {integrity: sha512-TWhPxu2bpornaBYRzu/lD/WrZFRpKmRIoh3a5FfxkdttE5t76c4wtUVA0AEbuLFYua1UH+jxG33276RPgYHGgg==}
 
   '@n8n/utils@1.57.0':
     resolution: {integrity: sha512-GwJ1pjQHxzfOBzQUiPesQsjSUD8JemKT7JKkp657s8WPqpcy5gIwpJtQZxkuk1XIkvc99+zYL0ohqsgn8k34VQ==}
@@ -8599,8 +8590,8 @@ packages:
   n8n-nodes-base@2.50.7:
     resolution: {integrity: sha512-QtSF8EggPZVf1EMDCDx74vncTy9WomhKyTLj/ndBeCrzb6H3Ck2r+nfbgwjLIjvymqsqbXIyBq+ItaD0dZk8FA==}
 
-  n8n-workflow@2.49.6:
-    resolution: {integrity: sha512-cLgxlcoxX9gcKRHtBkoIMUhjHfpfpMlebsFo8K629RHoSEIxUBl8yvIV/VeEEdjn+StELYgh99WHcc8/ox2W+A==}
+  n8n-workflow@2.50.6:
+    resolution: {integrity: sha512-PJDZOfdIsufSJFZbDjMKbu7KxoU62VgeVg9hBJJ8ZmD+QuK4OMsOClCdQKfKIOBZbPoRDEU7Va5ripPxxsPlHg==}
     peerDependencies:
       zod: 3.25.76
 
@@ -15129,7 +15120,7 @@ snapshots:
       js-tiktoken: 1.0.21
       langchain: 1.2.30(@langchain/core@1.5.2(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.46.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pdf-parse: 2.4.5
       tmp-promise: 3.0.3
       undici: 7.30.5
@@ -15283,7 +15274,7 @@ snapshots:
       js-tiktoken: 1.0.21
       langchain: 1.2.30(@langchain/core@1.5.2(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pdf-parse: 2.4.5
       tmp-promise: 3.0.3
       undici: 7.30.5
@@ -15437,7 +15428,7 @@ snapshots:
       js-tiktoken: 1.0.21
       langchain: 1.2.30(@langchain/core@1.5.2(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pdf-parse: 2.4.5
       tmp-promise: 3.0.3
       undici: 7.30.5
@@ -15591,7 +15582,7 @@ snapshots:
       js-tiktoken: 1.0.21
       langchain: 1.2.30(@langchain/core@1.5.2(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pdf-parse: 2.4.5
       tmp-promise: 3.0.3
       undici: 7.30.5
@@ -15753,7 +15744,7 @@ snapshots:
       langchain: 1.2.30(@langchain/core@1.5.2(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(ws@8.20.1)
       langsmith: 0.4.12(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       p-limit: 3.1.0
       picocolors: 1.0.1
       turndown: 7.2.5
@@ -15899,7 +15890,7 @@ snapshots:
       '@n8n/permissions': 0.86.0
       '@n8n/utils': 1.57.0
       '@n8n_io/ai-assistant-sdk': 1.27.0
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       validator: 13.15.26
       xss: 1.0.15
       zod: 3.25.76
@@ -15914,7 +15905,7 @@ snapshots:
       '@n8n/permissions': 1.4.1
       '@n8n/utils': 2.4.1
       '@n8n_io/ai-assistant-sdk': 1.27.0
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       validator: 13.15.26
       xss: 1.0.15
       zod: 3.25.76
@@ -15935,7 +15926,7 @@ snapshots:
       callsites: 3.1.0
       flatted: 3.4.2
       logform: 2.6.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       picocolors: 1.0.1
       stream-json: 1.9.1
       winston: 3.14.2
@@ -15956,7 +15947,7 @@ snapshots:
       callsites: 3.1.0
       flatted: 3.4.2
       logform: 2.6.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       picocolors: 1.0.1
       stream-json: 1.9.1
       winston: 3.14.2
@@ -16180,7 +16171,7 @@ snapshots:
       csv-parse: 7.0.2
       luxon: 3.7.2
       multer: 2.5.0
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
     transitivePeerDependencies:
       - '@babel/core'
@@ -16281,7 +16272,7 @@ snapshots:
       '@n8n/utils': 1.57.0
       luxon: 3.7.2
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - '@babel/core'
@@ -16493,7 +16484,7 @@ snapshots:
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
       iconv-lite: 0.6.3
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       proxy-from-env: 1.1.0
       qs: 6.16.0
       undici: 7.30.5
@@ -16516,7 +16507,7 @@ snapshots:
       http-proxy-agent: 7.0.2(supports-color@8.1.1)
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
       iconv-lite: 0.6.3
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       proxy-from-env: 1.1.0
       qs: 6.16.0
       undici: 7.30.5
@@ -16549,7 +16540,7 @@ snapshots:
       jsonwebtoken: 9.0.3
       lodash: 4.18.1
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       posthog-node: 5.49.1
       zod: 3.25.76
     transitivePeerDependencies:
@@ -16582,7 +16573,7 @@ snapshots:
       '@n8n/errors': 0.17.0
       '@n8n/utils': 1.57.0
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - aws-crt
@@ -16614,7 +16605,7 @@ snapshots:
       '@n8n/i18n': 2.50.7(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(zod@3.25.76)
       '@vueuse/core': 14.4.0(vue@3.5.47(typescript@6.0.3))
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       vue: 3.5.47(typescript@6.0.3)
       vue-router: 4.6.5(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
@@ -16659,7 +16650,7 @@ snapshots:
       flatted: 3.4.2
       lodash: 4.18.1
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
       p-lazy: 3.1.0
       uuid: 11.1.1
@@ -16690,7 +16681,7 @@ snapshots:
       '@n8n/errors': 0.17.0
       '@n8n/permissions': 0.86.0
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -16704,7 +16695,7 @@ snapshots:
       '@n8n/errors': 1.3.0
       '@n8n/permissions': 1.4.1
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -16797,7 +16788,7 @@ snapshots:
     dependencies:
       callsites: 3.1.0
 
-  '@n8n/eslint-plugin-community-nodes@1.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@n8n/eslint-plugin-community-nodes@1.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)(typescript@6.0.3)':
     dependencies:
       '@n8n/constants': 1.3.1
       '@n8n/utils': 2.4.1
@@ -16809,7 +16800,7 @@ snapshots:
       domhandler: 5.0.3
       eslint: 9.39.5(jiti@2.7.0)(supports-color@8.1.1)
       fastest-levenshtein: 1.0.16
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pluralize: 8.0.0
       postcss: 8.5.34
       saxes: 6.0.0
@@ -16817,7 +16808,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@n8n/eslint-plugin-community-nodes@1.5.0(@typescript/typescript6@6.0.2)(eslint@9.29.0(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)':
+  '@n8n/eslint-plugin-community-nodes@1.5.0(@typescript/typescript6@6.0.2)(eslint@9.29.0(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)':
     dependencies:
       '@n8n/constants': 1.4.0
       '@n8n/utils': 2.5.0
@@ -16829,31 +16820,13 @@ snapshots:
       domhandler: 5.0.3
       eslint: 9.29.0(jiti@2.7.0)(supports-color@8.1.1)
       fastest-levenshtein: 1.0.16
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       pluralize: 8.0.0
       postcss: 8.5.34
       saxes: 6.0.0
     transitivePeerDependencies:
       - supports-color
       - typescript
-
-  '@n8n/expression-runtime@0.40.6':
-    dependencies:
-      '@jitl/quickjs-wasmfile-release-sync': 0.32.0
-      '@n8n/errors': 0.17.0
-      '@n8n/tournament': 1.16.0
-      '@n8n/utils': 1.56.0
-      isolated-vm: 7.0.2
-      jmespath: 0.16.0
-      js-base64: 3.7.8
-      jssha: 3.3.1
-      lodash: 4.18.1
-      luxon: 3.7.2
-      md5: 2.3.0
-      quickjs-emscripten-core: 0.32.0
-      title-case: 3.0.3
-      transliteration: 2.3.5
-      zod: 3.25.76
 
   '@n8n/expression-runtime@0.41.5':
     dependencies:
@@ -16886,7 +16859,7 @@ snapshots:
 
   '@n8n/i18n@2.50.7(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(zod@3.25.76)':
     dependencies:
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       vue: 3.5.47(typescript@6.0.3)
       vue-i18n: 11.4.14(vue@3.5.47(typescript@6.0.3))
     transitivePeerDependencies:
@@ -16905,7 +16878,7 @@ snapshots:
     dependencies:
       '@n8n/errors': 0.17.0
       '@n8n/permissions': 0.86.0
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - debug
@@ -16915,7 +16888,7 @@ snapshots:
     dependencies:
       '@n8n/errors': 1.3.0
       '@n8n/permissions': 1.4.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - debug
@@ -16940,7 +16913,7 @@ snapshots:
       linkedom: 0.18.15
       luxon: 3.7.2
       mammoth: 1.12.3
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 6.0.1
       pdf-parse: 2.4.5
       psl: 1.15.0
@@ -17209,7 +17182,7 @@ snapshots:
       mysql2: 3.23.1(@types/node@26.6.11)
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.46.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
       n8n-nodes-base: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(@types/node@26.6.11)(asn1.js@5.4.1)(date-fns@2.30.0)(debug@4.4.3(supports-color@8.1.1))(encoding@0.1.14)(openai@6.46.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(promise-ftp-common@1.1.5)(socks@2.8.11)(supports-color@8.1.1)(ws@8.20.1)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       openai: 6.46.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76)
       oracledb: 6.10.0
       pg: 8.21.0
@@ -17358,12 +17331,12 @@ snapshots:
       - ws
       - youtubei.js
 
-  '@n8n/node-cli@1.4.3(aed533353eb38ed59479f0ef435556da)':
+  '@n8n/node-cli@1.4.3(099b65b3e13e341bbe3017ca09201b69)':
     dependencies:
       '@clack/prompts': 0.11.0
       '@eslint/js': 9.39.5
       '@n8n/ai-node-sdk': 1.4.3(d34aa76e9c04dbf3c0d93e05368026a8)
-      '@n8n/eslint-plugin-community-nodes': 1.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)(typescript@6.0.3)
+      '@n8n/eslint-plugin-community-nodes': 1.4.1(eslint@9.39.5(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)(typescript@6.0.3)
       '@n8n/utils': 2.4.1
       '@oclif/core': 4.14.0
       change-case: 5.4.4
@@ -17523,7 +17496,7 @@ snapshots:
       '@n8n/errors': 0.17.0
       '@n8n/utils': 1.57.0
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       uuid: 11.1.1
     transitivePeerDependencies:
       - '@babel/core'
@@ -17557,9 +17530,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@n8n/scan-community-package@1.5.0(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)':
+  '@n8n/scan-community-package@1.5.0(debug@4.4.3(supports-color@8.1.1))(jiti@2.7.0)(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)':
     dependencies:
-      '@n8n/eslint-plugin-community-nodes': 1.5.0(@typescript/typescript6@6.0.2)(eslint@9.29.0(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)
+      '@n8n/eslint-plugin-community-nodes': 1.5.0(@typescript/typescript6@6.0.2)(eslint@9.29.0(jiti@2.7.0)(supports-color@8.1.1))(n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76))(supports-color@8.1.1)
       '@n8n/utils': 2.5.0
       '@typescript-eslint/parser': 8.70.0(@typescript/typescript6@6.0.2)(eslint@9.29.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)
       axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -17582,7 +17555,7 @@ snapshots:
       '@n8n/utils': 1.57.0
       cron-parser: 5.6.1
       luxon: 3.7.2
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -17604,7 +17577,7 @@ snapshots:
       lodash: 4.18.1
       luxon: 3.7.2
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
       ws: 8.20.1
     transitivePeerDependencies:
@@ -17630,12 +17603,6 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
-
-  '@n8n/tournament@1.16.0':
-    dependencies:
-      ast-types: 0.16.1
-      esprima-next: 5.8.4
-      recast: 0.22.0
 
   '@n8n/tournament@1.17.0':
     dependencies:
@@ -17691,13 +17658,6 @@ snapshots:
 
   '@n8n/typescript-config@2.3.0': {}
 
-  '@n8n/utils@1.56.0':
-    dependencies:
-      '@n8n/constants': 0.46.0
-      jssha: 3.3.1
-      nanoid: 3.3.18
-      semver: 7.7.3
-
   '@n8n/utils@1.57.0':
     dependencies:
       '@n8n/constants': 0.46.0
@@ -17721,7 +17681,7 @@ snapshots:
 
   '@n8n/workflow-engine-check@0.3.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)':
     dependencies:
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -17735,7 +17695,7 @@ snapshots:
       '@n8n/workflow-engine-check': 0.3.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       acorn: 8.14.0
       lodash: 4.18.1
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       uuid: 11.1.1
       zod: 3.25.76
     transitivePeerDependencies:
@@ -24423,7 +24383,7 @@ snapshots:
       luxon: 3.7.2
       mime-types: 3.0.2
       ms: 2.1.3
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
       oauth-1.0a: 2.2.6
       p-cancelable: 2.1.1
@@ -24476,7 +24436,7 @@ snapshots:
       luxon: 3.7.2
       mime-types: 3.0.2
       ms: 2.1.3
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
       oauth-1.0a: 2.2.6
       p-cancelable: 2.1.1
@@ -24563,7 +24523,7 @@ snapshots:
       mqtt-packet: 9.0.0(supports-color@8.1.1)
       mssql: 12.7.0(supports-color@8.1.1)
       mysql2: 3.23.1(@types/node@26.6.11)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       node-html-markdown: 1.2.0
       node-ssh: 13.2.0
       nodemailer: 10.1.4
@@ -24683,7 +24643,7 @@ snapshots:
       mqtt-packet: 9.0.0(supports-color@8.1.1)
       mssql: 12.7.0(supports-color@8.1.1)
       mysql2: 3.23.1(@types/node@26.6.11)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       node-html-markdown: 1.2.0
       node-ssh: 13.2.0
       nodemailer: 10.1.4
@@ -24740,14 +24700,14 @@ snapshots:
       - utf-8-validate
       - ws
 
-  n8n-workflow@2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76):
+  n8n-workflow@2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76):
     dependencies:
       '@codemirror/autocomplete': 6.20.0
       '@n8n/constants': 0.46.0
       '@n8n/errors': 0.17.0
-      '@n8n/expression-runtime': 0.40.6
-      '@n8n/tournament': 1.16.0
-      '@n8n/utils': 1.56.0
+      '@n8n/expression-runtime': 0.41.5
+      '@n8n/tournament': 1.17.0
+      '@n8n/utils': 1.57.0
       ast-types: 0.16.1
       axios: 1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       esprima-next: 5.8.4
@@ -24772,7 +24732,7 @@ snapshots:
       - debug
       - supports-color
 
-  n8n@2.50.7(patch_hash=470ee80c3d73dfb3e129de32b989b910c563d74d0089d1b3d3b8a6c7abc27d41)(66049bd2abfafcabbe234c1b9457bbfc):
+  n8n@2.50.7(patch_hash=b2a379f27bec2ed428f1e676ed933bb2159e6766cb329ca4e380f259f9ae2154)(66049bd2abfafcabbe234c1b9457bbfc):
     dependencies:
       '@1password/connect': 1.4.2(supports-color@8.1.1)
       '@ai-sdk/anthropic': 4.0.115(zod@3.25.76)
@@ -24906,7 +24866,7 @@ snapshots:
       n8n-core: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(debug@4.4.3(supports-color@8.1.1))(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(supports-color@8.1.1)(ws@8.20.1)(zod@3.25.76)
       n8n-editor-ui: 2.50.5
       n8n-nodes-base: 2.50.7(@modelcontextprotocol/sdk@1.32.0(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@3.25.76))(@opentelemetry/api@1.9.1)(@opentelemetry/exporter-trace-otlp-proto@0.221.0(@opentelemetry/api@1.9.1))(@opentelemetry/sdk-trace-base@2.10.0(@opentelemetry/api@1.9.1))(@types/node@26.6.11)(asn1.js@5.4.1)(date-fns@2.30.0)(debug@4.4.3(supports-color@8.1.1))(encoding@0.1.14)(openai@6.49.0(@aws-sdk/credential-provider-node@3.972.101)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(ws@8.20.1)(zod@3.25.76))(promise-ftp-common@1.1.5)(socks@2.8.11)(supports-color@8.1.1)(ws@8.20.1)
-      n8n-workflow: 2.49.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
+      n8n-workflow: 2.50.6(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(zod@3.25.76)
       nanoid: 3.3.18
       nodemailer: 10.1.4
       oauth-1.0a: 2.2.6

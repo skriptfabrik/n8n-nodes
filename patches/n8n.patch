@@ -1,7 +1,8 @@
 diff --git a/dist/load-nodes-and-credentials.js b/dist/load-nodes-and-credentials.js
+index 23083472095c0ea542b548693e2943092cabed5a..182b8bf63893da00b9fccbe7ee1c6bda102d7b8d 100644
 --- a/dist/load-nodes-and-credentials.js
 +++ b/dist/load-nodes-and-credentials.js
-@@ -555,12 +555,23 @@ let LoadNodesAndCredentials = class LoadNodesAndCredentials {
+@@ -583,12 +583,23 @@ let LoadNodesAndCredentials = class LoadNodesAndCredentials {
              const watchPaths = loader.isLazyLoaded ? [path_1.default.join(directory, 'dist')] : [directory];
              const customNodesRoot = path_1.default.join(directory, 'node_modules');
              if (loader.packageName === n8n_core_1.CUSTOM_NODES_PACKAGE_NAME) {
