@@ -1,8 +1,5 @@
 import { components } from '../../types/api';
-import {
-  clockifyApiRequest,
-  clockifyApiRequestAllItems,
-} from './GenericFunctions';
+import { clockifyApiRequest } from './GenericFunctions';
 import type {
   IDataObject,
   IHookFunctions,
@@ -353,7 +350,7 @@ export class ClockifyEnhancedTrigger implements INodeType {
       ): Promise<INodePropertyOptions[]> {
         const returnData: INodePropertyOptions[] = [];
 
-        const workspaces = await (clockifyApiRequestAllItems<Workspace>).call(
+        const workspaces = await (clockifyApiRequest<Workspace[]>).call(
           this,
           'GET',
           '/workspaces',

@@ -47,7 +47,9 @@ export async function clockifyApiRequestAllItems<T = unknown>(
 
   let responseData;
 
-  query['page-size'] = 50;
+  const pageSize = 50;
+
+  query['page-size'] = pageSize;
 
   query.page = 1;
 
@@ -68,7 +70,7 @@ export async function clockifyApiRequestAllItems<T = unknown>(
     }
 
     query.page++;
-  } while (responseData.length !== 0);
+  } while (responseData.length === pageSize);
 
   return returnData;
 }
