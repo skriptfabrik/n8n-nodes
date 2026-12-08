@@ -1,5 +1,11 @@
 # Changelog
 
+## [clockify-enhanced-0.6.1](https://github.com/skriptfabrik/n8n-nodes/compare/clockify-enhanced-0.6.0...clockify-enhanced-0.6.1) (2026-12-08)
+
+### 🐛 Bug Fixes
+
+- load workspace options with a single request ([#1419](https://github.com/skriptfabrik/n8n-nodes/issues/1419)) ([630db62](https://github.com/skriptfabrik/n8n-nodes/commit/630db62d4a8d4dc8b69034adce372941a1501c39))
+
 ## [clockify-enhanced-0.6.0](https://github.com/skriptfabrik/n8n-nodes/compare/clockify-enhanced-0.5.0...clockify-enhanced-0.6.0) (2026-12-02)
 
 ### ✨ New Features
