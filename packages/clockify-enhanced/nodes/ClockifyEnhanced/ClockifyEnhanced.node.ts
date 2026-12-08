@@ -118,7 +118,7 @@ export class ClockifyEnhanced implements INodeType {
       async loadWorkspaces(
         this: ILoadOptionsFunctions,
       ): Promise<INodePropertyOptions[]> {
-        const workspaces = await (clockifyApiRequestAllItems<Workspace>).call(
+        const workspaces = await (clockifyApiRequest<Workspace[]>).call(
           this,
           'GET',
           '/workspaces',
