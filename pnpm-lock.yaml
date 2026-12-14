@@ -214,8 +214,8 @@ importers:
         specifier: ^7.1.0
         version: 7.1.0(semantic-release@26.0.2(supports-color@8.1.1))(supports-color@8.1.1)
       '@trivago/prettier-plugin-sort-imports':
-        specifier: ^6.0.2
-        version: 6.1.2(@vue/compiler-sfc@3.5.47)(prettier@3.10.2)
+        specifier: ^7.0.0
+        version: 7.0.0(@vue/compiler-sfc@3.5.47)(prettier@3.10.2)
       conventional-changelog-conventionalcommits:
         specifier: ^10.4.1
         version: 10.4.1
@@ -4697,12 +4697,12 @@ packages:
     resolution: {integrity: sha512-RbzJvlNzmRq5c3O09UipeuXno4tA1FE6ikOjxZK0tuxVv3412l64l5t1W5pj4+rJq9vpkm/kwiR07aZXnsKPxw==}
     engines: {node: '>= 6'}
 
-  '@trivago/prettier-plugin-sort-imports@6.1.2':
-    resolution: {integrity: sha512-655qf8TVMu+KqTYMnw0b+2pDZ4oXDYeyOTvLy5XZjqd7drLb9KgYG/Dcy1+lrMvfvjSEQazakMvP8HN0bznUvA==}
+  '@trivago/prettier-plugin-sort-imports@7.0.0':
+    resolution: {integrity: sha512-2VKIMHq4BdSXW8599MhXWDT4C2VL9DAwYOkWywd9sGuEpZJ/ICzZ2giP4jGuS2L9i1ztbw04+LDKkEmVYKc4nA==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@vue/compiler-sfc': 3.x
-      prettier: 2.x - 3.x
+      prettier: 3.x
       prettier-plugin-ember-template-tag: '>= 2.0.0'
       prettier-plugin-svelte: 3.x || 4.x
       svelte: 4.x || 5.x
@@ -19641,7 +19641,7 @@ snapshots:
   '@tootallnate/once@1.1.2':
     optional: true
 
-  '@trivago/prettier-plugin-sort-imports@6.1.2(@vue/compiler-sfc@3.5.47)(prettier@3.10.2)':
+  '@trivago/prettier-plugin-sort-imports@7.0.0(@vue/compiler-sfc@3.5.47)(prettier@3.10.2)':
     dependencies:
       '@babel/generator': 7.29.17
       '@babel/parser': 7.29.17
