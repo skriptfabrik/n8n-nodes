@@ -86,11 +86,12 @@
       "groupName": "commitlint"
     },
     {
-      "description": "The n8n Docker image pinned in mise.toml is updated to final releases only",
+      "description": "The n8n version pinned in mise.toml is looked up on Docker Hub for release timestamps and updated to final releases only",
       "matchManagers": ["custom.regex"],
       "matchFileNames": ["mise.toml"],
-      "matchPackageNames": ["docker.n8n.io/n8nio/n8n"],
+      "matchPackageNames": ["n8nio/n8n"],
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
+      "minimumReleaseAge": "25 hours",
       "addLabels": ["n8n"]
     },
     {
