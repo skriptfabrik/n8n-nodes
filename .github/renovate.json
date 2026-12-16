@@ -26,6 +26,14 @@
         "//\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*\"version\":\\s*\"(?<currentValue>[^\"]+)\""
       ],
       "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Environment variables in mise.toml annotated with renovate comments",
+      "managerFilePatterns": ["/^mise\\.toml$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)\\s*\\n\\s*\\w+\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ]
     }
   ],
   "lockFileMaintenance": {
@@ -78,16 +86,15 @@
       "groupName": "commitlint"
     },
     {
-      "description": "Tiptap overrides must match the @tiptap/vue-3 version pulled in by n8n and are updated manually",
-      "matchFileNames": ["pnpm-workspace.yaml"],
-      "matchPackageNames": [
-        "@tiptap/extension-bubble-menu",
-        "@tiptap/extension-floating-menu"
-      ],
-      "enabled": false
+      "description": "The n8n Docker image pinned in mise.toml is updated to final releases only",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["mise.toml"],
+      "matchPackageNames": ["docker.n8n.io/n8nio/n8n"],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
+      "addLabels": ["n8n"]
     },
     {
-      "description": "The n8n-workflow override must match the version n8n depends on and is synced via `pnpm fix:n8n-workflow`",
+      "description": "The n8n-workflow override must match the version bundled in the n8n image and is synced via `pnpm fix:n8n-workflow`",
       "matchFileNames": ["pnpm-workspace.yaml"],
       "matchPackageNames": ["n8n-workflow"],
       "enabled": false
