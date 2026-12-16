@@ -11,12 +11,12 @@ N8N_DEV_RELOAD = "true"
 N8N_DIAGNOSTICS_ENABLED = "false"
 N8N_HIRING_BANNER_ENABLED = "false"
 N8N_LOG_LEVEL = "debug"
-N8N_MIGRATE_FS_STORAGE_PATH = "true"
 N8N_PERSONALIZATION_ENABLED = "false"
 N8N_PYTHON_ENABLED = "false"
 N8N_TEMPLATES_ENABLED = "false"
 N8N_UNVERIFIED_PACKAGES_ENABLED = "true"
-N8N_USER_FOLDER = "{{config_root}}"
+# renovate: datasource=docker depName=docker.n8n.io/n8nio/n8n
+N8N_VERSION = "3.6.4"
 N8N_VERSION_NOTIFICATIONS_ENABLED = "false"
 PNPM_CONFIG_STORE_DIR = "~/.local/share/pnpm/store"
 TZ = "Europe/Berlin"
@@ -32,3 +32,29 @@ description = "Installs dependencies with pnpm"
 run = "pnpm install"
 sources = ["package.json", "pnpm-lock.yaml", "mise.toml"]
 outputs = ["node_modules/.pnpm/lock.yaml"]
+
+[tasks."n8n:start"]
+description = "Starts n8n in Docker with all packages mounted as custom nodes"
+depends = ["install"]
+dir = "{{config_root}}"
+run = """
+mkdir -p .n8n
+docker run --rm --name n8n -p 5678:5678 \
+  -v "$PWD/.n8n:/home/node/.n8n" \
+  -v "$PWD/packages:/opt/n8n-custom/node_modules/@skriptfabrik:ro" \
+  -v "$(realpath packages/barcode/node_modules/bwip-js):/opt/node_modules/bwip-js:ro" \
+  -e N8N_CUSTOM_EXTENSIONS=/opt/n8n-custom \
+  -e DB_SQLITE_POOL_SIZE \
+  -e GENERIC_TIMEZONE \
+  -e N8N_DEV_RELOAD \
+  -e N8N_DIAGNOSTICS_ENABLED \
+  -e N8N_HIRING_BANNER_ENABLED \
+  -e N8N_LOG_LEVEL \
+  -e N8N_PERSONALIZATION_ENABLED \
+  -e N8N_PYTHON_ENABLED \
+  -e N8N_TEMPLATES_ENABLED \
+  -e N8N_UNVERIFIED_PACKAGES_ENABLED \
+  -e N8N_VERSION_NOTIFICATIONS_ENABLED \
+  -e TZ \
+  "docker.n8n.io/n8nio/n8n:$N8N_VERSION"
+"""

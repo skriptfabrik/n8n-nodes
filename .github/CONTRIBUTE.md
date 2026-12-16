@@ -27,7 +27,7 @@ configuration for consistent and easy local development.
 
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-- (Optional but recommended) Docker Desktop or Podman
+- Docker Desktop or Podman (the Devcontainer runs Docker-in-Docker to start n8n)
 
 ### 🚀 Getting Started
 
@@ -78,6 +78,15 @@ pnpm install
 pnpm run n8n:start
 ```
 
+This starts the official [n8n Docker image](https://docs.n8n.io/hosting/installation/docker/) in the foreground
+inside the Devcontainer (Docker-in-Docker). The image version is pinned by `N8N_VERSION` in `mise.toml`, the first
+start downloads it. n8n stores its data in `.n8n/` and loads all packages from `packages/` as custom nodes, named
+`CUSTOM.<node>` in the node panel.
+
+Runtime dependencies of a node must be bundled into its `dist`, because only `packages/` is mounted and
+`n8n-workflow` is resolved from the image. The only exception is `bwip-js` for the Barcode node, which
+`n8n:start` mounts additionally so that the unbundled development build works.
+
 ## Run initial owner setup
 
 ```bash
@@ -93,7 +102,23 @@ and password `n8nOwner`.
 pnpm run dev
 ```
 
-This will compile all nodes and automatically reload or restart the application when changes occur in the source code files.
+This will compile all nodes in watch mode via `n8n-node dev --external-n8n`. After every successful build, n8n
+reloads the custom nodes without a restart. To trigger a reload manually, run:
+
+```bash
+curl -X POST http://localhost:5678/rest/dev/reload
+```
+
+### ⬆️ Update n8n
+
+Renovate opens a pull request when a new n8n version is released and updates `N8N_VERSION` in `mise.toml`. The
+`n8n-workflow` override in `pnpm-workspace.yaml` must match the version bundled in that image, so the
+"Lint Overrides" check fails until it is synced (requires Docker):
+
+```bash
+pnpm run fix:n8n-workflow
+pnpm install
+```
 
 ### 🔍 Run linters
 

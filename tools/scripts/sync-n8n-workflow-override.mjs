@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,10 +8,15 @@ const EXIT_FAIL = 1;
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPT_DIR, '..', '..');
 const WORKSPACE_FILE = join(REPO_ROOT, 'pnpm-workspace.yaml');
+const MISE_FILE = join(REPO_ROOT, 'mise.toml');
+const N8N_IMAGE = 'docker.n8n.io/n8nio/n8n';
+const N8N_WORKFLOW_PACKAGE_JSON =
+  '/usr/local/lib/node_modules/n8n/node_modules/n8n-workflow/package.json';
 
 function printHelp() {
   process.stdout.write(
-    `Sync the n8n-workflow override in pnpm-workspace.yaml with the version n8n itself depends on.
+    `Sync the n8n-workflow override in pnpm-workspace.yaml with the version bundled in the n8n image pinned by N8N_VERSION in mise.toml.
+ Requires Docker.
  Usage:
    node tools/scripts/sync-n8n-workflow-override.mjs [--check]
  Options:
@@ -20,23 +26,45 @@ function printHelp() {
   );
 }
 
-function getN8nWorkflowVersion() {
-  const n8nPackageJsonPath = join(
-    REPO_ROOT,
-    'node_modules',
-    'n8n',
-    'package.json',
-  );
-  const n8nPackageJson = JSON.parse(readFileSync(n8nPackageJsonPath, 'utf8'));
-  const version = n8nPackageJson.dependencies?.['n8n-workflow'];
+function getN8nVersion() {
+  const miseToml = readFileSync(MISE_FILE, 'utf8');
+  const match = miseToml.match(/^N8N_VERSION\s*=\s*"([^"]+)"/m);
 
-  if (!version) {
-    throw new Error(
-      `Could not find an "n8n-workflow" dependency in ${n8nPackageJsonPath}`,
-    );
+  if (!match) {
+    throw new Error(`Could not find "N8N_VERSION" in ${MISE_FILE}`);
   }
 
-  return version;
+  return match[1];
+}
+
+function getN8nWorkflowVersion() {
+  const image = `${N8N_IMAGE}:${getN8nVersion()}`;
+
+  try {
+    return execFileSync(
+      'docker',
+      [
+        'run',
+        '--rm',
+        '--entrypoint',
+        'node',
+        image,
+        '-p',
+        `require('${N8N_WORKFLOW_PACKAGE_JSON}').version`,
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    ).trim();
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      throw new Error(
+        'Docker is required to read the n8n-workflow version from the n8n image, but the "docker" command was not found.',
+      );
+    }
+
+    throw new Error(
+      `Could not read the n8n-workflow version from ${image}: ${error.stderr?.trim() || error.message}`,
+    );
+  }
 }
 
 function withSyncedOverride(workspaceYaml, version) {
@@ -83,7 +111,15 @@ function main() {
   }
 
   const checkOnly = args.includes('--check');
-  const version = getN8nWorkflowVersion();
+  let version;
+
+  try {
+    version = getN8nWorkflowVersion();
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
+    process.exit(EXIT_FAIL);
+  }
+
   const currentContent = readFileSync(WORKSPACE_FILE, 'utf8');
   const nextContent = withSyncedOverride(currentContent, version);
 

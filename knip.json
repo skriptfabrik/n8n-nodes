@@ -4,6 +4,7 @@
     ".": {
       "entry": ["tools/scripts/*.mjs"],
       "ignore": ["packages/*/release.config.mjs"],
+      "ignoreBinaries": ["mise"],
       "ignoreDependencies": [
         "@semantic-release/changelog",
         "@semantic-release/exec",
