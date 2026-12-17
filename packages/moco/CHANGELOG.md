@@ -1,5 +1,11 @@
 # Changelog
 
+## [moco-0.8.2](https://github.com/skriptfabrik/n8n-nodes/compare/moco-0.8.1...moco-0.8.2) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+- correct node attribute in codex files ([#1451](https://github.com/skriptfabrik/n8n-nodes/issues/1451)) ([a030894](https://github.com/skriptfabrik/n8n-nodes/commit/a0308949d6763e10c5a58bb87425fac5c1ee19a8))
+
 ## [moco-0.8.1](https://github.com/skriptfabrik/n8n-nodes/compare/moco-0.8.0...moco-0.8.1) (2026-12-02)
 
 ### 🐛 Bug Fixes
