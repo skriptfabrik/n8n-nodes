@@ -1,5 +1,18 @@
 # Changelog
 
+## [channable-1.0.0](https://github.com/skriptfabrik/n8n-nodes/compare/channable-0.4.0...channable-1.0.0) (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+- The Project ID field moved into the Additional Options
+  collection. Workflows that set Project ID on the node lose that value and
+  use the project ID from the credentials until it is set again under
+  Additional Options.
+
+### ✨ New Features
+
+- move project ID into additional options ([#1442](https://github.com/skriptfabrik/n8n-nodes/issues/1442)) ([8056e75](https://github.com/skriptfabrik/n8n-nodes/commit/8056e7535477a5ee97d1257ae726c15dcb24b5e2))
+
 ## [channable-0.4.0](https://github.com/skriptfabrik/n8n-nodes/compare/channable-0.3.0...channable-0.4.0) (2026-12-02)
 
 ### ✨ New Features
