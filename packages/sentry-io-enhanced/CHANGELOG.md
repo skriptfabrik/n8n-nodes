@@ -1,5 +1,13 @@
 # Changelog
 
+## [sentry-io-enhanced-0.3.2](https://github.com/skriptfabrik/n8n-nodes/compare/sentry-io-enhanced-0.3.1...sentry-io-enhanced-0.3.2) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+- correct node attribute in codex files ([#1451](https://github.com/skriptfabrik/n8n-nodes/issues/1451)) ([a030894](https://github.com/skriptfabrik/n8n-nodes/commit/a0308949d6763e10c5a58bb87425fac5c1ee19a8))
+- fix name of node codex file ([#1408](https://github.com/skriptfabrik/n8n-nodes/issues/1408)) ([c3bcdfb](https://github.com/skriptfabrik/n8n-nodes/commit/c3bcdfb4dd8e1b237a9d6a715ed7048551730f96))
+- mark level and environment as required ([#1440](https://github.com/skriptfabrik/n8n-nodes/issues/1440)) ([ab32df4](https://github.com/skriptfabrik/n8n-nodes/commit/ab32df482f218c17ac446b72033061d21f37017c))
+
 ## [sentry-io-enhanced-0.3.1](https://github.com/skriptfabrik/n8n-nodes/compare/sentry-io-enhanced-0.3.0...sentry-io-enhanced-0.3.1) (2026-12-02)
 
 ### 🐛 Bug Fixes
