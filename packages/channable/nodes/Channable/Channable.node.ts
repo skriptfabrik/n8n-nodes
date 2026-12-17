@@ -51,13 +51,6 @@ export class Channable implements INodeType {
     ],
     properties: [
       {
-        displayName: 'Project ID',
-        name: 'projectId',
-        type: 'string',
-        placeholder: '',
-        default: '',
-      },
-      {
         displayName: 'Resource',
         name: 'resource',
         type: 'options',
@@ -85,6 +78,23 @@ export class Channable implements INodeType {
       ...returnsFields,
       ...stockUpdatesOperations,
       ...stockUpdatesFields,
+      {
+        displayName: 'Additional Options',
+        name: 'options',
+        type: 'collection',
+        placeholder: 'Add Option',
+        default: {},
+        options: [
+          {
+            displayName: 'Project ID',
+            name: 'projectId',
+            type: 'string',
+            default: '',
+            description:
+              'Overrides the project ID from the credentials, if not empty',
+          },
+        ],
+      },
     ],
   };
 

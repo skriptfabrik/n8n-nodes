@@ -28,7 +28,11 @@ export async function channableApiRequest<T extends ChannableResponse[]>(
     companyId: string;
     accessToken: string;
   };
-  const projectParam = this.getNodeParameter('projectId', itemIndex) as string;
+  const projectParam = this.getNodeParameter(
+    'options.projectId',
+    itemIndex,
+    '',
+  ) as string;
   const projectId =
     projectParam.length > 0 ? projectParam : credentials.projectId;
 
