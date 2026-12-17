@@ -75,6 +75,7 @@ export class SentryIoEnhanced implements INodeType {
         name: 'level',
         type: 'options',
         default: 'error',
+        required: true,
         description: 'The record severity',
         options: [
           {
@@ -109,6 +110,7 @@ export class SentryIoEnhanced implements INodeType {
         name: 'environment',
         type: 'string',
         default: 'production',
+        required: true,
         description: 'The environment name, such as production or staging',
         validateType: 'string',
       },
