@@ -93,7 +93,8 @@ export class CronhooksTrigger implements INodeType {
         description:
           'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
         placeholder: 'Group',
-        default: '',
+        default: 'none',
+        required: true,
         typeOptions: {
           loadOptionsMethod: 'getGroups',
         },
