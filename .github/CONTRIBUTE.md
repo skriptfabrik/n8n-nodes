@@ -111,7 +111,7 @@ curl -X POST http://localhost:5678/rest/dev/reload
 
 ### ⬆️ Update n8n
 
-Renovate opens a pull request when a new n8n version is released and updates `N8N_VERSION` in `mise.toml`. The
+Renovate opens a pull request when a new stable n8n version is released and updates `N8N_VERSION` in `mise.toml`. The
 `n8n-workflow` override in `pnpm-workspace.yaml` must match the version bundled in that image, so the
 "Lint Overrides" check fails until it is synced (requires Docker):
 
