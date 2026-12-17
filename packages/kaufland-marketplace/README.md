@@ -19,6 +19,7 @@ Global Marketplace seller, you expand your sales strategy and increase your reac
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -52,6 +53,31 @@ It supports these operations:
 ## Credentials
 
 The provided credential can be used to authenticate with Kaufland Marketplace.
+
+## Usage
+
+### Example: Load your orders
+
+This example fetches the orders of your Kaufland shop, for instance to sync them into an ERP system or a spreadsheet.
+
+1. Add the **Kaufland Marketplace** node to your workflow and select your Kaufland Marketplace credentials.
+2. Set **Resource** to **Order** and **Operation** to **Get Many**.
+3. Optionally adjust **Limit** (default `50`, maximum `100`), the number of orders requested per API call, and
+   **Offset** (default `0`) to skip the first orders.
+
+The node follows the pagination of the Kaufland API and returns one item per order, as returned by the API. To load a
+single order, use the **Get** operation with its **Order Identifier** instead.
+
+### Example: Check open returns
+
+This example lists returns that still need attention, for instance to notify your customer service team.
+
+1. Add the **Kaufland Marketplace** node to your workflow and select your Kaufland Marketplace credentials.
+2. Set **Resource** to **Return** and **Operation** to **Retrieving Return Information by Status**.
+3. In **Status**, select one or more statuses, e.g. **Return Requested** and **Package Received**.
+
+The node returns the API response as a single item, with the matching returns in its `data` list. Use a **Split Out**
+node on `data` to process each return individually.
 
 ## Compatibility
 

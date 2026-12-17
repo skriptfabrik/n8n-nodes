@@ -14,6 +14,7 @@ Sentry is a full stack monitoring app.
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -41,6 +42,27 @@ It supports these operations:
 ## Credentials
 
 The provided credential can be used to authenticate with the Sentry envelope resource using a project ID and DSN.
+
+## Usage
+
+### Example: Report failed workflows to Sentry
+
+This example sends a Sentry event whenever a workflow fails, so that n8n errors show up next to the errors of your
+other applications.
+
+1. Create a workflow that starts with the **Error Trigger** node and set it as the error workflow in the settings of
+   the workflows you want to monitor.
+2. Add the **Sentry.io Enhanced** node and select your Sentry.io DSN API credentials.
+3. Leave **Operation** set to **Send Message** and fill in the fields:
+   - **Message**: the text of the event, e.g. `{{ $json.workflow.name }}: {{ $json.execution.error.message }}`
+   - **Level**: the severity, e.g. **Error** (default)
+   - **Environment**: e.g. `production` (default) or `staging`
+4. Optionally add **Tags** (e.g. key `team`, value `backend`) and **Extra** values (e.g. key `failed_execution_url`,
+   value `{{ $json.execution.url }}`). The node always adds the tags `workflow_id` and `workflow_name` and the extra
+   values `execution_id`, `execution_url` and `trigger_name`.
+
+When you run the node, it sends one event per input item to Sentry and returns the response of the Sentry envelope
+endpoint.
 
 ## Compatibility
 
