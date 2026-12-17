@@ -14,6 +14,7 @@ Clockify is a time tracker and timesheet app for teams.
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -47,6 +48,39 @@ It supports these operations:
 The provided **Clockify Enhanced API** credential can be used to authenticate with Clockify. It requires a Clockify API
 key, which you can generate in your Clockify profile settings. The built-in n8n Clockify credential cannot be used with
 these nodes.
+
+## Usage
+
+### Example: Add users to a Clockify project
+
+This example adds new team members to a project, for instance when they are staffed on it in another tool.
+
+1. Add the **Clockify Enhanced** node to your workflow and select your **Clockify Enhanced API** credentials.
+2. Set **Resource** to **Project Membership** and **Operation** to **Assign**.
+3. Fill in the required fields:
+   - **Workspace Name or ID**: choose your Clockify workspace from the list
+   - **Project Name or ID**: choose the project, or pass its ID with an expression such as `{{ $json.projectId }}`
+   - **User Names or IDs**: choose the users to add; the list only shows workspace users who are not yet members of
+     the selected project
+4. To take users off a project instead, use the **Remove** operation, or **Patch** to set the complete list of
+   project members at once.
+
+When you run the node, it returns the response of the Clockify API for the changed project.
+
+### Example: React to new time entries with the Clockify Enhanced Trigger
+
+This example starts a workflow every time someone creates a time entry in Clockify, for instance to sync it to
+another system.
+
+1. Add the **Clockify Enhanced Trigger** node and select your **Clockify Enhanced API** credentials.
+2. Choose your workspace in **Workspace Name or ID**.
+3. Enter a **Webhook Name**, e.g. `n8n time entries`. The webhook appears under this name in Clockify.
+4. Set **Webhook Event** to **Time Entry Created**.
+5. Activate the workflow. n8n registers the webhook in the selected Clockify workspace and removes it again when you
+   deactivate the workflow. Incoming requests are only accepted if their signature matches the token Clockify issued
+   for this webhook and their event type matches the selected **Webhook Event**.
+
+The trigger outputs the payload Clockify sends with the event, here the created time entry.
 
 ## Compatibility
 

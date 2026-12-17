@@ -15,6 +15,7 @@ across channels and teams.
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -52,6 +53,36 @@ It supports these operations:
 ## Credentials
 
 The provided credential can be used to authenticate with Channable.
+
+## Usage
+
+### Example: Fetch orders that still need to be shipped
+
+This example loads all open orders from Channable, for instance to pass them on to a warehouse or ERP system.
+
+1. Add the **Channable** node to your workflow and select your Channable credentials.
+2. Set **Resource** to **Order** and **Operation** to **Get Many**.
+3. Enable **Return All**, or keep it off and set a **Limit** (`1` to `100`, default `50`).
+4. Under **Filters**, set **Status** to **Not Shipped**. You can narrow the result further, e.g. with **Start Date**,
+   **End Date** or **Search**.
+5. Leave **Project ID** empty to use the project from the credentials, or enter another project ID.
+
+When you run the node, it returns one item per order as returned by the Channable API.
+
+### Example: Report a shipment to the marketplace
+
+This example sends the tracking information of a shipped order to Channable, which propagates it to the marketplace.
+
+1. Add the **Channable** node and select your Channable credentials.
+2. Set **Resource** to **Order** and **Operation** to **Update Shipment**.
+3. Fill in the required fields:
+   - **Order Identifier**: the Channable order ID, e.g. `{{ $json.id }}` from a previous **Get Many** step
+   - **Tracking Code**: the tracking number of the parcel, e.g. `3SABCD1234567`
+   - **Transporter**: the transporter code as expected by the marketplace, e.g. `POSTNL`
+4. For a partial shipment, add **Order Item IDs** under **Additional Fields** as a comma-separated list, e.g.
+   `123, 124`. Leave it empty to ship all order items.
+
+When you run the node, it returns the response of the Channable API in the `result` field.
 
 ## Compatibility
 

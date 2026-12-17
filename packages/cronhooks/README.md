@@ -16,6 +16,7 @@ and get instant alerts for failures.
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -43,6 +44,23 @@ It supports these operations:
 ## Credentials
 
 The provided credential can be used to authenticate with Cronhooks.
+
+## Usage
+
+### Example: Run a workflow every weekday morning
+
+This example starts a workflow at 8:00 from Monday to Friday, for instance to send a daily report, with the schedule
+managed by cronhooks.io instead of n8n.
+
+1. Add the **cronhooks.io Trigger** node and select your **cronhooks.io API** credentials. The credentials must
+   contain the **Webhook Secret**, which the trigger uses to verify the signature of incoming requests.
+2. Enter a **Title** for the schedule, e.g. `Daily report`. The schedule appears under this title in cronhooks.io.
+3. Enter the **CRON Expression** `0 8 * * 1-5`. The schedule is created in the `Europe/Berlin` timezone.
+4. Optionally choose a **Group Name or ID** to file the schedule in one of your cronhooks.io groups, or keep **None**.
+5. Activate the workflow. n8n creates a recurring schedule in cronhooks.io that calls the trigger's webhook URL and
+   deletes it again when you deactivate the workflow.
+
+The trigger outputs the request body cronhooks.io sends with each call, which includes the details of the schedule.
 
 ## Compatibility
 

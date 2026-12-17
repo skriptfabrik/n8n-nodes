@@ -21,6 +21,7 @@ MOCO is an ERP agency software with the following features:
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)
 [Resources](#resources)
 
@@ -58,6 +59,40 @@ obligation.
 - Remember the Sub-Domain
 - Generate an API Key here: Settings -> Extensions -> API & WebHooks -> API Keys
 - Find the Web Hook Secret here: Settings -> Extensions -> API & WebHooks -> WebHooks
+
+## Usage
+
+### Example: Log time as a MOCO activity
+
+This example books two hours on a project task, for instance from a form submission or a time tracker.
+
+1. Add the **MOCO** node to your workflow and select your MOCO credentials.
+2. Set **Resource** to **Activity** and **Operation** to **Create**.
+3. Fill in the required fields:
+   - **Date**: the day the work was done, e.g. `2026-01-15` or `{{ $now.toFormat('yyyy-MM-dd') }}`
+   - **Project Name or ID**: choose the project from the list, or pass its ID with an expression
+   - **Task Name or ID**: choose a task of the selected project
+   - **Seconds**: the time spent, e.g. `7200` for two hours
+4. Optionally set a **Description** (e.g. `Sprint planning`) and, under **Additional Fields**, mark the activity
+   as **Billable** or add a **Tag**.
+5. To book the time for another user, select them in **Impersonate User Name or ID**. The user who owns the API key
+   needs the permission to manage other users' activities in MOCO.
+
+When you run the node, it returns the created activity as returned by the MOCO API, including its `id`, `hours`,
+`project` and `task`.
+
+### Example: React to new activities with the MOCO Trigger
+
+This example starts a workflow every time someone books time in MOCO, for instance to post a message in a chat tool.
+
+1. Add the **MOCO Trigger** node and select your MOCO credentials. The credentials must contain the
+   **Web Hook Secret**, which the trigger uses to verify the signature of incoming requests.
+2. Set **Trigger On** to **Activity Created**.
+3. Connect the next node, e.g. a Slack node, and use the activity data in expressions such as
+   `{{ $json.user.firstname }} booked {{ $json.hours }} h on {{ $json.project.name }}`.
+4. Activate the workflow. n8n registers the webhook in MOCO and removes it again when you deactivate the workflow.
+
+The trigger outputs the MOCO object of the event, here the created activity.
 
 ## Compatibility
 

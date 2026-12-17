@@ -12,6 +12,7 @@ workflows.
 
 [Installation](#installation)
 [Operations](#operations)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -52,6 +53,22 @@ background is transparent.
 > [!NOTE]
 > Up to version 0.x, the node returned a PNG image. Version 1.0 returns SVG so that the package works without
 > Node.js dependencies and can be verified for n8n Cloud.
+
+## Usage
+
+### Example: Create an EAN-13 barcode for a product label
+
+This example turns a product's EAN into a barcode image, for instance to place it on a shipping label or in a PDF.
+
+1. Add the **Barcode** node to your workflow after the node that provides the product data.
+2. Keep **Operation** set to **Create**.
+3. Set **Data** to the value to encode, e.g. `4006381333931` or `{{ $json.ean }}`.
+4. Keep **Output Field Name** at `data` or enter another name for the binary field.
+5. Under **Options**, set **Barcode Type** to **EAN-13**. Optionally adjust **Height Of The Barcode** (e.g. `60`),
+   **Width Of A Single Bar** or **Background Color**, or turn off **Display Value** to hide the text below the bars.
+
+When you run the node, it returns the barcode as an SVG file `barcode.svg` in the binary output field, together with
+the Base64-encoded image (`data`) and its `mimeType` in the JSON output.
 
 ## Compatibility
 

@@ -14,6 +14,7 @@ Headwind MDM is a Powerful Open Source Platform to Manage your Enterprise Androi
 [Installation](#installation)
 [Operations](#operations)
 [Credentials](#credentials)
+[Usage](#usage)
 [Compatibility](#compatibility)  
 [Resources](#resources)
 
@@ -47,6 +48,39 @@ It supports these operations:
 ## Credentials
 
 The provided credential can be used to authenticate with a Headwind MDM instance.
+
+## Usage
+
+### Example: Find the devices of a device group
+
+This example lists all devices of a device group, for instance to build an inventory report or to check their state.
+
+1. Add the **Headwind MDM** node to your workflow and select your Headwind MDM credentials.
+2. Set **Resource** to **Device** and **Operation** to **Search**.
+3. Leave **Filter** empty to list all devices, or enter a search value such as a device number, e.g. `h0001`.
+4. Under **Options**, choose the group in **Device Group Name or ID**. Optionally restrict the search to a
+   **Configuration Name or ID**, or enable **Embed Configuration** to include the full configuration of each device
+   instead of its configuration ID.
+
+When you run the node, it pages through all search results and returns one item per device, including its `id` and
+`number`.
+
+### Example: Change an application setting in a configuration
+
+This example sets the value of an application setting for all devices using a configuration, for instance to roll out
+a new server URL to an app.
+
+1. Add the **Headwind MDM** node to your workflow and select your Headwind MDM credentials.
+2. Set **Resource** to **Configuration Application Setting** and **Operation** to **Update**.
+3. Fill in the required fields:
+   - **Configuration Name or ID**: choose the configuration from the list, or pass its ID with an expression
+   - **Application Name or ID**: choose the application the setting belongs to
+   - **Name**: the name of the existing setting, e.g. `server_url`
+   - **Value**: the new value, e.g. `https://example.com` or `{{ $json.serverUrl }}`
+4. Optionally add a **Comment** under **Additional Fields**.
+
+The setting must already exist in the configuration for this application, otherwise the node fails with a "not found"
+error. When you run the node, it saves the configuration and returns the updated application setting.
 
 ## Compatibility
 
