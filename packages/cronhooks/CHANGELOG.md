@@ -1,5 +1,13 @@
 # Changelog
 
+## [cronhooks-0.3.1](https://github.com/skriptfabrik/n8n-nodes/compare/cronhooks-0.3.0...cronhooks-0.3.1) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+- add repository directory to all package manifests ([#1381](https://github.com/skriptfabrik/n8n-nodes/issues/1381)) ([da1d97b](https://github.com/skriptfabrik/n8n-nodes/commit/da1d97b2950ea66155ee2a898dc748beda4bf4fd))
+- correct node attribute in codex files ([#1451](https://github.com/skriptfabrik/n8n-nodes/issues/1451)) ([a030894](https://github.com/skriptfabrik/n8n-nodes/commit/a0308949d6763e10c5a58bb87425fac5c1ee19a8))
+- mark group as required ([#1441](https://github.com/skriptfabrik/n8n-nodes/issues/1441)) ([9c5bc22](https://github.com/skriptfabrik/n8n-nodes/commit/9c5bc220da6c89ea93764ba2c8865c0a61d1a7ee))
+
 ## [cronhooks-0.3.0](https://github.com/skriptfabrik/n8n-nodes/compare/cronhooks-0.2.0...cronhooks-0.3.0) (2026-12-01)
 
 ### ✨ New Features
