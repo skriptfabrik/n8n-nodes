@@ -4,6 +4,10 @@ packages:
 # Dependency Resolution
 overrides:
   n8n-workflow: 3.7.0
+  # n8n-workflow >= 3.7.0 needs zod 4 as a peer, but @n8n/node-cli still
+  # pulls in zod 3, which n8n-node lint would load. Remove once
+  # @n8n/node-cli no longer depends on zod 3.
+  zod: ^4.6.7
 
 minimumReleaseAge: 1440
 
