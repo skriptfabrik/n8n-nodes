@@ -33,24 +33,9 @@
         "vercel.turbo-vsc"
       ],
       "settings": {
-        "editor": {
-          "defaultFormatter": "prettier.prettier-vscode"
-        },
-        "[javascript]": {
-          "editor": {
-            "defaultFormatter": "prettier.prettier-vscode"
-          }
-        },
-        "python": {
-          "terminal": {
-            "activateEnvironment": false,
-            "useEnvFile": true
-          }
-        },
-        "python-envs": {
-          "terminal": {
-            "autoActivationType": "off"
-          }
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "json.schemaDownload.trustedDomains": {
+          "https://unpkg.com/": true
         }
       }
     }
