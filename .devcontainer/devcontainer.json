@@ -33,7 +33,10 @@
         "vercel.turbo-vsc"
       ],
       "settings": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "json.schemaDownload.trustedDomains": {
+          "https://unpkg.com/": true
+        }
       }
     }
   },
