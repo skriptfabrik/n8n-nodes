@@ -8,6 +8,7 @@
     ":semanticPrefixChore",
     ":semanticCommitScopeDisabled"
   ],
+  "commitMessageSuffix": "(#1474)",
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
   "enabledManagers": [
@@ -67,6 +68,16 @@
       "schedule": ["* * * * 0"]
     },
     {
+      "description": "The n8n version pinned in mise.toml is looked up in the GitHub releases, because only those mark beta versions as pre-releases, and updated on Sundays to stable releases only",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["mise.toml"],
+      "matchPackageNames": ["n8n-io/n8n"],
+      "extractVersion": "^n8n@(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "minimumReleaseAge": "1 day",
+      "addLabels": ["mise", "n8n"],
+      "schedule": ["* * * * 0"]
+    },
+    {
       "description": "JavaScript dependencies are updated on Mondays once released for a day",
       "matchManagers": ["npm"],
       "addLabels": ["javascript"],
@@ -86,24 +97,33 @@
       "groupName": "commitlint"
     },
     {
-      "description": "The n8n version pinned in mise.toml is looked up in the GitHub releases, because only those mark beta versions as pre-releases, and updated to stable releases only",
-      "matchManagers": ["custom.regex"],
-      "matchFileNames": ["mise.toml"],
-      "matchPackageNames": ["n8n-io/n8n"],
-      "extractVersion": "^n8n@(?<version>\\d+\\.\\d+\\.\\d+)$",
-      "minimumReleaseAge": "1 day",
-      "addLabels": ["n8n"]
-    },
-    {
       "description": "The n8n-workflow override must match the version bundled in the n8n image and is synced via `pnpm fix:n8n-workflow`",
       "matchFileNames": ["pnpm-workspace.yaml"],
       "matchPackageNames": ["n8n-workflow"],
       "enabled": false
     },
     {
+      "description": "Refresh the mise lockfile when devEngines.runtime bumps Node.js",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["node"],
+      "postUpgradeTasks": {
+        "commands": ["mise lock node"],
+        "fileFilters": ["mise.lock"]
+      }
+    },
+    {
+      "description": "Refresh the mise lockfile when packageManager bumps pnpm",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["pnpm"],
+      "postUpgradeTasks": {
+        "commands": ["mise lock pnpm"],
+        "fileFilters": ["mise.lock"]
+      }
+    },
+    {
       "description": "Node.js major updates are disabled",
       "matchManagers": ["npm"],
-      "matchPackageNames": ["@types/node"],
+      "matchPackageNames": ["node"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
