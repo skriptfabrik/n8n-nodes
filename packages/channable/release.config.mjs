@@ -119,7 +119,8 @@ export default {
       '@semantic-release/exec',
       {
         prepareCmd:
-          "git add --force --ignore-errors package.json CHANGELOG.md && git commit -m 'chore(release): ${nextRelease.gitTag}' && git push --tags origin HEAD:${branch.name} && echo 'Prepared Git release: ${nextRelease.gitTag}'",
+          // format the changelog to match the project style (e.g. '-' instead of '*' list bullets)
+          "prettier --write --ignore-path= CHANGELOG.md && git add --force --ignore-errors package.json CHANGELOG.md && git commit -m 'chore(release): ${nextRelease.gitTag}' && git push --tags origin HEAD:${branch.name} && echo 'Prepared Git release: ${nextRelease.gitTag}'",
       },
     ],
     [
