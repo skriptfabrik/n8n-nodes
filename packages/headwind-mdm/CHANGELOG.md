@@ -1,5 +1,12 @@
 # Changelog
 
+## [headwind-mdm-0.2.3](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.2.2...headwind-mdm-0.2.3) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+- correct node attribute in codex files ([#1451](https://github.com/skriptfabrik/n8n-nodes/issues/1451)) ([a030894](https://github.com/skriptfabrik/n8n-nodes/commit/a0308949d6763e10c5a58bb87425fac5c1ee19a8))
+- fix documentation links in node codex file ([#1408](https://github.com/skriptfabrik/n8n-nodes/issues/1408)) ([7ee7f69](https://github.com/skriptfabrik/n8n-nodes/commit/7ee7f698497f31a9f5e241123e913f1eae65f643))
+
 ## [headwind-mdm-0.2.2](https://github.com/skriptfabrik/n8n-nodes/compare/headwind-mdm-0.2.1...headwind-mdm-0.2.2) (2026-12-02)
 
 ### 🐛 Bug Fixes
