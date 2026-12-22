@@ -4,7 +4,6 @@ idiomatic_version_file_enable_tools = ["node", "pnpm"]
 [env]
 _.file = [".env"]
 _.path = ["{{config_root}}/node_modules/.bin"]
-_.python.venv = { path = "{{config_root}}/.venv", create = true }
 DB_SQLITE_POOL_SIZE = "10"
 GENERIC_TIMEZONE = "Europe/Berlin"
 N8N_DEV_RELOAD = "true"
